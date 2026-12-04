@@ -24,11 +24,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
       - name: Install and Build
         run: |
-          npm ci
+          npm install
           npm run build
       - name: Deploy to Azure Static Web Apps
         id: builddeploy
