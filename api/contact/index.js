@@ -4,7 +4,7 @@ const LEAD_API_URL =
 
 const SELLBIRD_FORMS_API_URL = (
   (process.env.SELLBIRD_FORMS_API_URL || "").trim() ||
-  "http://127.0.0.1:5577"
+  "https://api.vedasynk.com"
 ).replace(/\/+$/, "");
 
 const LEAD_ORIGIN =
