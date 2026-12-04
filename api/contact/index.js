@@ -1,7 +1,3 @@
-const LEAD_API_URL =
-  (process.env.LEAD_API_URL || "").trim() ||
-  "https://api.steyzi.com/api/public/website/vedasynk-lead";
-
 const SELLBIRD_FORMS_API_URL = (
   (process.env.SELLBIRD_FORMS_API_URL || "").trim() ||
   "https://api.vedasynk.com"
@@ -25,36 +21,6 @@ function normalizeDialCode(raw) {
   if (/^\+\d{1,4}$/.test(s)) return s;
   const digits = s.replace(/\D/g, "");
   return digits ? `+${digits}` : "+91";
-}
-
-async function postLead(url, payload) {
-  const upstream = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      Origin: LEAD_ORIGIN,
-    },
-    body: JSON.stringify(payload),
-  });
-
-  const rawText = await upstream.text().catch(() => "");
-  let json = null;
-  try {
-    json = rawText ? JSON.parse(rawText) : null;
-  } catch {
-    json = null;
-  }
-
-  const ok = upstream.ok && !(json && json.success === false);
-  return {
-    ok,
-    status: upstream.status,
-    json,
-    message:
-      (json && (json.message || json.error)) ||
-      `Lead API (${url}) returned ${upstream.status}`,
-  };
 }
 
 module.exports = async function (context, req) {
@@ -111,58 +77,44 @@ module.exports = async function (context, req) {
       companyWebsite: "",
     };
 
-    const [steyziRes, sellbirdRes] = await Promise.allSettled([
-      postLead(LEAD_API_URL, payload),
-      postLead(`${SELLBIRD_FORMS_API_URL}/api/leads`, payload),
-    ]);
+    const targetUrl = `${SELLBIRD_FORMS_API_URL}/api/leads`;
+    const upstream = await fetch(targetUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Origin: LEAD_ORIGIN,
+      },
+      body: JSON.stringify(payload),
+    });
 
-    const steyziOk =
-      steyziRes.status === "fulfilled" && steyziRes.value.ok;
-    const sellbirdOk =
-      sellbirdRes.status === "fulfilled" && sellbirdRes.value.ok;
-
-    if (!steyziOk) {
-      context.log.warn(
-        "[contact] Steyzi failed:",
-        steyziRes.status === "fulfilled"
-          ? steyziRes.value.message
-          : steyziRes.reason,
-      );
-    }
-    if (!sellbirdOk) {
-      context.log.warn(
-        "[contact] Sellbird failed:",
-        sellbirdRes.status === "fulfilled"
-          ? sellbirdRes.value.message
-          : sellbirdRes.reason,
-      );
+    const rawText = await upstream.text().catch(() => "");
+    let json = null;
+    try {
+      json = rawText ? JSON.parse(rawText) : null;
+    } catch {
+      json = null;
     }
 
-    if (!steyziOk && !sellbirdOk) {
+    if (!upstream.ok || (json && json.success === false)) {
       const msg =
-        (steyziRes.status === "fulfilled" && steyziRes.value.message) ||
-        (sellbirdRes.status === "fulfilled" && sellbirdRes.value.message) ||
-        "Unable to submit lead right now.";
+        (json && (json.message || json.error)) ||
+        `Lead API (${targetUrl}) returned ${upstream.status}`;
       context.res = jsonRes(502, {
         success: false,
         error: msg,
         message: msg,
+        upstreamStatus: upstream.status,
       });
       return;
     }
 
-    const steyziData =
-      steyziOk && steyziRes.value.json ? steyziRes.value.json : null;
-    const sellbirdData =
-      sellbirdOk && sellbirdRes.value.json ? sellbirdRes.value.json : null;
-
     context.res = jsonRes(200, {
       success: true,
       message:
-        (steyziData && steyziData.message) ||
-        (sellbirdData && sellbirdData.message) ||
+        (json && json.message) ||
         "Thank you! Your message has been sent. Our team will get back to you soon.",
-      data: steyziData?.data || sellbirdData,
+      data: json,
     });
   } catch (err) {
     context.log.error("[contact]", err);
