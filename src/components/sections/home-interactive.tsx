@@ -37,58 +37,125 @@ export function ManifestoSection() {
     if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
+      const lines = gsap.utils.toArray<HTMLElement>("[data-manifesto-line]", root);
+      const layers = gsap.utils.toArray<HTMLElement>("[data-arch-layer]", root);
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: "top 64px",
+          end: "+=135%",
+          pin: true,
+          scrub: 0.6,
+          anticipatePin: 1,
+        },
+      });
+
+      lines.forEach((line, idx) => {
+        tl.fromTo(
+          line,
+          { opacity: 0.2, y: 18 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" },
+          idx * 0.35,
+        );
+      });
+
+      layers.forEach((layer, idx) => {
+        tl.fromTo(
+          layer,
+          { opacity: 0.32, x: 14 },
+          { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" },
+          idx * 0.45,
+        );
+      });
+    });
+
+    mm.add("(max-width: 1023px)", () => {
       const lines = gsap.utils.toArray<HTMLElement>("[data-manifesto-line]", root);
       lines.forEach((line) => {
         gsap.fromTo(
           line,
-          { opacity: 0.18, x: -24 },
+          { opacity: 0.25, y: 14 },
           {
             opacity: 1,
-            x: 0,
+            y: 0,
             ease: "none",
             scrollTrigger: {
               trigger: line,
-              start: "top 85%",
-              end: "top 45%",
+              start: "top 88%",
+              end: "top 55%",
               scrub: true,
             },
           },
         );
       });
-    }, root);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
-    <ParallaxBand className="bg-ink text-white">
-      <div
-        data-parallax-layer
-        aria-hidden
-        className="pointer-events-none absolute -right-20 top-0 h-[120%] w-[55%] bg-[radial-gradient(circle_at_center,rgba(11,87,208,0.45),transparent_65%)]"
-      />
-      <section ref={rootRef} className="relative py-24 md:py-36">
-        <div className="container-page">
-          <p className="mb-10 text-xs font-medium uppercase tracking-[0.22em] text-white/45">
-            The Vedasynk standard
-          </p>
-          <div className="max-w-4xl space-y-4 md:space-y-6">
-            {MANIFESTO_LINES.map((line) => (
-              <p
-                key={line}
-                data-manifesto-line
-                className="font-display text-3xl leading-[1.15] tracking-tight text-white md:text-5xl lg:text-6xl"
-              >
-                {line}
-              </p>
-            ))}
+    <ParallaxBand className="border-y border-border bg-bg-soft text-ink">
+      <section ref={rootRef} className="relative py-20 md:py-28">
+        <div className="container-page grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-start lg:gap-16">
+          <div>
+            <p className="mb-8 font-mono text-xs uppercase tracking-[0.22em] text-accent">
+              01 / The Vedasynk standard
+            </p>
+            <div className="space-y-4 md:space-y-5">
+              {MANIFESTO_LINES.map((line) => (
+                <p
+                  key={line}
+                  data-manifesto-line
+                  className="font-display text-3xl leading-[1.12] tracking-tight text-ink md:text-5xl"
+                >
+                  {line}
+                </p>
+              ))}
+            </div>
+            <p className="mt-8 max-w-[54ch] text-base leading-relaxed text-ink-secondary md:text-lg">
+              One accountable engineering and design team—uniting product
+              architecture, AI automation, brand identity, and conversion growth
+              without handoff friction.
+            </p>
           </div>
-          <p className="mt-10 max-w-xl text-base leading-relaxed text-white/60 md:text-lg">
-            Custom software development, mobile apps, websites, branding, SEO,
-            and digital marketing—built so Bangalore startups and global teams
-            can launch faster and convert better.
-          </p>
+
+          <div className="lg:sticky lg:top-28">
+            <div className="rounded-2xl border border-border bg-bg p-6 shadow-[0_18px_50px_-30px_oklch(16%_0.02_250/0.15)]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
+                What runs in one system
+              </p>
+              <ol className="mt-5 divide-y divide-border">
+                {[
+                  { code: "01", name: "Public Website & Content", note: "Edit anytime, SEO-ready" },
+                  { code: "02", name: "Customer Leads & Scheduling", note: "Zero double-bookings" },
+                  { code: "03", name: "24/7 AI Phone & Hiring", note: "Answers & books fast" },
+                  { code: "04", name: "Quotes, Invoices & Growth", note: "One clean timeline" },
+                ].map((layer) => (
+                  <li
+                    key={layer.code}
+                    data-arch-layer
+                    className="flex items-center justify-between gap-4 py-3.5"
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs text-accent tabular-nums">
+                        {layer.code}
+                      </span>
+                      <span className="text-sm font-medium text-ink">
+                        {layer.name}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] text-ink-muted">
+                      {layer.note}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
     </ParallaxBand>
@@ -223,17 +290,17 @@ export function GrowthSignalsSection() {
 
       gsap.fromTo(
         "[data-signal-card]",
-        { y: 36, opacity: 0 },
+        { y: 36, opacity: 0.35 },
         {
           y: 0,
           opacity: 1,
           stagger: 0.08,
-          duration: 0.7,
-          ease: "power3.out",
+          ease: "none",
           scrollTrigger: {
             trigger: root,
-            start: "top 70%",
-            once: true,
+            start: "top 85%",
+            end: "top 40%",
+            scrub: true,
           },
         },
       );

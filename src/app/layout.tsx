@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/footer";
 import { StickyCta } from "@/components/layout/sticky-cta";
 import { LeadModalProvider } from "@/components/forms/lead-modal";
 import { LenisProvider } from "@/components/motion/lenis-provider";
+import { ScrollProgressBar } from "@/components/motion/scroll-progress-bar";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationSchema, localBusinessSchema } from "@/lib/schema";
 import { SITE } from "@/lib/constants";
@@ -62,6 +63,7 @@ export default function RootLayout({
         <LenisProvider>
           <LeadModalProvider>
             <Header />
+            <ScrollProgressBar />
             <main className="flex-1 pb-20 md:pb-0">{children}</main>
             <Footer />
             <StickyCta />

@@ -1,10 +1,11 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { SITE } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 import { MagneticWrapper } from "@/components/motion/magnetic";
-import { Reveal } from "@/components/motion/reveal";
 import { useLeadModal } from "@/components/forms/lead-modal";
 import { Logo } from "@/components/layout/logo";
 
@@ -16,18 +17,31 @@ export function FinalCta({
   description?: string;
 }) {
   const { openLeadModal } = useLeadModal();
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "center center"],
+  });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [28, 0]);
 
   return (
-    <section className="relative overflow-hidden border-t border-border bg-bg py-24 md:py-32">
+    <section
+      ref={ref}
+      className="relative overflow-hidden border-t border-border bg-bg py-20 md:py-28"
+    >
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,87,208,0.08),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,oklch(49%_0.19_258/0.06),transparent_60%)]"
       />
-      <div className="container-page relative">
-        <Reveal>
-          <div className="mx-auto max-w-2xl text-center">
+      <motion.div
+        style={reduce ? undefined : { scale, y }}
+        className="container-page relative"
+      >
+        <div className="mx-auto max-w-2xl text-center">
             <div className="flex justify-center">
-              <Logo height={56} />
+              <Logo height={84} className="h-9" />
             </div>
             <h2 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               {title}
@@ -77,9 +91,8 @@ export function FinalCta({
                 {SITE.emailSales}
               </a>
             </p>
-          </div>
-        </Reveal>
-      </div>
+        </div>
+      </motion.div>
     </section>
   );
 }

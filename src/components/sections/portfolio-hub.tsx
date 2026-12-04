@@ -12,6 +12,7 @@ import { MagneticWrapper } from "@/components/motion/magnetic";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PROJECTS } from "@/content/portfolio";
+import { ProjectPreviewFrame } from "@/components/sections/project-preview-frame";
 import { breadcrumbSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 
@@ -131,17 +132,8 @@ export function PortfolioHubPage() {
                     href={`/portfolio/${project.slug}`}
                     className="group block h-full"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-bg-muted via-bg-soft to-accent-soft">
-                      <div
-                        aria-hidden
-                        className="absolute inset-0 opacity-40 transition-opacity group-hover:opacity-60"
-                        style={{
-                          backgroundImage: `radial-gradient(circle at ${20 + (i % 5) * 15}% ${30 + (i % 3) * 20}%, rgba(11,87,208,0.35), transparent 55%)`,
-                        }}
-                      />
-                      <span className="absolute bottom-4 left-4 font-display text-5xl text-white/20">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-surface-2">
+                      <ProjectPreviewFrame slug={project.slug} />
                     </div>
                     <p className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-accent">
                       {project.category} · {project.year}

@@ -96,7 +96,7 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[60] bg-ink/45 backdrop-blur-[2px]" />
           <Dialog.Content
-            className="fixed left-1/2 top-1/2 z-[70] flex h-[min(92vh,44rem)] max-h-[92vh] w-[min(100%-1.5rem,34rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-[0_40px_100px_-40px_rgba(10,10,11,0.55)] focus:outline-none"
+            className="fixed left-1/2 top-1/2 z-[70] flex max-h-[92vh] w-[min(100%-1.5rem,36rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-bg shadow-[0_40px_100px_-40px_rgba(10,10,11,0.55)] focus:outline-none"
             aria-describedby="lead-modal-desc"
             onOpenAutoFocus={(e) => {
               // keep focus but don't jump scroll oddly

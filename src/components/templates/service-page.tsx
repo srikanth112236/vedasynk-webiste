@@ -5,12 +5,20 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 import {
   Accordion,
   AccordionContent,
@@ -87,7 +95,7 @@ export function ServicePage({ service }: { service: Service }) {
         />
       )}
 
-      <section id="overview" className="scroll-mt-28 bg-bg py-16 md:py-24">
+      <section id="overview" className="scroll-mt-36 bg-bg py-16 md:py-24">
         <div className="container-page grid gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
           <div className="max-w-2xl space-y-5">
             <Reveal>
@@ -105,12 +113,10 @@ export function ServicePage({ service }: { service: Service }) {
             ))}
             <Reveal delay={0.15}>
               <p className="text-base leading-relaxed text-ink-secondary md:text-lg">
-                Searching for a trusted partner for{" "}
-                <strong className="font-medium text-ink">
-                  {extra?.primaryKeyword ?? service.title.toLowerCase()}
-                </strong>
-                ? We combine senior craft, written scope, and conversion-focused
-                delivery so your investment creates pipeline—not just deliverables.
+                If you want {service.shortTitle.toLowerCase()} built to win
+                customers—not just look good on launch day—we combine senior
+                craft, written scope, and conversion-focused delivery so your
+                investment creates real pipeline.
               </p>
             </Reveal>
           </div>
@@ -157,7 +163,7 @@ export function ServicePage({ service }: { service: Service }) {
       </section>
 
       {extra && (
-        <section id="audience" className="scroll-mt-28 bg-bg-soft py-16 md:py-24">
+        <section id="audience" className="scroll-mt-36 bg-bg-soft py-16 md:py-24">
           <div className="container-page">
             <Reveal>
               <SectionHeading
@@ -181,19 +187,14 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       )}
 
-      <ParallaxBand className="bg-ink text-white">
-        <div
-          data-parallax-layer
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(circle_at_70%_40%,rgba(11,87,208,0.4),transparent_60%)]"
-        />
+      <ParallaxBand className="border-y border-border bg-bg-soft text-ink">
         <section className="relative py-16 md:py-24">
           <div className="container-page">
             <Reveal>
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-white/45">
+              <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
                 Why this service matters
               </p>
-              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
+              <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-ink md:text-4xl">
                 {extra
                   ? `Why invest in ${service.shortTitle.toLowerCase()} now`
                   : `Why ${service.shortTitle.toLowerCase()} drives growth`}
@@ -206,7 +207,7 @@ export function ServicePage({ service }: { service: Service }) {
                 "Senior craft reduces rework after launch.",
               ]).map((reason, i) => (
                 <Reveal key={reason} delay={i * 0.06}>
-                  <li className="rounded-2xl border border-white/10 bg-white/5 p-6 text-sm leading-relaxed text-white/75 backdrop-blur-sm">
+                  <li className="rounded-2xl border border-border bg-bg p-6 text-sm leading-relaxed text-ink-secondary">
                     {reason}
                   </li>
                 </Reveal>
@@ -216,7 +217,7 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       </ParallaxBand>
 
-      <section id="benefits" className="scroll-mt-28 bg-bg py-16 md:py-24">
+      <section id="benefits" className="scroll-mt-36 bg-bg py-16 md:py-24">
         <div className="container-page">
           <Reveal>
             <SectionHeading
@@ -224,22 +225,30 @@ export function ServicePage({ service }: { service: Service }) {
               description="What founders, CTOs, and marketing leads should expect from this engagement."
             />
           </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {service.benefits.map((b, i) => (
-              <Reveal key={b.title} delay={i * 0.05}>
-                <article className="group rounded-2xl border border-border p-6 transition-colors hover:border-accent/35 hover:bg-bg-soft md:p-8">
-                  <span className="font-mono text-xs text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-3 text-xl font-semibold text-ink group-hover:text-accent">
-                    {b.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary md:text-base">
-                    {b.description}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
+          <div className="mt-10 grid gap-5 lg:grid-cols-12">
+            {service.benefits.map((b, i) => {
+              const span =
+                i % 4 === 0 || i % 4 === 3
+                  ? "lg:col-span-7"
+                  : "lg:col-span-5";
+              return (
+                <Reveal key={b.title} delay={i * 0.05} className={span}>
+                  <SpotlightCard className="h-full rounded-2xl border border-border bg-bg transition-colors hover:border-accent/40">
+                    <article className="flex h-full flex-col p-6 md:p-8">
+                      <span className="font-mono text-xs text-accent tabular-nums">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-3 text-xl font-semibold text-ink group-hover:text-accent">
+                        {b.title}
+                      </h3>
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary md:text-base">
+                        {b.description}
+                      </p>
+                    </article>
+                  </SpotlightCard>
+                </Reveal>
+              );
+            })}
           </div>
           {extra && (
             <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -265,7 +274,7 @@ export function ServicePage({ service }: { service: Service }) {
       />
 
       {extra && (
-        <section id="deliverables" className="scroll-mt-28 bg-bg-soft py-16 md:py-24">
+        <section id="deliverables" className="scroll-mt-36 bg-bg-soft py-16 md:py-24">
           <FixedSplitSection
             eyebrow="Deliverables"
             title="What you receive across a typical engagement"
@@ -292,34 +301,11 @@ export function ServicePage({ service }: { service: Service }) {
         </section>
       )}
 
-      <section id="process" className="scroll-mt-28 bg-bg py-16 md:py-24">
-        <FixedSplitSection
-          eyebrow="Process"
-          title={`How we deliver ${service.shortTitle.toLowerCase()}`}
-          description="Sticky guidance on the left, animated steps on the right—works on mobile as a simple stack."
-          cta={{ href: "/process", label: "Full studio process" }}
-        >
-          <ol className="space-y-5">
-            {service.process.map((step, i) => (
-              <li
-                key={step.title}
-                data-fixed-step
-                className="relative rounded-2xl border border-border bg-bg-soft p-6 pl-14 md:p-8 md:pl-16"
-              >
-                <span className="absolute left-4 top-7 flex h-7 w-7 items-center justify-center rounded-full border border-border bg-bg font-mono text-[11px] text-accent md:left-5 md:top-9">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-xl font-semibold text-ink">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary md:text-base">
-                  {step.description}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </FixedSplitSection>
+      <section id="process" className="scroll-mt-36 bg-bg py-16 md:py-24">
+        <ServiceProcessWithBeam service={service} />
       </section>
 
-      <section id="stack" className="scroll-mt-28 bg-bg-soft py-16 md:py-24">
+      <section id="stack" className="scroll-mt-36 bg-bg-soft py-16 md:py-24">
         <div className="container-page">
           <Reveal>
             <SectionHeading
@@ -340,7 +326,7 @@ export function ServicePage({ service }: { service: Service }) {
         </div>
       </section>
 
-      <section id="seo-guide" className="scroll-mt-28 bg-bg py-16 md:py-24">
+      <section id="seo-guide" className="scroll-mt-36 bg-bg py-16 md:py-24">
         <div className="container-page max-w-3xl space-y-12">
           <Reveal>
             <SectionHeading
@@ -473,7 +459,7 @@ export function ServicePage({ service }: { service: Service }) {
         <HorizontalRelatedServices services={relatedServices.filter(Boolean) as Service[]} />
       )}
 
-      <section id="faq" className="scroll-mt-28 bg-bg py-16 md:py-24">
+      <section id="faq" className="scroll-mt-36 bg-bg py-16 md:py-24">
         <div className="container-page max-w-3xl">
           <Reveal>
             <SectionHeading
@@ -494,20 +480,74 @@ export function ServicePage({ service }: { service: Service }) {
 
       <FinalCta
         title={`Ready to start ${service.shortTitle.toLowerCase()} with Vedasynk?`}
-        description={`Talk to our Bangalore team about ${extra?.primaryKeyword ?? service.title.toLowerCase()}. We’ll clarify goals, recommend scope, and share a practical timeline.`}
+        description={`Talk to our Bangalore team about your ${service.shortTitle.toLowerCase()} goals. We’ll clarify scope and share a realistic timeline.`}
       />
     </>
   );
 }
 
+function ServiceProcessWithBeam({ service }: { service: Service }) {
+  const beamRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: beamRef,
+    offset: ["start 80%", "end 45%"],
+  });
+  const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  return (
+    <FixedSplitSection
+      eyebrow="Process"
+      title={`How we deliver ${service.shortTitle.toLowerCase()}`}
+      description="Clear weekly milestones from kickoff to production launch—so you always see what ships next."
+      cta={{ href: "/process", label: "Full studio process" }}
+    >
+      <div ref={beamRef} className="relative pl-7 md:pl-9">
+        <div
+          aria-hidden
+          className="absolute bottom-3 left-2 top-3 w-px bg-border"
+        >
+          <motion.div
+            style={reduce ? undefined : { scaleY }}
+            className="h-full w-full origin-top bg-gradient-to-b from-accent via-accent to-[#0d9488]"
+          />
+        </div>
+        <ol className="space-y-5">
+          {service.process.map((step, i) => (
+            <li
+              key={step.title}
+              data-fixed-step
+              className="relative rounded-2xl border border-border bg-bg-soft p-6 md:p-8"
+            >
+              <span
+                aria-hidden
+                className="absolute -left-[1.68rem] top-7 h-2.5 w-2.5 rounded-full border-2 border-accent bg-bg md:-left-[2.18rem]"
+              />
+              <span className="font-mono text-xs text-accent tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-2 text-xl font-semibold text-ink">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-secondary md:text-base">
+                {step.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </FixedSplitSection>
+  );
+}
+
 function ServiceDetailHero({
   service,
-  primaryKeyword,
 }: {
   service: Service;
   primaryKeyword?: string;
 }) {
   const rootRef = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -515,19 +555,9 @@ function ServiceDetailHero({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      gsap.to("[data-svc-hero-parallax]", {
-        yPercent: 28,
-        ease: "none",
-        scrollTrigger: {
-          trigger: root,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
       gsap.to("[data-svc-hero-content]", {
-        y: -30,
-        opacity: 0.35,
+        y: -24,
+        opacity: 0.4,
         ease: "none",
         scrollTrigger: {
           trigger: root,
@@ -547,51 +577,83 @@ function ServiceDetailHero({
       className="relative overflow-hidden border-b border-border pb-16 pt-28 md:pb-24 md:pt-36"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#fff_0%,#f7f8fa_70%,#eef2f8_100%)]" />
-        <div
-          data-svc-hero-parallax
-          className="absolute -left-[10%] top-[-20%] h-[70vw] w-[70vw] rounded-full bg-[radial-gradient(circle,rgba(11,87,208,0.14),transparent_68%)]"
-        />
-        <div
-          data-svc-hero-parallax
-          className="absolute -right-[5%] top-[10%] h-[45vw] w-[45vw] rounded-full bg-[radial-gradient(circle,rgba(11,87,208,0.1),transparent_65%)]"
-        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--bg)_0%,var(--bg-soft)_75%,var(--surface-2)_100%)]" />
+        <div className="absolute inset-0 opacity-[0.22] [background-image:linear-gradient(rgba(10,10,11,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(10,10,11,0.035)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       </div>
 
-      <div data-svc-hero-content className="container-page relative z-10 max-w-3xl">
-        <Reveal>
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-accent">
-            {service.title} · Bangalore & global
-          </p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h1 className="text-balance text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
-            {service.heroHeadline}
-          </h1>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-5 text-lg leading-relaxed text-ink-secondary">
-            {service.heroSubhead}
-          </p>
-        </Reveal>
-        {primaryKeyword && (
-          <Reveal delay={0.12}>
-            <p className="mt-4 text-sm text-ink-muted">
-              Primary focus:{" "}
-              <span className="font-medium text-ink">{primaryKeyword}</span>
+      <div
+        data-svc-hero-content
+        className="container-page relative z-10 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
+      >
+        <div>
+          <Reveal>
+            <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-accent">
+              {service.title} · Bangalore &amp; global
             </p>
           </Reveal>
-        )}
-        <Reveal delay={0.15}>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <MagneticWrapper>
-              <Button asChild size="lg">
-                <Link href="/contact#book">Book a discovery call</Link>
+          <Reveal delay={0.05}>
+            <h1 className="text-balance text-4xl font-semibold tracking-tight text-ink md:text-5xl lg:text-[3.15rem] lg:leading-[1.08]">
+              {service.heroHeadline}
+            </h1>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="mt-5 max-w-[54ch] text-lg leading-relaxed text-ink-secondary">
+              {service.heroSubhead}
+            </p>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <MagneticWrapper>
+                <Button asChild size="lg">
+                  <Link href="/contact#book">Book a discovery call</Link>
+                </Button>
+              </MagneticWrapper>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/services">All services</Link>
               </Button>
-            </MagneticWrapper>
-            <Button asChild variant="outline" size="lg">
-              <Link href="/services">All services</Link>
-            </Button>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.12}>
+          <div className="relative rounded-3xl p-[1px] shadow-[0_28px_70px_-32px_oklch(16%_0.02_250/0.22)]">
+            {!reduce && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
+              >
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                  className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_290deg,oklch(49%_0.19_258)_330deg,oklch(68%_0.14_190)_355deg,transparent_360deg)] opacity-75"
+                />
+              </div>
+            )}
+            <div className="relative rounded-[calc(1.5rem-1px)] border border-border/80 bg-bg/95 p-6 backdrop-blur-md">
+              <div className="flex items-center justify-between border-b border-border pb-3.5">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink">
+                  Included in every build
+                </span>
+                <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-medium text-accent">
+                  SEO + AEO Ready
+                </span>
+              </div>
+              <ul className="mt-4 space-y-2.5">
+                {service.features.slice(0, 4).map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 rounded-xl border border-border/80 bg-bg-soft px-3.5 py-2.5 text-xs font-medium text-ink md:text-sm"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex items-center justify-between border-t border-border pt-3.5 font-mono text-[11px] text-ink-muted">
+                <span>Weekly live demos</span>
+                <span className="text-accent">Written fixed scope</span>
+              </div>
+            </div>
           </div>
         </Reveal>
       </div>

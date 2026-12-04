@@ -41,12 +41,12 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || open
-          ? "border-b border-border bg-bg/90 backdrop-blur-md"
-          : "bg-transparent",  
+          ? "border-b border-border bg-bg/95 backdrop-blur-md"
+          : "border-b border-transparent bg-bg/80 backdrop-blur-sm",
       )}
     >
       <div className="container-page flex h-16 items-center justify-between md:h-[4.25rem]">
-        <Logo priority height={120} />
+        <Logo priority height={104} />
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => (

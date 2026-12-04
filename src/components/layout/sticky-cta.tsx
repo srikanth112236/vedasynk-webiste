@@ -30,36 +30,15 @@ export function StickyCta() {
         </div>
       </div>
 
-      <div className="fixed bottom-6 right-6 z-40 hidden flex-col items-end gap-3 md:flex">
-        <Link
-          href="/contact#book"
-          className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-bg px-4 text-sm font-medium text-ink shadow-lg transition hover:border-accent/40 hover:text-accent"
-          aria-label="Book a discovery call"
-        >
-          <Send className="h-4 w-4" />
-          Book a call
-        </Link>
-        <button
-          type="button"
-          onClick={() =>
-            openLeadModal({
-              title: "Quick project brief",
-              description: "Send a short request without leaving this page.",
-            })
-          }
-          className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-bg px-4 text-sm font-medium text-ink shadow-lg transition hover:border-accent/40 hover:text-accent"
-          aria-label="Open project brief form"
-        >
-          Quick brief
-        </button>
+      <div className="fixed bottom-6 right-6 z-40 hidden md:block">
         <a
           href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi Vedasynk — I'd like to discuss a project.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-12 items-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-medium text-white shadow-lg transition hover:brightness-95"
+          className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-bg/95 px-4 text-sm font-medium text-ink shadow-md backdrop-blur-md transition hover:border-accent/40 hover:text-accent"
           aria-label="Chat on WhatsApp"
         >
-          <MessageCircle className="h-4 w-4" />
+          <MessageCircle className="h-4 w-4 text-[#16a34a]" />
           WhatsApp
         </a>
       </div>

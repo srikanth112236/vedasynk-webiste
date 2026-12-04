@@ -11,32 +11,42 @@ export const HOME_FAQS: FAQ[] = [
   {
     question: "What does Vedasynk Technologies build?",
     answer:
-      "Vedasynk is a Bangalore software and digital agency that builds custom websites, web applications, mobile apps, brand identities, SEO, and digital marketing systems for startups and growing businesses in India and worldwide.",
+      "Vedasynk Technologies is a Bangalore software, AI, and digital product studio. We build custom business websites, all-in-one operations platforms (combining website, CRM, scheduling, billing, and payroll in one login), 24/7 AI voice receptionists, mobile apps, B2B portals, and D2C e-commerce storefronts.",
   },
   {
-    question: "How do you work with early-stage founders and SMEs?",
+    question: "Who is Vedasynk best suited for?",
     answer:
-      "We start with a discovery call to clarify the business outcome, audience, budget, and timeline. Then we propose a scoped plan—often an MVP, website, or brand-plus-growth package—with clear milestones so you know what ships when.",
+      "We partner with startup founders, SME business owners, healthcare networks, hospitality operators, and growing D2C brands across India, the US, the UK, UAE, and Australia who want one accountable team to handle strategy, design, engineering, and launch.",
   },
   {
-    question: "Where is Vedasynk based, and who do you work with?",
+    question: "Can you replace multiple disconnected tools with one custom platform?",
     answer:
-      "We are headquartered in Bangalore and deliver to clients across India, the Middle East, the US, and Europe. Typical partners include startup founders, CTOs, product managers, marketing leads, and operators modernising customer-facing software.",
+      "Yes. Many service businesses juggle separate tools for their website, leads, scheduling, quotes, invoices, and staff payroll. We build unified single-login platforms—like our Operations OS and Steyzi—where customer enquiries, jobs, payments, and website updates all live in one place.",
   },
   {
-    question: "What is your typical engagement length?",
+    question: "Do you build AI voice agents and recruitment automation?",
     answer:
-      "Marketing websites and brand refreshes often run four to eight weeks. Mobile or web MVPs and SaaS foundations commonly span eight to sixteen weeks. Larger programs are phased so you get production value early without locking into an oversized first release.",
+      "Yes. Through products like VedaVoice and our Custom AI Recruitment CRM, we build 24/7 AI phone receptionists that answer calls on the first ring and book calendar appointments, as well as AI candidate-matching pipelines that cut manual screening time.",
   },
   {
-    question: "Do you handle design, engineering, and digital marketing together?",
+    question: "How long does it take to launch a website, app, or custom platform?",
     answer:
-      "Yes. Srikanth leads product and engineering (websites, web apps, mobile). Manikayam leads branding, logo design, social, and digital marketing. That means interface, identity, and acquisition can move as one system—not three disconnected vendors.",
+      "High-converting business websites and brand identities typically launch in 4 to 8 weeks. Custom web applications, mobile MVPs, and AI-powered platforms usually ship in 8 to 14 weeks in phased milestones so you see working software early.",
   },
   {
-    question: "How do we get started and request a proposal?",
+    question: "Are your websites built for SEO, AEO, and AI search engines?",
     answer:
-      "Book a discovery call, message us on WhatsApp, or email sales@vedasynk.com with your goal, timeline, and any existing materials. We respond with clarifying questions, a recommended approach, and next steps—usually a written proposal within a few business days.",
+      "Yes. Every website we ship is engineered for fast Core Web Vitals, clean heading hierarchy, structured JSON-LD schema, and plain-English answer blocks—helping your business rank on Google and get cited by AI answer engines like ChatGPT, Perplexity, and Google AI Overviews.",
+  },
+  {
+    question: "Do you handle design, engineering, and digital growth together?",
+    answer:
+      "Yes. Product engineering (led by Srikanth) and brand, design, and growth (led by Manikayam) work as one team. Your interface, visual identity, and customer acquisition move together from day one.",
+  },
+  {
+    question: "How do we start a project or request a proposal?",
+    answer:
+      "Click Submit a brief, book a discovery call, message us on WhatsApp, or email sales@vedasynk.com with your goals and timeline. We review your needs and reply with clear next steps and a written scope within two business days.",
   },
 ];
 
@@ -252,18 +262,18 @@ export const WHY_POINTS: { title: string; description: string }[] = [
 ];
 
 export const TRUST_ITEMS: string[] = [
-  "Bangalore HQ · global clients & India startups",
-  "Custom software · apps · websites · brands",
-  "SEO & digital marketing aligned to product",
-  "Clear milestones and written scope",
-  "NDA-friendly · startup-friendly clarity",
-  "Direct access to engineering and brand leads",
+  "Bangalore HQ · serving India, US, UK, UAE & Australia",
+  "All-in-one business platforms · AI voice · custom websites",
+  "Built for Google SEO, AI search (AEO/GEO) & conversions",
+  "Clear milestones, plain-English scope & weekly demos",
+  "Direct access to senior engineering and brand founders",
+  "7+ live production platforms shipped across industries",
 ];
 
 export const MANIFESTO_LINES = [
-  "Ship software people trust.",
-  "Design brands people remember.",
-  "Grow traffic that converts.",
+  "Software built around how you work.",
+  "Websites engineered to win buyers.",
+  "One team from idea to revenue.",
 ] as const;
 
 export const AUDIENCE_CARDS = [

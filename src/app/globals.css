@@ -1,24 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
-  --bg-soft: #f7f8fa;
-  --bg-muted: #f0f2f5;
-  --ink: #0a0a0b;
-  --ink-secondary: #3c4048;
-  --ink-muted: #6b7280;
-  --border: #e6e8ec;
-  --accent: #0b57d0;
-  --accent-hover: #0842a0;
-  --accent-soft: #e8f0fe;
-  --success: #0f7b4b;
-  --warning: #b45309;
+  --bg: oklch(98.5% 0.004 90);
+  --bg-soft: oklch(96.5% 0.006 90);
+  --bg-muted: oklch(94% 0.008 90);
+  --surface-1: oklch(98% 0.004 90);
+  --surface-2: oklch(95% 0.01 240);
+  --ink: oklch(14% 0.012 240);
+  --ink-secondary: oklch(34% 0.014 240);
+  --ink-muted: oklch(52% 0.012 240);
+  --border: oklch(89% 0.008 90);
+  --accent: oklch(49% 0.19 258);
+  --accent-hover: oklch(41% 0.18 258);
+  --accent-soft: oklch(94% 0.035 258);
+  --success: oklch(52% 0.15 162);
+  --warning: oklch(58% 0.15 65);
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-soft: var(--bg-soft);
   --color-bg-muted: var(--bg-muted);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
@@ -50,6 +54,10 @@
 
 .animate-marquee-slow {
   animation: marquee 70s linear infinite;
+}
+
+.animate-marquee-slow-reverse {
+  animation: marquee 70s linear infinite reverse;
 }
 
 html {
@@ -128,9 +136,19 @@ h4 {
 
 .gradient-hero {
   background:
-    radial-gradient(ellipse 80% 60% at 70% 10%, rgba(11, 87, 208, 0.1), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(11, 87, 208, 0.06), transparent 50%),
-    linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+    radial-gradient(ellipse 80% 60% at 70% 10%, oklch(49% 0.19 258 / 0.08), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, oklch(49% 0.19 258 / 0.05), transparent 50%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+}
+
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .text-balance {
@@ -143,7 +161,8 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
-  .animate-marquee-slow {
+  .animate-marquee-slow,
+  .animate-marquee-slow-reverse {
     animation: none !important;
   }
 

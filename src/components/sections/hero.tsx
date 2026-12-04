@@ -14,7 +14,7 @@ import { MagneticWrapper } from "@/components/motion/magnetic";
 import { TextReveal } from "@/components/motion/reveal";
 import { useParallaxHero } from "@/components/motion/use-parallax-hero";
 import { useLeadModal } from "@/components/forms/lead-modal";
-import { Logo } from "@/components/layout/logo";
+import { HeroSystemSwitcher } from "@/components/sections/hero-system-switcher";
 
 export function HeroSection() {
   const rootRef = useParallaxHero(true);
@@ -38,110 +38,119 @@ export function HeroSection() {
       }}
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#fff_0%,#f7f8fa_55%,#eef2f8_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--bg)_0%,var(--bg-soft)_65%,var(--surface-2)_100%)]" />
         {!reduce && (
           <motion.div className="absolute inset-0" style={{ background: spotlight }} />
         )}
         <div
           data-parallax="0.35"
-          className="absolute -left-[20%] top-[-10%] h-[70vw] w-[70vw] rounded-full bg-[radial-gradient(circle,rgba(11,87,208,0.14)_0%,transparent_68%)] blur-2xl"
+          className="absolute inset-0 opacity-[0.28] [background-image:linear-gradient(rgba(10,10,11,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(10,10,11,0.035)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
         />
-        <div
-          data-parallax="0.55"
-          className="absolute -right-[15%] top-[5%] h-[55vw] w-[55vw] rounded-full bg-[radial-gradient(circle,rgba(11,87,208,0.1)_0%,transparent_65%)] blur-3xl"
-        />
-        <div
-          data-parallax="0.2"
-          className="absolute bottom-[-20%] left-[25%] h-[40vw] w-[40vw] rounded-full bg-[radial-gradient(circle,rgba(11,87,208,0.08)_0%,transparent_70%)]"
-        />
-        <div className="absolute inset-0 opacity-[0.35] [background-image:linear-gradient(rgba(10,10,11,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(10,10,11,0.03)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       </div>
 
       <div
         data-hero-fade
-        className="container-page relative z-10 flex min-h-[calc(100svh-6rem)] flex-col justify-center pb-28 pt-8 md:pb-32"
+        className="container-page relative z-10 grid min-h-[calc(100svh-6rem)] items-center gap-12 pb-24 pt-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pb-28"
       >
-        <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-bg/70 px-3.5 py-1.5 text-xs font-medium text-ink-secondary backdrop-blur-sm"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-          </span>
-          Accepting new product & brand projects
-        </motion.div>
+        <div data-parallax="-0.15" className="flex flex-col justify-center">
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-bg/80 px-3.5 py-1.5 text-xs font-medium text-ink-secondary backdrop-blur-sm"
+          >
+            <span className="h-2 w-2 rounded-full bg-accent" />
+            Accepting new product &amp; brand projects
+          </motion.div>
 
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.08, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-7"
-        >
-          <Logo height={56} />
-        </motion.div>
-        <div className="mt-3 flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-ink-muted">
-          <span>Bangalore HQ</span>
-          <span className="h-1 w-1 rounded-full bg-border" />
-          <span>Global delivery</span>
-          <span className="h-1 w-1 rounded-full bg-border" />
-          <span>Est. 2025</span>
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-ink-muted">
+            <span>Bangalore HQ</span>
+            <span className="h-1 w-1 rounded-full bg-border" />
+            <span>Global delivery</span>
+            <span className="h-1 w-1 rounded-full bg-border" />
+            <span>Est. 2025</span>
+          </div>
+
+          <TextReveal
+            as="h1"
+            text="Software, AI systems, and websites that grow your business."
+            className="mt-6 max-w-2xl text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl lg:text-[3.25rem] lg:leading-[1.06]"
+          />
+
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.35, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6 max-w-[54ch] text-base leading-relaxed text-ink-secondary md:text-lg"
+          >
+            One senior team in Bangalore. We replace scattered spreadsheets,
+            missed customer calls, and slow agencies with custom platforms built
+            to rank, book, and convert.
+          </motion.p>
+
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
+            <MagneticWrapper>
+              <Button
+                size="lg"
+                type="button"
+                className="min-w-[11rem]"
+                onClick={() =>
+                  openLeadModal({
+                    title: "Start a project with Vedasynk",
+                    description:
+                      "Tell us what you want to build—operations OS, AI agent, SaaS, or storefront.",
+                  })
+                }
+              >
+                Submit a brief
+              </Button>
+            </MagneticWrapper>
+            <MagneticWrapper strength={0.25}>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/portfolio">
+                  Explore live work
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </MagneticWrapper>
+          </motion.div>
+
+          <motion.dl
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-10 grid max-w-xl grid-cols-2 gap-5 border-t border-border pt-6 sm:grid-cols-4"
+          >
+            {[
+              { val: "07+", label: "Live platforms" },
+              { val: "1 Login", label: "Whole business" },
+              { val: "24/7", label: "AI call booking" },
+              { val: "0", label: "Spreadsheets" },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <dt className="font-mono text-xl font-semibold tracking-tight text-ink tabular-nums md:text-2xl">
+                  {stat.val}
+                </dt>
+                <dd className="mt-1 text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                  {stat.label}
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
 
-        <TextReveal
-          as="h1"
-          text="Software, brands, and growth systems that ship."
-          className="mt-8 max-w-4xl text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
-        />
-
-        <motion.p
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-7 max-w-xl text-lg leading-relaxed text-ink-secondary md:text-xl"
-        >
-          Custom websites, web apps, mobile products, brand identity, SEO, and
-          digital marketing for startups and growing businesses—senior craft from
-          Bangalore, clear scope, measurable outcomes.
-        </motion.p>
-
         <motion.div
+          data-parallax="0.18"
           initial={reduce ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex flex-wrap items-center gap-3"
+          transition={{ delay: 0.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <MagneticWrapper>
-            <Button
-              size="lg"
-              type="button"
-              className="min-w-[11rem]"
-              onClick={() =>
-                openLeadModal({
-                  title: "Start a project with Vedasynk",
-                  description:
-                    "Tell us what you want to build—website, app, brand, or growth.",
-                })
-              }
-            >
-              Submit a brief
-            </Button>
-          </MagneticWrapper>
-          <MagneticWrapper strength={0.25}>
-            <Button asChild variant="outline" size="lg">
-              <Link href="/portfolio">
-                View work
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </Button>
-          </MagneticWrapper>
-          <MagneticWrapper strength={0.2}>
-            <Button asChild variant="ghost" size="lg">
-              <Link href="/contact#book">Book a call</Link>
-            </Button>
-          </MagneticWrapper>
+          <HeroSystemSwitcher />
         </motion.div>
       </div>
 

@@ -22,11 +22,12 @@ export function buildMetadata({
   noIndex = false,
 }: BuildMetaInput): Metadata {
   const url = absoluteUrl(path);
+  const baseTitle = title.replace(/\s*\|\s*Vedasynk$/i, "");
   const fullTitle =
-    title === SITE.name ? title : `${title} | ${SITE.shortName}`;
+    baseTitle === SITE.name ? baseTitle : `${baseTitle} | ${SITE.shortName}`;
 
   return {
-    title: fullTitle,
+    title: baseTitle,
     description,
     metadataBase: new URL(SITE.url),
     alternates: { canonical: url },

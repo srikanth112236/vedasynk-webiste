@@ -7,6 +7,8 @@ import { getAllSolutionSlugs } from "@/content/solutions";
 import { getAllPostSlugs, getTotalBlogPages } from "@/lib/blog";
 import { SITE } from "@/lib/constants";
 
+export const dynamic = "force-static";
+
 const STATIC_ROUTES = [
   "/",
   "/services",

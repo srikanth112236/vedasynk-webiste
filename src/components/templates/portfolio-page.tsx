@@ -16,6 +16,7 @@ import {
   type PortfolioProject,
 } from "@/content/portfolio";
 import { getService } from "@/content/services";
+import { ProjectPreviewFrame } from "@/components/sections/project-preview-frame";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -88,7 +89,26 @@ export function PortfolioPage({ project }: { project: PortfolioProject }) {
                 </dt>
                 <dd className="mt-1 font-medium text-ink">{project.category}</dd>
               </div>
+              {project.liveUrl && (
+                <div className="sm:ml-auto">
+                  <Button asChild size="sm">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Visit live product
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  </Button>
+                </div>
+              )}
             </dl>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <div className="mt-10 aspect-[16/9] max-w-4xl overflow-hidden rounded-2xl border border-border bg-surface-2">
+              <ProjectPreviewFrame slug={project.slug} />
+            </div>
           </Reveal>
         </div>
       </header>
@@ -227,33 +247,19 @@ function ResultsMetrics({ results }: { results: string[] }) {
         </h2>
       </Reveal>
       <div className="mt-10 -mx-5 flex gap-4 overflow-x-auto px-5 pb-2 snap-x snap-mandatory md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {results.map((result, i) => {
-          const parsed = parseMetric(result);
-          return (
-            <article
-              key={result}
-              className="w-[min(78vw,18rem)] shrink-0 snap-start border border-border bg-bg p-6 md:w-auto"
-            >
-              {parsed.numeric !== null ? (
-                <p className="font-display text-4xl tracking-tight text-ink md:text-5xl">
-                  <span data-metric-num={String(parsed.numeric)}>
-                    {parsed.display}
-                  </span>
-                  {parsed.suffix && (
-                    <span className="text-accent">{parsed.suffix}</span>
-                  )}
-                </p>
-              ) : (
-                <p className="font-display text-3xl text-ink/20">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-              )}
-              <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
-                {result}
-              </p>
-            </article>
-          );
-        })}
+        {results.map((result, i) => (
+          <article
+            key={result}
+            className="w-[min(78vw,18rem)] shrink-0 snap-start rounded-2xl border border-border bg-bg p-6 md:w-auto"
+          >
+            <p className="font-mono text-xs font-medium text-accent tabular-nums">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
+              {result}
+            </p>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -319,20 +325,14 @@ function RelatedProjectsCarousel({
         ref={scrollerRef}
         className="mt-8 flex gap-4 overflow-x-auto px-5 pb-2 snap-x snap-mandatory md:px-[max(1.25rem,calc((100vw-72rem)/2))] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {projects.map((p, i) => (
+        {projects.map((p) => (
           <Link
             key={p.slug}
             href={`/portfolio/${p.slug}`}
             className="group w-[min(85vw,24rem)] shrink-0 snap-start"
           >
-            <div className="aspect-[16/10] overflow-hidden bg-gradient-to-br from-bg-muted to-accent-soft">
-              <div
-                aria-hidden
-                className="h-full w-full opacity-50"
-                style={{
-                  backgroundImage: `radial-gradient(circle at ${25 + (i % 4) * 18}% 40%, rgba(11,87,208,0.4), transparent 55%)`,
-                }}
-              />
+            <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-surface-2">
+              <ProjectPreviewFrame slug={p.slug} />
             </div>
             <div className="mt-4 flex items-start justify-between gap-3">
               <div>

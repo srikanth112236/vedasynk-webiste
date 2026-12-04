@@ -32,7 +32,10 @@ export function Logo({
   return (
     <Link
       href="/"
-      className={cn("inline-flex shrink-0 items-center", className)}
+      className={cn(
+        "inline-flex h-11 shrink-0 items-center overflow-hidden",
+        className,
+      )}
       aria-label={`${SITE.name} home`}
     >
       <Image

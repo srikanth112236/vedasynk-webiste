@@ -9,13 +9,13 @@ import {
 } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 40,
+  y = 20,
   once = true,
 }: {
   children: React.ReactNode;
@@ -38,7 +38,7 @@ export function Reveal({
       className={cn(className)}
       initial={{ opacity: 0, y }}
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration: 0.85, delay, ease }}
+      transition={{ duration: 0.5, delay, ease }}
     >
       {children}
     </motion.div>

@@ -19,11 +19,9 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  const extra = getServiceExtra(slug);
+  const cleanTitle = service.metaTitle.replace(/\s*\|\s*Vedasynk$/i, "");
   return buildMetadata({
-    title: extra
-      ? `${service.metaTitle} | ${extra.primaryKeyword}`
-      : service.metaTitle,
+    title: cleanTitle,
     description: service.metaDescription,
     path: `/services/${service.slug}`,
   });
