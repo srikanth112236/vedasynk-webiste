@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { FinalCta } from "@/components/sections/final-cta";
 import { PageHero } from "@/components/sections/page-hero";
 import {
@@ -28,7 +28,8 @@ export const revalidate = false;
 
 export function generateStaticParams() {
   const total = getTotalBlogPages();
-  return Array.from({ length: Math.max(0, total - 1) }, (_, i) => ({
+  if (total <= 1) return [{ page: "1" }];
+  return Array.from({ length: total - 1 }, (_, i) => ({
     page: String(i + 2),
   }));
 }
@@ -54,6 +55,10 @@ export default async function BlogPaginatedPage({ params }: Props) {
   const { page: pageParam } = await params;
   const pageNum = Number(pageParam);
   const totalPages = getTotalBlogPages();
+
+  if (pageNum === 1) {
+    redirect("/blog");
+  }
 
   if (!Number.isFinite(pageNum) || pageNum < 2 || pageNum > totalPages) {
     notFound();

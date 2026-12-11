@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Syne, Figtree, Geist_Mono } from "next/font/google";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { StickyCta } from "@/components/layout/sticky-cta";
@@ -59,12 +61,23 @@ export default function RootLayout({
       className={`${syne.variable} ${figtree.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-bg font-sans text-ink">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-white"
+        >
+          Skip to content
+        </a>
         <JsonLd data={[organizationSchema(), localBusinessSchema()]} />
+        <Suspense fallback={null}>
+          <GoogleAnalytics />
+        </Suspense>
         <LenisProvider>
           <LeadModalProvider>
             <Header />
             <ScrollProgressBar />
-            <main className="flex-1 pb-20 md:pb-0">{children}</main>
+            <main id="main-content" tabIndex={-1} className="flex-1 pb-20 md:pb-0">
+              {children}
+            </main>
             <Footer />
             <StickyCta />
           </LeadModalProvider>

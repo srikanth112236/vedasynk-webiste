@@ -13,6 +13,7 @@ import {
   leadFormSchema,
   type LeadFormValues,
 } from "@/lib/lead";
+import { trackEvent } from "@/lib/analytics";
 
 type Props = {
   page?: string;
@@ -77,6 +78,11 @@ export function LeadForm({
             "Something went wrong while sending your message. Please try again.",
         );
       }
+
+      trackEvent("generate_lead", {
+        page: payload.page,
+        service_interest: values.serviceInterest || "general",
+      });
 
       reset({
         name: "",
