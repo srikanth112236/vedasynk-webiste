@@ -1,0 +1,131 @@
+---
+title: 'A Design System for an MVP: First 20 Components'
+description: >-
+  The smallest useful design system for a first release: tokens, twenty
+  components, the states teams forget, and what to leave out until after launch.
+date: '2026-07-30'
+category: Design
+slug: design-system-for-mvp
+coverImage: >-
+  https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=80
+coverAlt: Designer working on interface components at a desk
+faqs:
+  - question: Do we need a full design system for an MVP?
+    answer: >-
+      No. You need a small set of tokens and the components used on the spine
+      journey. A full system can wait until the product has repeatable screens
+      and a team large enough to benefit from it.
+  - question: Which components should we build first?
+    answer: >-
+      Button, input, select, textarea, checkbox, radio, label, helper text, error
+      message, card, badge, tabs, table, modal, drawer, toast, menu, breadcrumb,
+      pagination, and empty state.
+  - question: Should we support dark mode in the MVP?
+    answer: >-
+      Only if the product genuinely needs it. Dark mode doubles the colour
+      review and state work. Ship one well-tested theme first.
+  - question: How do we keep design and code in sync?
+    answer: >-
+      Use the same token names in design and code, document the states, and
+      review components in the real app rather than only in a design file.
+  - question: What is the most common design-system mistake?
+    answer: >-
+      Building components nobody uses while the core flow is still inconsistent.
+      Start with the screens that decide activation, then extract what repeats.
+---
+
+A design system is a speed tool, not a brand book. For an MVP, the goal is simple: stop rebuilding the same button, input, and empty state on every screen, and make the product feel like one product.
+
+The mistake is treating the system as a launch deliverable. A twenty-page component library can take longer than the feature it was meant to support. Start with the screens that decide whether the product works, then extract the patterns that repeat.
+
+## Start with four token groups
+
+Tokens are the small set of decisions everything else references.
+
+- **Colour:** background, surface, text, muted text, border, accent, success, warning, danger. Include hover and focus values.
+- **Type:** one display face and one body face at most, with a short scale for h1–h3, body, small, and label.
+- **Space:** a four- or eight-point scale used consistently for padding, gaps, and section rhythm.
+- **Radius and shadow:** one radius scale and at most two shadows. A product with five shadow styles looks accidental.
+
+Name tokens by role, not by value. `surface-raised` survives a redesign; `grey-200` does not.
+
+## The first twenty components
+
+These cover most MVP screens:
+
+1. Button: primary, secondary, ghost, destructive; default, hover, focus, loading, disabled.
+2. Icon button.
+3. Text input.
+4. Textarea.
+5. Select.
+6. Checkbox.
+7. Radio group.
+8. Label.
+9. Helper text.
+10. Error message.
+11. Card.
+12. Badge or status pill.
+13. Tabs.
+14. Table.
+15. Modal.
+16. Drawer.
+17. Toast.
+18. Menu.
+19. Breadcrumb.
+20. Empty state.
+
+Pagination can wait unless the product has long lists. A date picker can wait unless booking is the core flow. Build the list your screens actually use.
+
+## Design the states, not just the default
+
+Most interfaces look finished in the design file because only the happy path exists. The missing states are where users get stuck.
+
+For every input: default, focus, filled, error, disabled, and read-only.
+For every list: loading, empty, error, and the first-item state.
+For every action: idle, loading, success, and failure with a recovery path.
+For every permission: allowed, denied, and "ask an admin".
+
+Write the copy for these states at the same time as the screen. "Something went wrong" is not a recovery path. "We could not save the booking because the slot was taken. Choose another time." is.
+
+## Use the real app as the review surface
+
+A component that looks right in isolation can break in a dense table or on a 390px screen. Review components in the product, at real content lengths, with real data. Check:
+
+- Keyboard focus order and visible focus rings.
+- Tap targets of at least 44px on mobile.
+- Contrast on tinted backgrounds and disabled states.
+- Long labels, empty values, and numbers with many digits.
+- Reduced motion and loading behaviour.
+
+Accessibility is cheaper when it is part of the component, not a review at the end.
+
+## Keep the handoff short
+
+The system should have one page that a new engineer can read in ten minutes:
+
+- Token names and where they live in code.
+- Component list with states and props.
+- Do / don't examples for the five most-used components.
+- A link to the live component page or the app screen where they appear.
+
+If the documentation is longer than the product, it is already out of date.
+
+## What to leave out
+
+- A full icon library. Use one set and a consistent size.
+- Dark mode, unless the product needs it.
+- A marketing site component library. Marketing pages and product UI have different rhythms.
+- Motion guidelines beyond a few durations and easings.
+- Every possible table feature. Build sorting and filtering when a real screen needs them.
+
+## A practical sequence
+
+1. Build the spine screens with raw styles.
+2. Extract the repeated colours, type, and spacing into tokens.
+3. Turn the repeated controls into components with states.
+4. Add the empty, loading, and error patterns.
+5. Review on mobile and with a keyboard.
+6. Write the one-page handoff.
+7. Add new components only when a second screen needs them.
+
+That sequence keeps the system tied to shipping. For the product scope around it, read the [MVP scoping guide](/blog/how-to-scope-an-mvp). For design work with a build team, see [UI/UX design](/services/ui-ux-design).

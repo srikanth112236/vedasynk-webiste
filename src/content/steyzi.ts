@@ -6,8 +6,8 @@ export const STEYZI = {
   urlAlt: "https://www.steyzi.in",
   playStore:
     "https://play.google.com/store/apps/details?id=com.steyzi.app",
-  phone: "+918217643370",
-  phoneDisplay: "+91 82176 43370",
+  phone: "+918217643770",
+  phoneDisplay: "+91 82176 43770",
   description:
     "Steyzi is Vedasynk Technologies’ flagship SaaS for PG owners, hostel managers, and resident communities—built to replace registers, spreadsheets, and WhatsApp chaos with one living operating system.",
 } as const;

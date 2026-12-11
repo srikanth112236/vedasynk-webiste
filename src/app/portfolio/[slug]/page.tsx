@@ -19,8 +19,9 @@ export async function generateMetadata({ params }: Props) {
   const project = getProject(slug);
   if (!project) return {};
   return buildMetadata({
-    title: `${project.title} | Portfolio Case Study`,
-    description: project.summary,
+    title:
+      project.caseStudy?.seoTitle ?? project.title,
+    description: project.caseStudy?.seoDescription ?? project.summary,
     path: `/portfolio/${project.slug}`,
   });
 }

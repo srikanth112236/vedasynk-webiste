@@ -1,0 +1,121 @@
+---
+title: 'Multi-Tenant SaaS on PostgreSQL: A Practical Setup'
+description: >-
+  A working approach to tenant isolation with PostgreSQL row-level security,
+  scoped API sessions, signed worker tokens, and an outbox that does not lose
+  events.
+date: '2026-10-22'
+category: Engineering
+slug: multi-tenant-saas-postgresql
+coverImage: >-
+  https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80
+coverAlt: Circuit board used for a multi-tenant database engineering guide
+faqs:
+  - question: Should every tenant get a separate database?
+    answer: >-
+      Only when isolation or scale demands it. A shared schema with row-level
+      security is simpler to operate for most SaaS products and can be upgraded
+      later if a large tenant needs its own database.
+  - question: Is row-level security enough on its own?
+    answer: >-
+      No. Use it with a scoped API session, parameterised queries, and a role
+      that cannot bypass RLS. RLS is a backstop, not a replacement for
+      authorisation logic.
+  - question: How do background workers access tenant data?
+    answer: >-
+      Give the worker a short-lived token with a tenant claim, open a transaction,
+      set the tenant context, and use a restricted database role. Avoid a
+      long-lived superuser connection.
+  - question: What is an outbox and why does it matter?
+    answer: >-
+      It writes an event in the same transaction as the business change, then a
+      worker delivers it with retries. That prevents the classic failure where a
+      booking is saved but the confirmation email or CRM sync is lost.
+  - question: How do you test tenant isolation?
+    answer: >-
+      Seed two tenants, run every endpoint and worker path as tenant A, and
+      assert that no tenant B row is readable or writable. Add a test that
+      removes the tenant context and expects a safe failure.
+---
+
+Multi-tenancy is usually discussed as a hosting choice. In practice it is a data-model decision that affects every query, worker, migration, and support action. Get it wrong and the first enterprise security review will find it.
+
+This is the setup we use for products where many customers share one application and one PostgreSQL database, with strict separation and a path to isolate a large tenant later.
+
+## Start with the three isolation models
+
+There are three common shapes:
+
+- **Database per tenant.** Strong isolation, easy per-tenant restore, expensive to operate at hundreds of tenants.
+- **Schema per tenant.** Good isolation, simpler than separate databases, but migrations across hundreds of schemas become a project.
+- **Shared schema with a tenant column and row-level security.** Efficient, one migration path, and strong enough when implemented with care.
+
+For most early SaaS products, the shared schema is the right default. The mistake is treating the tenant column as a convention rather than an enforced boundary.
+
+## Make the tenant part of the session
+
+Every request should resolve a tenant before it reaches business logic. The API session carries a tenant claim, and the database session sets it explicitly:
+
+```sql
+BEGIN;
+SELECT set_config('app.tenant_id', 'tenant_8f2c', true);
+-- queries below are filtered by RLS
+COMMIT;
+```
+
+The `true` argument makes the setting local to the transaction. That detail matters: a pooled connection must not leak one tenant's context into the next request.
+
+## Add row-level security as a backstop
+
+Enable RLS on every tenant-owned table and write a policy that compares the row's tenant to the session setting. A simplified example:
+
+```sql
+ALTER TABLE invoices ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY tenant_isolation ON invoices
+  USING (tenant_id = current_setting('app.tenant_id')::uuid)
+  WITH CHECK (tenant_id = current_setting('app.tenant_id')::uuid);
+```
+
+The application role should not be the table owner and should not have `BYPASSRLS`. Migrations run under a separate role. If every query already includes `where tenant_id = ...`, RLS is the second lock, not the only one.
+
+## Keep workers away from the database
+
+A background worker that sends email, syncs a CRM, or generates an invoice does not need a database password. In the VedaVoice build, the voice worker never touches the database; every tool call uses a short-lived signed token with a tenant and call scope. The control plane performs the write.
+
+That pattern is worth copying for any untrusted or semi-trusted process. It limits the blast radius of a compromised worker and makes audit logs meaningful.
+
+## Use an outbox for side effects
+
+A booking is saved, then the confirmation email fails. Without an outbox, the state and the side effect disagree forever.
+
+Write the event in the same transaction as the business change:
+
+1. Insert the booking.
+2. Insert an `outbox` row with the event type and payload.
+3. Commit.
+4. A worker claims pending rows with `for update skip locked`, delivers them, and marks success or schedules a retry.
+5. Failures go to a dead-letter table with a visible reason.
+
+This gives you idempotency, retries, and a support trail. It is more work than firing an email inside the request, and it is the difference between a demo and an operable product.
+
+## Treat migrations as production code
+
+- Every migration is reviewed and tested on a copy of real data.
+- Destructive changes are split into expand and contract steps.
+- Long indexes run concurrently where PostgreSQL supports it.
+- Backups are tested by restoring, not by trusting a dashboard.
+- Per-tenant restore is documented before an enterprise customer asks for it.
+
+## A short isolation checklist
+
+- Tenant claim is required on every request; missing claim fails closed.
+- `set_config` is transaction-local and set before any query.
+- RLS is enabled on every tenant table, with `WITH CHECK` on writes.
+- The application role cannot bypass RLS.
+- Workers use short-lived scoped tokens, not database credentials.
+- Side effects go through an outbox with retries and dead-letter visibility.
+- A two-tenant test covers every endpoint and worker path.
+- Logs redact personal data while keeping the audit trail.
+
+If you are designing the product around this database, the [MVP scoping guide](/blog/how-to-scope-an-mvp) explains how to keep the first release small. For a build partner, see [SaaS development](/services/saas-development).

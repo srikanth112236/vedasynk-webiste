@@ -4,7 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Industry Software & Digital Solutions",
   description:
-    "Vedasynk builds industry software and digital experiences for healthcare, education, fintech, logistics, retail, manufacturing, startups, and more—Bangalore-based, sector-aware delivery.",
+    "Software and digital systems for healthcare, education, fintech, logistics, retail, manufacturing, and startups—built around how each sector works.",
   path: "/industries",
 });
 

@@ -8,6 +8,7 @@ import {
   BlogPostExtras,
   BlogPostHero,
 } from "@/components/sections/blog-post-view";
+import { HubFaq } from "@/components/sections/hub-faq";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   getAllPostSlugs,
@@ -148,6 +149,15 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </div>
       </article>
+
+      {post.faqs?.length ? (
+        <HubFaq
+          id="article-faq"
+          title="Quick answers"
+          description="The short answers to the questions this guide gets asked most."
+          faqs={post.faqs}
+        />
+      ) : null}
 
       <BlogPostExtras related={related} recent={recent} trending={trending} />
 

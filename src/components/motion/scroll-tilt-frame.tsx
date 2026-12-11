@@ -21,19 +21,19 @@ export function ScrollTiltFrame({
   const scale = useTransform(scrollYProgress, [0, 1], [0.96, 1]);
   const opacity = useTransform(scrollYProgress, [0, 0.35], [0.72, 1]);
 
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
-    <div ref={ref} className={className} style={{ perspective: "1100px" }}>
+    <div ref={ref} className={className} style={reduce ? undefined : { perspective: "1100px" }}>
       <motion.div
-        style={{
-          rotateX,
-          scale,
-          opacity,
-          transformOrigin: "center bottom",
-        }}
+        style={
+          reduce
+            ? undefined
+            : {
+                rotateX,
+                scale,
+                opacity,
+                transformOrigin: "center bottom",
+              }
+        }
       >
         {children}
       </motion.div>

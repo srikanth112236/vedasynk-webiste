@@ -184,7 +184,7 @@ export function ToolsSavingsAndVoiceSection() {
           {/* #1 Interactive 5 Tools vs 1 System Cost Calculator */}
           <div
             data-interactive-panel
-            className="rounded-3xl border border-border bg-bg p-7 shadow-[0_18px_50px_-32px_oklch(16%_0.02_250/0.14)] lg:col-span-7 md:p-9"
+            className="min-w-0 rounded-3xl border border-border bg-bg p-5 shadow-[0_18px_50px_-32px_oklch(16%_0.02_250/0.14)] sm:p-7 lg:col-span-7 md:p-9"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
@@ -201,7 +201,7 @@ export function ToolsSavingsAndVoiceSection() {
                     type="button"
                     onClick={() => setCurrency(c)}
                     className={cn(
-                      "rounded-full px-3 py-1 transition-colors",
+                      "inline-flex min-h-11 items-center rounded-full px-4 transition-colors",
                       currency === c
                         ? "bg-ink text-white"
                         : "text-ink-secondary hover:text-ink",
@@ -231,7 +231,7 @@ export function ToolsSavingsAndVoiceSection() {
                     aria-pressed={active}
                     onClick={() => toggleTool(tool.id)}
                     className={cn(
-                      "inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
+                      "inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
                       active
                         ? "border-accent bg-accent-soft text-accent"
                         : "border-border bg-bg-soft text-ink-secondary hover:border-ink/30",
@@ -287,10 +287,10 @@ export function ToolsSavingsAndVoiceSection() {
           {/* #3 Playable VedaVoice Live Call Demo */}
           <div
             data-interactive-panel
-            className="flex flex-col justify-between rounded-3xl border border-border bg-bg p-7 shadow-[0_18px_50px_-32px_oklch(16%_0.02_250/0.14)] lg:col-span-5 md:p-9"
+            className="flex min-w-0 flex-col justify-between rounded-3xl border border-border bg-bg p-5 shadow-[0_18px_50px_-32px_oklch(16%_0.02_250/0.14)] sm:p-7 lg:col-span-5 md:p-9"
           >
             <div>
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-success">
                   <PhoneCall className="h-3.5 w-3.5" />
                   VedaVoice Live Demo
@@ -309,7 +309,7 @@ export function ToolsSavingsAndVoiceSection() {
                   type="button"
                   onClick={handlePlayToggle}
                   aria-label={playing ? "Stop call demo" : "Play call demo"}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform hover:scale-105"
+                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-transform hover:scale-105"
                 >
                   {playing ? (
                     <Square className="h-4 w-4" />

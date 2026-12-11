@@ -1,7 +1,7 @@
 import type { FAQ, ProcessStep } from "./types";
 
 export const PROCESS_PAGE = {
-  metaTitle: "Our Process",
+  metaTitle: "How We Deliver Software",
   metaDescription:
     "See how Vedasynk Technologies discovers, designs, builds, and launches software and brand systems—with clear milestones from first call to post-launch improvement.",
   heroHeadline: "A delivery process built for clarity and momentum",

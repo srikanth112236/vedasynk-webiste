@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { FinalCta } from "@/components/sections/final-cta";
+import { HubFaq } from "@/components/sections/hub-faq";
+import { TrustLine } from "@/components/sections/trust-line";
 import { PageHero } from "@/components/sections/page-hero";
 import {
   BlogPagination,
@@ -12,16 +14,15 @@ import {
   getBlogCategories,
   getBlogSearchIndex,
   getPaginatedPosts,
-  getTrendingPosts,
-  POSTS_PER_PAGE,
 } from "@/lib/blog";
 import { blogItemListSchema, breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
+import { BLOG_FAQS } from "@/content/hub-faqs";
 
 export const metadata = buildMetadata({
-  title: "Insights | AI, SEO, Product & Growth Blog",
+  title: "Vedasynk Insights: AI, SEO & Product",
   description:
-    "50+ practical Vedasynk articles on AI systems, organic SEO, SaaS product craft, branding, and founder go-to-market—written to rank and help you ship.",
+    "Practical Vedasynk guides on AI systems, organic search, SaaS engineering, website costs, and design systems—written from live client work.",
   path: "/blog",
 });
 
@@ -32,9 +33,9 @@ export default function BlogPage() {
   const { posts, page, totalPages, totalPosts } = getPaginatedPosts(1);
   const categories = getBlogCategories();
   const searchItems = getBlogSearchIndex();
-  const trending = getTrendingPosts(undefined, 3);
   const [featured, ...rest] = posts;
-  const gridPosts = featured ? rest : posts;
+  const trending = rest.slice(0, 3);
+  const gridPosts = rest.slice(3);
 
   return (
     <>
@@ -56,7 +57,7 @@ export default function BlogPage() {
       <PageHero
         eyebrow="Insights · AI · SEO · Product"
         title="Practical writing for builders in the AI era"
-        description={`Guides on AI systems, organic search, SaaS craft, and brand-led growth—${totalPosts} articles designed to help founders ship and rank. ${POSTS_PER_PAGE} per page.`}
+        description={`Practical guides on AI systems, organic search, SaaS engineering, and brand-led growth—${totalPosts} deep reads from live client work.`}
         secondaryCta={{ label: "Resources", href: "/resources" }}
       />
 
@@ -96,10 +97,10 @@ export default function BlogPage() {
 
           <div className="mt-14 flex items-end justify-between gap-4">
             <h2 className="text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-              Latest articles
+              More guides
             </h2>
             <p className="text-sm text-ink-muted">
-              Page {page} of {totalPages} · {totalPosts} posts
+              {totalPosts} guides · updated regularly
             </p>
           </div>
 
@@ -130,6 +131,14 @@ export default function BlogPage() {
           </p>
         </div>
       </section>
+
+      <HubFaq
+        title="About these guides"
+        description="How we choose topics, who writes them, and how to use them."
+        faqs={BLOG_FAQS}
+      />
+
+      <TrustLine />
 
       <FinalCta title="Have a product or SEO question we should write about?" />
     </>

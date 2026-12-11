@@ -14,6 +14,7 @@ export type BlogFrontmatter = {
   coverAlt?: string;
   subImage?: string;
   subImageAlt?: string;
+  faqs?: { question: string; answer: string }[];
 };
 
 export type BlogPost = BlogFrontmatter & {
@@ -103,16 +104,12 @@ export function getRecentPosts(excludeSlug?: string, limit = 4): BlogPost[] {
 
 /** Editorial “trending” mix: AI/SEO priority, then recency. */
 const TRENDING_PRIORITY = [
-  "ai-agents-for-business-workflows-2026",
-  "ai-seo-content-strategy-that-ranks",
-  "how-startups-should-use-llms-in-products",
-  "rag-vs-fine-tuning-for-saas",
-  "local-seo-bangalore-software-companies",
-  "technical-seo-checklist-nextjs",
-  "generative-ai-mvp-scope-guide",
-  "content-clusters-b2b-saas-seo",
-  "service-page-seo-structure-that-converts",
-  "brand-positioning-ai-startups",
+  "ai-voice-receptionist-guide",
+  "how-to-scope-an-mvp",
+  "local-seo-bangalore-services",
+  "multi-tenant-saas-postgresql",
+  "website-cost-drivers-india",
+  "design-system-for-mvp",
 ];
 
 export function getTrendingPosts(excludeSlug?: string, limit = 4): BlogPost[] {

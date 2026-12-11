@@ -2,9 +2,9 @@ import { SolutionsHubPage } from "@/components/sections/solutions-hub";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "MVP, SaaS, Enterprise & Digital Transformation Solutions",
+  title: "MVP, SaaS & Enterprise Solutions",
   description:
-    "Vedasynk Technologies solutions in Bangalore—MVP development, SaaS product development, enterprise software, and practical digital transformation for startups and growing businesses.",
+    "MVP development, SaaS products, enterprise software, and digital transformation—scoped around an outcome, a timeline, and one accountable team.",
   path: "/solutions",
 });
 

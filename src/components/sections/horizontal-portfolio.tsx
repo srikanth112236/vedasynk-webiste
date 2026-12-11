@@ -111,7 +111,7 @@ export function HorizontalPortfolio() {
               <div className="mt-3.5 flex items-center gap-4 text-xs font-medium">
                 <Link
                   href={`/portfolio/${project.slug}`}
-                  className="inline-flex items-center gap-1 text-ink transition-colors hover:text-accent"
+                  className="inline-flex min-h-11 items-center gap-1 text-ink transition-colors hover:text-accent"
                 >
                   Case study
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -121,7 +121,7 @@ export function HorizontalPortfolio() {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-border bg-bg px-2.5 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-full border border-border bg-bg px-3 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-accent hover:text-accent"
                   >
                     Live
                     <ArrowUpRight className="h-3 w-3" />

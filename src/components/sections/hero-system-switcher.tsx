@@ -75,19 +75,17 @@ export function HeroSystemSwitcher() {
 
   return (
     <div className="relative rounded-3xl p-[1px] shadow-[0_28px_70px_-32px_oklch(16%_0.02_250/0.25)]">
-      {!reduce && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
-        >
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-            className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_290deg,oklch(49%_0.19_258)_330deg,oklch(68%_0.14_190)_355deg,transparent_360deg)] opacity-75"
-          />
-        </div>
-      )}
-      <div className="relative rounded-[calc(1.5rem-1px)] border border-border/80 bg-bg/95 p-4 backdrop-blur-md md:p-5">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl motion-reduce:hidden"
+      >
+        <motion.div
+          animate={reduce ? undefined : { rotate: 360 }}
+          transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+          className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_290deg,oklch(49%_0.19_258)_330deg,oklch(68%_0.14_190)_355deg,transparent_360deg)] opacity-75"
+        />
+      </div>
+      <div className="relative rounded-[calc(1.5rem-1px)] border border-border/80 bg-bg/95 p-4 backdrop-blur-md xl:p-5">
         <div
           className="flex flex-wrap items-center gap-1.5 border-b border-border pb-3"
           role="tablist"
@@ -103,7 +101,7 @@ export function HeroSystemSwitcher() {
                 aria-selected={isSelected}
                 onClick={() => setActiveId(cap.id)}
                 className={cn(
-                  "relative rounded-full px-3 py-1.5 font-mono text-[11px] font-medium transition-colors tabular-nums",
+                  "relative inline-flex min-h-11 items-center rounded-full px-3 font-mono text-[11px] font-medium transition-colors tabular-nums",
                   isSelected
                     ? "text-white"
                     : "text-ink-secondary hover:text-ink",
@@ -126,14 +124,14 @@ export function HeroSystemSwitcher() {
           })}
         </div>
 
-        <div className="mt-4 min-h-[15.5rem] rounded-2xl border border-border bg-bg-soft p-5">
+        <div className="mt-3 min-h-[13rem] rounded-2xl border border-border bg-bg-soft p-4 xl:mt-4 xl:min-h-[15.5rem] xl:p-5">
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id}
-              initial={reduce ? false : { opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: reduce ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-medium text-accent">
@@ -145,11 +143,11 @@ export function HeroSystemSwitcher() {
                 </span>
               </div>
 
-              <p className="mt-3 text-lg font-semibold leading-snug text-ink">
+              <p className="mt-3 text-base font-semibold leading-snug text-ink xl:text-lg">
                 {active.headline}
               </p>
 
-              <ul className="mt-4 space-y-2.5">
+              <ul className="mt-3.5 space-y-2 xl:mt-4 xl:space-y-2.5">
                 {active.points.map((pt) => (
                   <li
                     key={pt}
@@ -164,13 +162,13 @@ export function HeroSystemSwitcher() {
           </AnimatePresence>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-3 px-1">
+        <div className="mt-3 flex items-center justify-between gap-3 px-1 xl:mt-4">
           <p className="font-mono text-[11px] text-ink-muted tabular-nums">
             {active.tag}
           </p>
           <Link
             href={active.href}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border bg-bg-soft px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full border border-border bg-bg-soft px-3.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
           >
             Explore service
             <ArrowUpRight className="h-3.5 w-3.5" />

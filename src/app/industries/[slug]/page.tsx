@@ -4,7 +4,6 @@ import {
   getAllIndustrySlugs,
   getIndustry,
 } from "@/content/industries";
-import { getIndustryExtra } from "@/content/industry-extras";
 import { buildMetadata } from "@/lib/seo";
 
 type Props = {
@@ -19,11 +18,8 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) return {};
-  const extra = getIndustryExtra(slug);
   return buildMetadata({
-    title: extra
-      ? `${industry.metaTitle} | ${extra.primaryKeyword}`
-      : industry.metaTitle,
+    title: industry.metaTitle,
     description: industry.metaDescription,
     path: `/industries/${industry.slug}`,
   });

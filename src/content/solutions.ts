@@ -210,7 +210,7 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "enterprise-software",
     title: "Enterprise Software",
-    metaTitle: "Enterprise Software Development",
+    metaTitle: "Enterprise Software Programmes",
     metaDescription:
       "Custom enterprise software from Vedasynk—operations platforms, internal tools, and integrations that replace spreadsheets with reliable workflows.",
     heroHeadline: "Enterprise software that matches how your teams actually work",

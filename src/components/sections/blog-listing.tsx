@@ -24,7 +24,7 @@ export function BlogPagination({ page, totalPages, basePath = "/blog" }: Props) 
       <Link
         href={page > 1 ? hrefFor(page - 1) : "#"}
         aria-disabled={page <= 1}
-        className={`inline-flex items-center gap-2 text-sm font-medium ${
+        className={`inline-flex min-h-11 items-center gap-2 px-1 text-sm font-medium ${
           page <= 1
             ? "pointer-events-none text-ink-muted/40"
             : "text-ink hover:text-accent"
@@ -40,7 +40,7 @@ export function BlogPagination({ page, totalPages, basePath = "/blog" }: Props) 
             <Link
               href={hrefFor(p)}
               aria-current={p === page ? "page" : undefined}
-              className={`flex h-9 min-w-9 items-center justify-center rounded-lg px-2.5 text-sm font-medium transition-colors ${
+              className={`flex h-11 min-w-11 items-center justify-center rounded-lg px-2.5 text-sm font-medium transition-colors ${
                 p === page
                   ? "bg-accent text-white"
                   : "text-ink-secondary hover:bg-bg-soft hover:text-ink"
@@ -55,7 +55,7 @@ export function BlogPagination({ page, totalPages, basePath = "/blog" }: Props) 
       <Link
         href={page < totalPages ? hrefFor(page + 1) : "#"}
         aria-disabled={page >= totalPages}
-        className={`inline-flex items-center gap-2 text-sm font-medium ${
+        className={`inline-flex min-h-11 items-center gap-2 px-1 text-sm font-medium ${
           page >= totalPages
             ? "pointer-events-none text-ink-muted/40"
             : "text-ink hover:text-accent"

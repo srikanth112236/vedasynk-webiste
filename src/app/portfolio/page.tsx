@@ -2,9 +2,9 @@ import { PortfolioHubPage } from "@/components/sections/portfolio-hub";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Portfolio & Case Work",
+  title: "Product & Brand Case Work",
   description:
-    "Selected Vedasynk portfolio—fintech MVPs, clinic platforms, SaaS analytics, brand systems, ecommerce growth, and logistics operations apps. NDA-friendly case discussions available.",
+    "Vedasynk case work across operations platforms, AI voice, vertical SaaS, B2B networks, healthcare, and D2C—with the scope, stack, and outcomes.",
   path: "/portfolio",
 });
 

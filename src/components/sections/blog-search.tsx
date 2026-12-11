@@ -139,7 +139,7 @@ export function BlogSearch({ items, categories = [] }: Props) {
             type="button"
             aria-label="Search articles"
             onClick={() => setOpen(true)}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-bg text-ink transition-colors hover:border-accent/40 hover:text-accent"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-bg text-ink transition-colors hover:border-accent/40 hover:text-accent"
           >
             <Search className="h-4 w-4" />
           </button>

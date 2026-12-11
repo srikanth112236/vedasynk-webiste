@@ -1,0 +1,72 @@
+priority,platform,url,type,profile_url,status,owner,date,utm,notes
+1,Google Business Profile,https://business.google.com,Local,https://business.google.com,pending_verification,Srikanth,2026-12-11,utm_source=gbp&utm_medium=profile,Updated name to Vedasynk Technologies, category Software company, hours & description; needs video verification
+1,Bing Places,https://www.bingplaces.com,Local,https://www.bing.com/forbusiness/singleEntity?bizid=e1646c2b-58f1-47ce-be61-1306f2204e04,pending_verification,Srikanth,2026-12-11,utm_source=bingplaces&utm_medium=profile,Created listing (bizid=e1646c2b-58f1-47ce-be61-1306f2204e04); locked until Mail PIN or GBP sync verification
+1,Apple Business Connect,https://businessconnect.apple.com,Local,https://businessconnect.apple.com,todo,,,utm_source=apple&utm_medium=profile,Apple Maps
+1,Google Search Console,https://search.google.com/search-console,Search,https://search.google.com/search-console?resource_id=sc-domain:vedasynk.com,done,Srikanth,2026-12-11,na,Verified domain; submitted sitemap.xml (112 pages); linked to GA4 G-DBLNRX2MBX
+1,Bing Webmaster Tools,https://www.bing.com/webmasters,Search,https://www.bing.com/webmasters?siteUrl=https://vedasynk.com/,done,Srikanth,2026-12-11,na,Imported from GSC; submitted sitemap.xml and all 8 core URLs
+1,LinkedIn Company,https://www.linkedin.com/company,Social,https://www.linkedin.com/company,todo,,,utm_source=linkedin&utm_medium=profile,Company page + founder profiles
+1,Clutch,https://clutch.co,Agency,https://clutch.co/profile/vedasynk-technologies,pending_review,Srikanth,2026-12-11,utm_source=clutch&utm_medium=profile,Submitted all 5 onboarding steps; under Clutch moderation review
+1,GoodFirms,https://www.goodfirms.co,Agency,https://www.goodfirms.co/company/vedasynk-technologies,pending_review,Srikanth,2026-12-11,utm_source=goodfirms&utm_medium=profile,Submitted all 4 steps + logo; pending GoodFirms approval (portfolios unlock after approval)
+1,DesignRush,https://www.designrush.com,Agency,https://www.designrush.com,todo,,,utm_source=designrush&utm_medium=profile,Agency directory
+1,Sortlist,https://www.sortlist.com,Agency,https://www.sortlist.com/agency/vedasynk-technologies,done,Srikanth,2026-12-11,utm_source=sortlist&utm_medium=profile,LIVE profile with logo, cover, story, 9 services, 10 works, 6 target markets; PQI 61%
+1,Crunchbase,https://www.crunchbase.com,Company,https://www.crunchbase.com,todo,,,utm_source=crunchbase&utm_medium=profile,Entity profile
+1,Wellfound,https://wellfound.com,Company,https://wellfound.com,todo,,,utm_source=wellfound&utm_medium=profile,Startup profile
+1,Product Hunt,https://www.producthunt.com,Launch,https://www.producthunt.com,todo,,,utm_source=producthunt&utm_medium=launch,VedaVoice and Steyzi
+1,G2,https://www.g2.com,SaaS,https://www.g2.com,todo,,,utm_source=g2&utm_medium=profile,VedaVoice and Steyzi
+1,Capterra,https://www.capterra.com,SaaS,https://www.capterra.com,todo,,,utm_source=capterra&utm_medium=profile,VedaVoice and Steyzi
+1,GetApp,https://www.getapp.com,SaaS,https://www.getapp.com,todo,,,utm_source=getapp&utm_medium=profile,VedaVoice and Steyzi
+1,Justdial,https://www.justdial.com,Local,https://www.justdial.com,todo,,,utm_source=justdial&utm_medium=profile,Bangalore
+1,Sulekha,https://www.sulekha.com,Local,https://www.sulekha.com,todo,,,utm_source=sulekha&utm_medium=profile,Bangalore
+1,IndiaMART,https://www.indiamart.com,B2B,https://www.indiamart.com,todo,,,utm_source=indiamart&utm_medium=profile,SME buyers
+2,Dribbble,https://dribbble.com,Portfolio,https://dribbble.com,todo,,,utm_source=dribbble&utm_medium=profile,Real UI work only
+2,Behance,https://www.behance.net,Portfolio,https://www.behance.net,todo,,,utm_source=behance&utm_medium=profile,Case study visuals
+2,Awwwards,https://www.awwwards.com,Award,https://www.awwwards.com,todo,,,utm_source=awwwards&utm_medium=profile,Submit one strong site
+2,CSS Design Awards,https://www.cssdesignawards.com,Award,https://www.cssdesignawards.com,todo,,,utm_source=cssda&utm_medium=profile,Submit real work
+2,Land-book,https://land-book.com,Gallery,https://land-book.com,todo,,,utm_source=landbook&utm_medium=profile,Website gallery
+2,Godly,https://godly.website,Gallery,https://godly.website,todo,,,utm_source=godly&utm_medium=profile,Website gallery
+2,Lapa Ninja,https://www.lapa.ninja,Gallery,https://www.lapa.ninja,todo,,,utm_source=lapaninja&utm_medium=profile,Website gallery
+2,Figma Community,https://www.figma.com/community,Community,https://www.figma.com/community,todo,,,utm_source=figma&utm_medium=community,Publish a free component
+2,GitHub,https://github.com,Developer,https://github.com,todo,,,utm_source=github&utm_medium=profile,Org profile
+2,Dev.to,https://dev.to,Content,https://dev.to,todo,,,utm_source=devto&utm_medium=content,Syndicate one guide
+2,Hashnode,https://hashnode.com,Content,https://hashnode.com,todo,,,utm_source=hashnode&utm_medium=content,Syndicate one guide
+2,Medium,https://medium.com,Content,https://medium.com,todo,,,utm_source=medium&utm_medium=content,Syndicate one guide
+2,Substack,https://substack.com,Newsletter,https://substack.com,todo,,,utm_source=substack&utm_medium=newsletter,Monthly note
+2,Peerlist,https://peerlist.io,Community,https://peerlist.io,todo,,,utm_source=peerlist&utm_medium=profile,India tech
+2,Indie Hackers,https://www.indiehackers.com,Community,https://www.indiehackers.com,todo,,,utm_source=indiehackers&utm_medium=profile,Product story
+2,Startup Stash,https://startupstash.com,Directory,https://startupstash.com,todo,,,utm_source=startupstash&utm_medium=profile,Tools/resources
+2,BetaList,https://betalist.com,Launch,https://betalist.com,todo,,,utm_source=betalist&utm_medium=launch,Steyzi/VedaVoice
+2,Uneed,https://www.uneed.best,Launch,https://www.uneed.best,todo,,,utm_source=uneed&utm_medium=launch,Product launch
+2,MicroLaunch,https://microlaunch.net,Launch,https://microlaunch.net,todo,,,utm_source=microlaunch&utm_medium=launch,Product launch
+2,SaaSHub,https://www.saashub.com,SaaS,https://www.saashub.com,todo,,,utm_source=saashub&utm_medium=profile,VedaVoice/Steyzi
+2,AlternativeTo,https://alternativeto.net,SaaS,https://alternativeto.net,todo,,,utm_source=alternativeto&utm_medium=profile,VedaVoice/Steyzi
+2,Software Advice,https://www.softwareadvice.com,SaaS,https://www.softwareadvice.com,todo,,,utm_source=softwareadvice&utm_medium=profile,SaaS reviews
+2,The Manifest,https://themanifest.com,Agency,https://themanifest.com,todo,,,utm_source=manifest&utm_medium=profile,Agency directory
+2,Trustpilot,https://www.trustpilot.com,Reviews,https://www.trustpilot.com,todo,,,utm_source=trustpilot&utm_medium=profile,Client reviews
+2,AmbitionBox,https://www.ambitionbox.com,Employer,https://www.ambitionbox.com,todo,,,utm_source=ambitionbox&utm_medium=profile,Employer profile
+2,Glassdoor,https://www.glassdoor.co.in,Employer,https://www.glassdoor.co.in,todo,,,utm_source=glassdoor&utm_medium=profile,Employer profile
+2,Tracxn,https://tracxn.com,Company,https://tracxn.com,todo,,,utm_source=tracxn&utm_medium=profile,Startup entity
+2,Startup India,https://www.startupindia.gov.in,Startup,https://www.startupindia.gov.in,todo,,,utm_source=startupindia&utm_medium=profile,DPIIT recognition
+3,Theres An AI For That,https://theresanaiforthat.com,AI,https://theresanaiforthat.com,todo,,,utm_source=taaft&utm_medium=profile,VedaVoice
+3,Futurepedia,https://www.futurepedia.io,AI,https://www.futurepedia.io,todo,,,utm_source=futurepedia&utm_medium=profile,VedaVoice
+3,Toolify,https://www.toolify.ai,AI,https://www.toolify.ai,todo,,,utm_source=toolify&utm_medium=profile,VedaVoice
+3,AI Scout,https://aiscout.net,AI,https://aiscout.net,todo,,,utm_source=aiscout&utm_medium=profile,VedaVoice
+3,TopAI.tools,https://topai.tools,AI,https://topai.tools,todo,,,utm_source=topaitools&utm_medium=profile,VedaVoice
+4,HubSpot App Marketplace,https://ecosystem.hubspot.com/marketplace/apps,Marketplace,https://ecosystem.hubspot.com/marketplace/apps,todo,,,utm_source=hubspot&utm_medium=marketplace,Only if integration is live
+4,Pipedrive Marketplace,https://www.pipedrive.com/en/marketplace,Marketplace,https://www.pipedrive.com/en/marketplace,todo,,,utm_source=pipedrive&utm_medium=marketplace,Only if integration is live
+4,GoHighLevel Marketplace,https://marketplace.gohighlevel.com,Marketplace,https://marketplace.gohighlevel.com,todo,,,utm_source=ghl&utm_medium=marketplace,Only if integration is live
+4,Azure Marketplace,https://azuremarketplace.microsoft.com,Marketplace,https://azuremarketplace.microsoft.com,todo,,,utm_source=azure&utm_medium=marketplace,Only if SaaS is listed
+4,Shopify Partners,https://www.shopify.com/partners,Partner,https://www.shopify.com/partners,todo,,,utm_source=shopify&utm_medium=partner,If you build stores
+4,Webflow Experts,https://webflow.com/experts,Partner,https://webflow.com/experts,todo,,,utm_source=webflow&utm_medium=partner,If you build Webflow
+4,Framer Experts,https://www.framer.com/experts,Partner,https://www.framer.com/experts,todo,,,utm_source=framer&utm_medium=partner,If you build Framer
+4,Semrush Agency Partners,https://www.semrush.com/agencies/,Partner,https://www.semrush.com/agencies/,todo,,,utm_source=semrush&utm_medium=partner,Agency profile
+4,HubSpot Solutions Partner,https://www.hubspot.com/partners/solutions,Partner,https://www.hubspot.com/partners/solutions,todo,,,utm_source=hubspot&utm_medium=partner,Requires certification
+4,Google Partners,https://www.google.com/partners/,Partner,https://www.google.com/partners/,todo,,,utm_source=google&utm_medium=partner,Requires certification
+4,Microsoft Partner,https://partner.microsoft.com,Partner,https://partner.microsoft.com,todo,,,utm_source=microsoft&utm_medium=partner,Requires certification
+4,AWS Partner,https://aws.amazon.com/partners/,Partner,https://aws.amazon.com/partners/,todo,,,utm_source=aws&utm_medium=partner,Requires certification
+4,Cloudflare Partner,https://www.cloudflare.com/partners/,Partner,https://www.cloudflare.com/partners/,todo,,,utm_source=cloudflare&utm_medium=partner,Requires certification
+5,TiE Bangalore,https://bangalore.tie.org,Network,https://bangalore.tie.org,todo,,,utm_source=tie&utm_medium=network,Membership
+5,Headstart,https://headstart.in,Network,https://headstart.in,todo,,,utm_source=headstart&utm_medium=network,Startup network
+5,NASSCOM,https://nasscom.in,Network,https://nasscom.in,todo,,,utm_source=nasscom&utm_medium=network,Membership
+5,BCIC,https://bcic.org,Network,https://bcic.org,todo,,,utm_source=bcic&utm_medium=network,Bangalore chamber
+5,FKCCI,https://fkcci.org,Network,https://fkcci.org,todo,,,utm_source=fkcci&utm_medium=network,Karnataka chamber
+5,BNI India,https://www.bni.in,Network,https://www.bni.in,todo,,,utm_source=bni&utm_medium=network,Referral chapter

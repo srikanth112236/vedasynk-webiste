@@ -1,0 +1,110 @@
+---
+title: What an AI Voice Receptionist Actually Does
+description: >-
+  A practical look at AI phone receptionists: latency, grounding, calendar
+  booking, human takeover, and the compliance checks that matter before you buy.
+date: '2026-12-01'
+category: AI
+slug: ai-voice-receptionist-guide
+coverImage: >-
+  https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1400&q=80
+coverAlt: Abstract AI visual used for the AI voice receptionist guide
+faqs:
+  - question: How fast should an AI receptionist answer?
+    answer: >-
+      Aim for a sub-second answer and an end-to-end response under about 1.5
+      seconds. Anything above three seconds feels like a bad phone line, even if
+      the transcription is accurate.
+  - question: Can it book directly into Google Calendar?
+    answer: >-
+      Yes, if the product supports two-way calendar sync. It should check real
+      availability, hold the slot while confirming details, and write the
+      booking back with a double-booking guard.
+  - question: What happens when the caller asks something unusual?
+    answer: >-
+      A grounded agent should retrieve an approved answer, score its confidence,
+      and escalate to a human when the answer is not supported. It should never
+      invent a price, policy, or promise.
+  - question: Can a human listen and take over?
+    answer: >-
+      A good supervisor console shows the live transcript, lets a manager
+      whisper guidance to the agent, and allows a one-click takeover without the
+      caller hearing the coaching.
+  - question: Is an AI receptionist suitable for a clinic?
+    answer: >-
+      It is a strong fit for booking, rescheduling, hours, directions, and
+      service-area questions. It should hand off clinical questions to staff
+      rather than attempt diagnosis or medical advice.
+---
+
+An AI voice receptionist is not a chatbot with a phone number. It is a real-time system that answers a call, understands intent, retrieves approved facts, and finishes a transaction—usually a booking—before the caller hangs up. The useful ones do three jobs well: answer on the first ring, stay inside the business's rules, and hand the call to a human when the situation deserves one.
+
+That definition matters because many products in this category are demo-first. They sound impressive for thirty seconds and then fail on the parts that decide whether a business keeps using them: calendar conflicts, noisy callers, refunds, and a supervisor who needs to intervene.
+
+## The first second is an engineering problem
+
+A phone call is a stream, not a prompt. The call lands on a SIP trunk, enters a media room, and is transcribed, reasoned over, and spoken back in a loop. The latency budget is shared across telephony, speech recognition, the language model, and speech synthesis. If any one stage stalls, the caller talks over the agent or assumes the line is dead.
+
+Three details separate a usable system from a toy:
+
+- **Noise handling.** Callers are in vans, clinics, kitchens, and windy streets. Telephony noise cancellation and semantic turn detection matter more than a fancy voice.
+- **Interruptions.** The agent must stop speaking when the caller starts, then resume without losing the thread.
+- **Concurrency.** A busy front desk is not one call at a time. The system should answer several calls in parallel without putting anyone on hold.
+
+In the VedaVoice build, the pipeline runs on LiveKit Cloud with Deepgram for speech recognition, Gemini for reasoning, and Inworld or Rime for voice. The target is a sub-second answer and an end-to-end response under 1.1 seconds. That number is not marketing decoration; it is the difference between a conversation and a delay.
+
+## Grounding beats fluency
+
+The most dangerous failure is not a robotic voice. It is a confident wrong answer about price, warranty, or availability.
+
+A grounded receptionist retrieves from an approved knowledge base—FAQs, price lists, service areas, warranty terms—and attaches a confidence score to each answer. When confidence is low, it asks a clarifying question or escalates. It does not improvise. This is the same retrieval pattern used in good support assistants, with one extra rule: on a phone call, a wrong promise is expensive and hard to retract.
+
+Before buying, ask what the system does when the knowledge base has no answer. "It transfers to a human" is a better answer than "it generates a helpful response."
+
+## Booking is where most demos break
+
+Booking sounds simple until two callers want the same slot. A serious booking flow does four things:
+
+1. Reads real availability across staff, branch, and service calendars.
+2. Holds the slot while it confirms the caller's name, number, and address.
+3. Writes the booking back to Google Calendar, Calendly, or the CRM.
+4. Sends a confirmation and a reschedule link by SMS.
+
+The double-booking guard is the part to test. Ask the vendor to book the same slot twice, from two callers, and show you what happens. If the answer is "the calendar syncs eventually", keep looking.
+
+## The human layer is not optional
+
+The best deployments assume the AI will need help. A supervisor console should stream the transcript, show call state, and allow three actions:
+
+- **Whisper:** send a silent instruction to the agent mid-call.
+- **Barge-in:** join the call room.
+- **Takeover:** move the caller to a human in one click.
+
+After the call, the same record should carry the recording, transcript, sentiment, and a QA score. Without that, managers cannot coach the agent or prove that it followed policy.
+
+## Compliance is part of the product
+
+For inbound calls, the main obligations are disclosure and data handling. For outbound, the bar is higher: prior express consent, do-not-call scrubbing, local calling windows, frequency caps, and immediate opt-out. A consent gate that can be bypassed is not a consent gate.
+
+If a vendor cannot explain how it records consent, where it stores recordings, and how it redacts phone numbers in logs, that is a signal.
+
+## What it should not do
+
+An AI receptionist is a poor fit for complex negotiation, clinical advice, emergency diagnosis, or a high-stakes complaint. The right design is a clear handoff, not a heroic attempt.
+
+Use it for the repetitive, high-volume calls that decide revenue: new enquiries, bookings, reschedules, hours, directions, service-area checks, and basic pricing. Route the rest to people.
+
+## A buyer checklist
+
+- Does it answer concurrent calls without hold music?
+- What is the measured end-to-end latency under real network conditions?
+- Can it refuse to answer when confidence is low?
+- Does it hold slots and block double bookings?
+- Can a supervisor whisper and take over?
+- Is every call scored and replayable?
+- Does outbound pass a consent, DNC, and local-hours gate?
+- Can you export transcripts and delete recordings on request?
+
+If the answer to any of these is vague, ask for a live test with your own calendar and your own FAQ. The demo should be your data, not a scripted dental office.
+
+For the architecture behind this build, read the [VedaVoice case study](/portfolio/vedavoice-ai-receptionist). If you are scoping an AI product, the [MVP scoping guide](/blog/how-to-scope-an-mvp) is the next read.

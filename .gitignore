@@ -23,6 +23,16 @@
 # misc
 .DS_Store
 *.pem
+/shots/
+.playwright-mcp/
+
+# SEO audit artifacts
+/seo-audit.json
+/seo-audit.csv
+/seo-audit-summary.txt
+/seo-analysis.txt
+/src/content/blog/_archive/
+/build.log
 
 # debug
 npm-debug.log*

@@ -36,4 +36,4 @@ npm start
 ## Contact
 
 - sales@vedasynk.com · hr@vedasynk.com
-- Phone +91 82176 43370 · WhatsApp +91 90362 27317
+- Phone +91 82176 43770 · WhatsApp +91 90362 27317

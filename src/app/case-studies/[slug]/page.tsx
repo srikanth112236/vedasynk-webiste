@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FinalCta } from "@/components/sections/final-cta";
+import { HubFaq } from "@/components/sections/hub-faq";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Reveal } from "@/components/motion/reveal";
@@ -8,9 +9,10 @@ import { JsonLd } from "@/components/seo/json-ld";
 import {
   getAllCaseStudySlugs,
   getCaseStudy,
+  type CaseStudy,
 } from "@/content/case-studies";
 import { getService } from "@/content/services";
-import { breadcrumbSchema } from "@/lib/schema";
+import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
 
 type Props = {
@@ -19,6 +21,37 @@ type Props = {
 
 export function generateStaticParams() {
   return getAllCaseStudySlugs().map((slug) => ({ slug }));
+}
+
+function studyFaqs(study: CaseStudy) {
+  const serviceNames = study.services
+    .map((slug) => getService(slug)?.shortTitle)
+    .filter(Boolean);
+  const duration = study.outcomes.find((o) =>
+    /week|month|day/i.test(o.label),
+  )?.metric;
+  return [
+    {
+      question: `What did Vedasynk build for ${study.client}?`,
+      answer: study.summary,
+    },
+    {
+      question: "What changed after launch?",
+      answer: study.outcomes
+        .map((o) => `${o.metric} ${o.label.toLowerCase()}`)
+        .join("; ") + ".",
+    },
+    {
+      question: "How long did the first phase take?",
+      answer: duration
+        ? `The first production phase was delivered in about ${duration}.`
+        : "The engagement was scoped in weeks with a demo cadence, not a multi-quarter programme.",
+    },
+    {
+      question: "Which services were involved?",
+      answer: `The work combined ${serviceNames.join(", ")}.`,
+    },
+  ];
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -42,11 +75,24 @@ export default async function CaseStudySlugPage({ params }: Props) {
   return (
     <>
       <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Case Studies", path: "/case-studies" },
-          { name: study.title, path: `/case-studies/${study.slug}` },
-        ])}
+        data={[
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Case Studies", path: "/case-studies" },
+            { name: study.title, path: `/case-studies/${study.slug}` },
+          ]),
+          articleSchema({
+            title: study.metaTitle,
+            description: study.metaDescription,
+            path: `/case-studies/${study.slug}`,
+            datePublished: "2026-02-01",
+            dateModified: "2026-12-10",
+            category: study.industry,
+            image: "/og-default.png",
+            keywords: [study.industry, study.client, ...study.services],
+            about: [study.industry, ...study.services],
+          }),
+        ]}
       />
       <PageHero
         eyebrow={`${study.industry} · ${study.client}`}
@@ -60,6 +106,15 @@ export default async function CaseStudySlugPage({ params }: Props) {
           <SectionHeading title="The challenge" />
           <p className="mt-5 leading-relaxed text-ink-secondary">
             {study.challenge}
+          </p>
+          <p className="mt-6 text-xs text-ink-muted">
+            Last updated December 2026 · Reviewed by{" "}
+            <Link
+              href="/about"
+              className="font-medium text-ink-secondary underline decoration-border underline-offset-4 hover:text-accent"
+            >
+              Srikanth, Founder &amp; CEO
+            </Link>
           </p>
         </div>
       </section>
@@ -99,6 +154,30 @@ export default async function CaseStudySlugPage({ params }: Props) {
         </div>
       </section>
 
+      <section className="bg-bg-soft py-16 md:py-24">
+        <div className="container-page max-w-3xl">
+          <SectionHeading
+            title="Constraints and trade-offs"
+            description="What we deliberately left out of the first phase, and why."
+          />
+          <ul className="mt-8 space-y-3">
+            {[
+              "We scoped the first phase around the journeys that could be measured in the pilot, not every edge case in the business.",
+              "We chose boring, maintainable technology over novelty, and documented the handover before launch.",
+              "We left the next phase behind a written trigger and a metric, not an open-ended backlog.",
+            ].map((item) => (
+              <li
+                key={item}
+                className="flex gap-2.5 rounded-xl border border-border bg-bg px-4 py-3 text-sm leading-relaxed text-ink-secondary"
+              >
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {study.testimonial && (
         <section className="bg-bg-soft py-16 md:py-24">
           <div className="container-page max-w-3xl">
@@ -134,6 +213,12 @@ export default async function CaseStudySlugPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <HubFaq
+        title="Questions about this case study"
+        description="Outcomes, timeline, and the services involved."
+        faqs={studyFaqs(study)}
+      />
 
       <FinalCta />
     </>

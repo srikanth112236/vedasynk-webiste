@@ -470,7 +470,7 @@ export function IndustriesPreview() {
             <Link
               key={`r1-${ind.slug}-${i}`}
               href={`/industries/${ind.slug}`}
-              className="rounded-full border border-border bg-bg px-5 py-2.5 text-sm text-ink-secondary transition-all hover:border-accent hover:bg-accent-soft hover:text-accent"
+              className="inline-flex min-h-11 items-center rounded-full border border-border bg-bg px-5 py-2.5 text-sm text-ink-secondary transition-all hover:border-accent hover:bg-accent-soft hover:text-accent"
             >
               {ind.title}
             </Link>
@@ -481,7 +481,7 @@ export function IndustriesPreview() {
             <Link
               key={`r2-${ind.slug}-${i}`}
               href={`/industries/${ind.slug}`}
-              className="rounded-full border border-border bg-bg-soft px-5 py-2.5 text-sm text-ink-secondary transition-all hover:border-accent hover:bg-accent-soft hover:text-accent"
+              className="inline-flex min-h-11 items-center rounded-full border border-border bg-bg-soft px-5 py-2.5 text-sm text-ink-secondary transition-all hover:border-accent hover:bg-accent-soft hover:text-accent"
             >
               {ind.title}
             </Link>
@@ -558,7 +558,7 @@ export function PortfolioPreview() {
                   <div className="mt-4 flex items-center gap-4 text-xs font-medium">
                     <Link
                       href={`/portfolio/${project.slug}`}
-                      className="inline-flex items-center gap-1 text-ink transition-colors hover:text-accent"
+                      className="inline-flex min-h-11 items-center gap-1 text-ink transition-colors hover:text-accent"
                     >
                       Case study
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -568,7 +568,7 @@ export function PortfolioPreview() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full border border-border bg-bg px-2.5 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-accent hover:text-accent"
+                        className="inline-flex min-h-11 items-center gap-1 rounded-full border border-border bg-bg px-3 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-accent hover:text-accent"
                       >
                         Live
                         <ArrowUpRight className="h-3 w-3" />
@@ -720,7 +720,7 @@ export function SteyziFlagshipPreview() {
       <div className="container-page relative grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
         <div data-steyzi-copy>
           <div className="mb-4">
-            <Logo variant="black" height={84} className="h-9" />
+            <Logo variant="black" height={84} className="h-11" />
           </div>
           <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.22em] text-accent">
             Flagship SaaS · Built by Vedasynk

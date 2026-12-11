@@ -692,7 +692,7 @@ export const SERVICES: Service[] = [
     slug: "seo",
     title: "SEO",
     shortTitle: "SEO",
-    metaTitle: "SEO Services",
+    metaTitle: "SEO Services for Growing Businesses",
     metaDescription:
       "Technical and content SEO from Vedasynk—fix architecture, on-page optimisation, and measurement that grow qualified organic traffic.",
     heroHeadline: "SEO that compounds—technical foundations plus content that earns intent",

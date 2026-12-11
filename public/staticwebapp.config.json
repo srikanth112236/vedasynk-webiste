@@ -1,0 +1,299 @@
+{
+  "trailingSlash": "never",
+  "navigationFallback": {
+    "rewrite": "/404.html",
+    "exclude": [
+      "/api/*",
+      "/_next/*",
+      "/*.{png,jpg,jpeg,svg,ico,webp,css,js,xml,txt}"
+    ]
+  },
+  "responseOverrides": {
+    "404": {
+      "rewrite": "/404.html",
+      "statusCode": 404
+    }
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  },
+  "routes": [
+    {
+      "route": "/blog/page/1",
+      "redirect": "/blog",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/page/2",
+      "redirect": "/blog",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/page/3",
+      "redirect": "/blog",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/page/4",
+      "redirect": "/blog",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/page/5",
+      "redirect": "/blog",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/ai-agents-for-business-workflows-2026",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/ai-automation-vs-hiring-early-team",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/ai-coding-assistants-agency-delivery",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/ai-powered-customer-support-playbook",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/ai-seo-content-strategy-that-ranks",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/api-first-product-design-startups",
+      "redirect": "/blog/nextjs-technical-seo-checklist",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/app-development-cost-india",
+      "redirect": "/blog/website-cost-drivers-india",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/blog-seo-checklist-for-founders",
+      "redirect": "/blog/local-seo-bangalore-services",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/brand-positioning-ai-startups",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/branding-for-startups-before-launch",
+      "redirect": "/blog/brand-system-before-launch",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/building-ai-features-without-hallucination-risk",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/chatgpt-vs-custom-ai-for-companies",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/choosing-tech-stack-saas-2026",
+      "redirect": "/blog/nextjs-technical-seo-checklist",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/cloud-cost-control-early-startups",
+      "redirect": "/blog/nextjs-technical-seo-checklist",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/content-clusters-b2b-saas-seo",
+      "redirect": "/blog/local-seo-bangalore-services",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/conversion-copy-b2b-landing-pages",
+      "redirect": "/blog/local-seo-bangalore-services",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/core-web-vitals-marketing-sites",
+      "redirect": "/blog/nextjs-technical-seo-checklist",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/design-systems-for-mvps",
+      "redirect": "/blog/design-system-for-mvp",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/devops-basics-founders-should-demand",
+      "redirect": "/blog/nextjs-technical-seo-checklist",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/ecommerce-seo-technical-foundations",
+      "redirect": "/blog/nextjs-technical-seo-checklist",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/edtech-product-mvp-mistakes",
+      "redirect": "/blog/how-to-scope-an-mvp",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/eeat-signals-young-agencies",
+      "redirect": "/blog/local-seo-bangalore-services",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/email-nurture-after-demo-bookings",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/fintech-onboarding-ux-trust",
+      "redirect": "/blog",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/founder-led-product-discovery",
+      "redirect": "/blog/how-to-scope-an-mvp",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/generative-ai-mvp-scope-guide",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/healthcare-software-compliance-basics-india",
+      "redirect": "/blog",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/how-startups-should-use-llms-in-products",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/how-to-price-ai-features-in-saas",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/how-to-scope-an-mvp",
+      "redirect": "/blog/how-to-scope-an-mvp",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/how-to-write-case-studies-that-rank",
+      "redirect": "/blog/how-to-scope-an-mvp",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/internal-linking-strategy-agency-websites",
+      "redirect": "/blog/local-seo-bangalore-services",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/keyword-research-startup-websites",
+      "redirect": "/blog/local-seo-bangalore-services",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/local-seo-bangalore-software-companies",
+      "redirect": "/blog/local-seo-bangalore-services",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/measure-organic-pipeline-not-vanity",
+      "redirect": "/blog/local-seo-bangalore-services",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/mobile-app-vs-pwa-decision",
+      "redirect": "/blog/how-to-scope-an-mvp",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/multimodal-ai-product-ideas-for-startups",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/paid-ads-need-landing-pages",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/rag-vs-fine-tuning-for-saas",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/react-native-vs-flutter-business-apps",
+      "redirect": "/blog/nextjs-technical-seo-checklist",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/real-estate-crm-build-vs-buy",
+      "redirect": "/blog",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/responsible-ai-checklist-for-founders",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/saas-onboarding-ux-mistakes",
+      "redirect": "/blog/design-system-for-mvp",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/schema-markup-software-agencies",
+      "redirect": "/blog/local-seo-bangalore-services",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/service-page-seo-structure-that-converts",
+      "redirect": "/blog/local-seo-bangalore-services",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/social-content-system-for-founders",
+      "redirect": "/blog/brand-system-before-launch",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/technical-seo-checklist-nextjs",
+      "redirect": "/blog/nextjs-technical-seo-checklist",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/vector-databases-explained-for-product-teams",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/voice-ai-whatsapp-bots-indian-smes",
+      "redirect": "/blog/ai-voice-receptionist-guide",
+      "statusCode": 301
+    },
+    {
+      "route": "/blog/why-nextjs-for-startups",
+      "redirect": "/blog/nextjs-technical-seo-checklist",
+      "statusCode": 301
+    }
+  ]
+}

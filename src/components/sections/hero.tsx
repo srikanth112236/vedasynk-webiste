@@ -29,7 +29,7 @@ export function HeroSection() {
   return (
     <section
       ref={rootRef}
-      className="relative min-h-[100svh] overflow-hidden pt-24"
+      className="relative min-h-[100svh] overflow-hidden pt-16 min-[360px]:pt-20 md:pt-24"
       onMouseMove={(e) => {
         if (reduce) return;
         const rect = e.currentTarget.getBoundingClientRect();
@@ -39,9 +39,11 @@ export function HeroSection() {
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--bg)_0%,var(--bg-soft)_65%,var(--surface-2)_100%)]" />
-        {!reduce && (
-          <motion.div className="absolute inset-0" style={{ background: spotlight }} />
-        )}
+        <motion.div
+          aria-hidden
+          className="absolute inset-0 motion-reduce:hidden"
+          style={{ background: spotlight }}
+        />
         <div
           data-parallax="0.35"
           className="absolute inset-0 opacity-[0.28] [background-image:linear-gradient(rgba(10,10,11,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(10,10,11,0.035)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
@@ -50,38 +52,42 @@ export function HeroSection() {
 
       <div
         data-hero-fade
-        className="container-page relative z-10 grid min-h-[calc(100svh-6rem)] items-center gap-12 pb-24 pt-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pb-28"
+        className="container-page relative z-10 grid min-h-[calc(100svh-5rem)] items-center gap-6 pb-16 pt-2 min-[360px]:gap-10 md:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pb-20"
       >
         <div data-parallax="-0.15" className="flex flex-col justify-center">
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-bg/80 px-3.5 py-1.5 text-xs font-medium text-ink-secondary backdrop-blur-sm"
+            transition={{ duration: reduce ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-bg/80 px-3 py-1.5 text-[11px] font-medium text-ink-secondary backdrop-blur-sm min-[360px]:px-3.5 min-[360px]:text-xs"
           >
             <span className="h-2 w-2 rounded-full bg-accent" />
             Accepting new product &amp; brand projects
           </motion.div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-ink-muted">
+          <div className="mt-5 hidden flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-ink-muted min-[360px]:flex">
             <span>Bangalore HQ</span>
             <span className="h-1 w-1 rounded-full bg-border" />
             <span>Global delivery</span>
-            <span className="h-1 w-1 rounded-full bg-border" />
-            <span>Est. 2025</span>
+            <span className="hidden h-1 w-1 rounded-full bg-border sm:inline-block" />
+            <span className="hidden sm:inline">Est. 2025</span>
           </div>
 
           <TextReveal
             as="h1"
             text="Software, AI systems, and websites that grow your business."
-            className="mt-6 max-w-2xl text-balance text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl lg:text-[3.25rem] lg:leading-[1.06]"
+            className="mt-5 max-w-2xl text-balance text-2xl font-semibold tracking-tight text-ink min-[360px]:text-3xl sm:text-4xl md:text-5xl lg:text-[2.75rem] lg:leading-[1.08] xl:text-[3.25rem] xl:leading-[1.06]"
           />
 
           <motion.p
-            initial={reduce ? false : { opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-[54ch] text-base leading-relaxed text-ink-secondary md:text-lg"
+            transition={{
+              delay: reduce ? 0 : 0.35,
+              duration: reduce ? 0 : 0.55,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="mt-5 max-w-[54ch] text-sm leading-relaxed text-ink-secondary min-[360px]:text-[0.95rem] md:text-lg"
           >
             One senior team in Bangalore. We replace scattered spreadsheets,
             missed customer calls, and slow agencies with custom platforms built
@@ -89,10 +95,14 @@ export function HeroSection() {
           </motion.p>
 
           <motion.div
-            initial={reduce ? false : { opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+            transition={{
+              delay: reduce ? 0 : 0.45,
+              duration: reduce ? 0 : 0.5,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="mt-6 flex flex-wrap items-center gap-4"
           >
             <MagneticWrapper>
               <Button
@@ -121,10 +131,14 @@ export function HeroSection() {
           </motion.div>
 
           <motion.dl
-            initial={reduce ? false : { opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 grid max-w-xl grid-cols-2 gap-5 border-t border-border pt-6 sm:grid-cols-4"
+            transition={{
+              delay: reduce ? 0 : 0.55,
+              duration: reduce ? 0 : 0.5,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="mt-7 hidden max-w-xl grid-cols-2 gap-4 border-t border-border pt-5 min-[360px]:grid sm:grid-cols-4 sm:gap-5 lg:mt-8"
           >
             {[
               { val: "07+", label: "Live platforms" },
@@ -133,10 +147,10 @@ export function HeroSection() {
               { val: "0", label: "Spreadsheets" },
             ].map((stat) => (
               <div key={stat.label}>
-                <dt className="font-mono text-xl font-semibold tracking-tight text-ink tabular-nums md:text-2xl">
+                <dt className="font-mono text-lg font-semibold tracking-tight text-ink tabular-nums md:text-xl xl:text-2xl">
                   {stat.val}
                 </dt>
-                <dd className="mt-1 text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+                <dd className="mt-1 text-[10px] uppercase tracking-[0.12em] text-ink-muted md:text-[11px] md:tracking-[0.14em]">
                   {stat.label}
                 </dd>
               </div>
@@ -146,9 +160,14 @@ export function HeroSection() {
 
         <motion.div
           data-parallax="0.18"
-          initial={reduce ? false : { opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{
+            delay: reduce ? 0 : 0.3,
+            duration: reduce ? 0 : 0.6,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className="hidden lg:block"
         >
           <HeroSystemSwitcher />
         </motion.div>
@@ -156,10 +175,10 @@ export function HeroSection() {
 
       <motion.div
         aria-hidden
-        initial={reduce ? false : { opacity: 0 }}
+        initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.6 }}
-        className="absolute inset-x-0 bottom-8 z-10 flex justify-center"
+        transition={{ delay: reduce ? 0 : 1.1, duration: reduce ? 0 : 0.6 }}
+        className="absolute inset-x-0 bottom-5 z-10 hidden justify-center sm:flex"
       >
         <div className="flex flex-col items-center gap-1 text-ink-muted">
           <span className="text-[10px] uppercase tracking-[0.2em]">Scroll</span>

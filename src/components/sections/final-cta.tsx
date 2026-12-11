@@ -41,7 +41,7 @@ export function FinalCta({
       >
         <div className="mx-auto max-w-2xl text-center">
             <div className="flex justify-center">
-              <Logo height={84} className="h-9" />
+              <Logo height={84} className="h-11" />
             </div>
             <h2 className="mt-6 text-balance text-3xl font-semibold tracking-tight text-ink md:text-4xl">
               {title}

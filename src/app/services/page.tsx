@@ -2,9 +2,9 @@ import { ServicesHubPage } from "@/components/sections/services-hub";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Software, Design & Digital Marketing Services",
+  title: "Software, Design & Growth Services",
   description:
-    "Explore Vedasynk Technologies services in Bangalore—custom website development, mobile apps, UI/UX, branding, SEO, digital marketing, AI, cloud, MVP and SaaS development for startups and SMEs.",
+    "Custom websites, apps, UI/UX, branding, SEO, AI, cloud, and MVP/SaaS builds for startups and SMEs—delivered by one senior Bangalore team.",
   path: "/services",
 });
 

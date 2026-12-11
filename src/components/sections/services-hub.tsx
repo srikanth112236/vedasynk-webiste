@@ -6,6 +6,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FinalCta } from "@/components/sections/final-cta";
+import { HubFaq } from "@/components/sections/hub-faq";
+import { TrustLine } from "@/components/sections/trust-line";
+import { SERVICES_FAQS } from "@/content/hub-faqs";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Reveal, FadeInStagger, FadeItem } from "@/components/motion/reveal";
@@ -331,6 +334,14 @@ export function ServicesHubPage() {
           </Reveal>
         </div>
       </section>
+
+      <HubFaq
+        title="Questions about working with Vedasynk"
+        description="How scope, timelines, and one accountable team fit together."
+        faqs={SERVICES_FAQS}
+      />
+
+      <TrustLine />
 
       <FinalCta
         title="Need a service mix tailored to your stage?"

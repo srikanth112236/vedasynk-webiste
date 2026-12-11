@@ -97,7 +97,9 @@ export function StackedFlagshipShowcase() {
         if (idx === 0) {
           gsap.set(card, { yPercent: 0, scale: 1, opacity: 1 });
         } else {
-          gsap.set(card, { yPercent: 108, scale: 0.96, opacity: 0 });
+          // Keep the incoming card opaque: two translucent text cards overlapping
+          // reads as ghosted copy. It slides over the outgoing card instead.
+          gsap.set(card, { yPercent: 106, scale: 1, opacity: 1 });
         }
       });
 
@@ -125,10 +127,9 @@ export function StackedFlagshipShowcase() {
         tl.to(
           cards[idx - 1],
           {
-            scale: 0.94,
-            yPercent: -6,
-            opacity: 0,
-            duration: 0.85,
+            scale: 0.96,
+            yPercent: -3,
+            duration: 0.8,
             ease: "power2.out",
           },
           stepStart,
@@ -138,8 +139,7 @@ export function StackedFlagshipShowcase() {
           {
             yPercent: 0,
             scale: 1,
-            opacity: 1,
-            duration: 0.85,
+            duration: 0.8,
             ease: "power2.out",
           },
           stepStart,
@@ -152,10 +152,9 @@ export function StackedFlagshipShowcase() {
       cards.forEach((card) => {
         gsap.fromTo(
           card,
-          { y: 24, opacity: 0.45 },
+          { y: 18 },
           {
             y: 0,
-            opacity: 1,
             ease: "none",
             scrollTrigger: {
               trigger: card,
@@ -235,14 +234,14 @@ export function StackedFlagshipShowcase() {
                 style={{ zIndex: idx + 1 }}
                 className="overflow-hidden rounded-3xl border border-border bg-bg shadow-[0_24px_60px_-28px_oklch(16%_0.02_250/0.16)] lg:absolute lg:inset-0"
               >
-                <div className="flex items-center justify-between border-b border-border bg-bg-soft px-6 py-4">
-                  <div className="flex items-center gap-2.5">
-                    <Icon className="h-4 w-4 text-accent" />
-                    <span className="font-mono text-xs font-semibold text-ink tabular-nums">
+                <div className="flex items-center justify-between gap-2 border-b border-border bg-bg-soft px-6 py-4">
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <Icon className="h-4 w-4 shrink-0 text-accent" />
+                    <span className="min-w-0 font-mono text-xs font-semibold text-ink tabular-nums">
                       {stage.code} · {stage.cardHeading}
                     </span>
                   </div>
-                  <span className="rounded-full bg-bg px-2.5 py-0.5 font-mono text-[11px] text-accent">
+                  <span className="shrink-0 rounded-full bg-bg px-2.5 py-0.5 font-mono text-[11px] text-accent">
                     {stage.duration}
                   </span>
                 </div>

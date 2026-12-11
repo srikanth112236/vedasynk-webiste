@@ -84,7 +84,7 @@ const RESOURCES = [
       "What actually drives cost for mobile and web apps—and how Bangalore teams can plan budgets honestly.",
     detail:
       "Transparent cost drivers for mobile app development and web application projects in India: scope, platforms, integrations, design depth, and post-launch support—so founders plan runway with clarity.",
-    href: "/blog/app-development-cost-india",
+    href: "/blog/website-cost-drivers-india",
     cta: "Read the insight",
     keywords: [
       "app development cost India",
@@ -108,7 +108,7 @@ const RESOURCES = [
       "Metadata, performance, and structure patterns that help marketing sites earn organic leads.",
     detail:
       "A practical technical SEO checklist for Next.js websites: metadata, canonicals, Core Web Vitals, internal linking, and schema—built for startups chasing qualified organic traffic.",
-    href: "/blog/technical-seo-checklist-nextjs",
+    href: "/blog/nextjs-technical-seo-checklist",
     cta: "Read the checklist",
     keywords: [
       "technical SEO checklist",
@@ -132,7 +132,7 @@ const RESOURCES = [
       "What brand work startups need before day one—and what can wait until after first users.",
     detail:
       "Prioritise logo, type, colour, and message clarity before launch—so your website, deck, and product UI feel like one company without over-investing in unused brand books.",
-    href: "/blog/branding-for-startups-before-launch",
+    href: "/blog/brand-system-before-launch",
     cta: "Read the guide",
     keywords: [
       "startup branding",

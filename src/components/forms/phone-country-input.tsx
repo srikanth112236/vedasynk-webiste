@@ -134,7 +134,7 @@ export function PhoneCountryInput({
                           setOpen(false);
                         }}
                         className={cn(
-                          "flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-bg-soft",
+                          "flex min-h-11 w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-bg-soft",
                           c.code === countryCode && "bg-bg-soft font-medium",
                         )}
                       >
@@ -155,7 +155,6 @@ export function PhoneCountryInput({
         </div>
 
         <div className="flex min-w-0 flex-1 items-center gap-1.5 px-3">
-          <span className="shrink-0 text-sm text-ink-muted">+{country.dial}</span>
           <input
             id={id}
             type="tel"

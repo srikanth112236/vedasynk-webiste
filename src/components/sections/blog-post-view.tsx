@@ -9,7 +9,6 @@ import { ArrowLeft, ArrowUpRight, TrendingUp, Clock3 } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { BlogPostCard } from "@/components/sections/blog-listing";
 import type { BlogPost } from "@/lib/blog";
-import { SITE } from "@/lib/constants";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -106,7 +105,13 @@ export function BlogPostHero({ post }: { post: BlogPost }) {
               {post.description}
             </p>
             <p className="mt-6 text-sm text-ink-muted">
-              {date} · {SITE.name}
+              By the Vedasynk product team · {date} ·{" "}
+              <Link
+                href="/about"
+                className="font-medium text-ink-secondary underline decoration-border underline-offset-4 hover:text-accent"
+              >
+                Reviewed by Srikanth, Founder &amp; CEO
+              </Link>
             </p>
           </div>
 

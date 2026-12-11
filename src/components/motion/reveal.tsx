@@ -28,17 +28,17 @@ export function Reveal({
   const reduce = useReducedMotion();
   const inView = useInView(ref, { once, margin: "-12% 0px" });
 
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       ref={ref}
       className={cn(className)}
       initial={{ opacity: 0, y }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y }}
-      transition={{ duration: 0.5, delay, ease }}
+      animate={reduce || inView ? { opacity: 1, y: 0 } : { opacity: 0, y }}
+      transition={{
+        duration: reduce ? 0 : 0.5,
+        delay: reduce ? 0 : delay,
+        ease,
+      }}
     >
       {children}
     </motion.div>
@@ -65,10 +65,12 @@ export function TextReveal({
 }) {
   const reduce = useReducedMotion();
   const words = text.split(" ");
-
-  if (reduce) {
-    return <Tag className={className}>{text}</Tag>;
-  }
+  const revealVariants: Variants = reduce
+    ? {
+        hidden: wordVariants.hidden,
+        visible: { y: 0, opacity: 1, transition: { duration: 0 } },
+      }
+    : wordVariants;
 
   return (
     <Tag className={cn(className)}>
@@ -77,7 +79,7 @@ export function TextReveal({
           <motion.span
             className="inline-block"
             custom={i}
-            variants={wordVariants}
+            variants={revealVariants}
             initial="hidden"
             animate="visible"
           >

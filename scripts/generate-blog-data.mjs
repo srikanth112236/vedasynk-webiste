@@ -39,6 +39,7 @@ const posts = files.map((file) => {
     coverAlt: data.coverAlt || undefined,
     subImage: data.subImage || undefined,
     subImageAlt: data.subImageAlt || undefined,
+    faqs: data.faqs || undefined,
     content,
     readingTime: estimateReadingTime(content),
   };

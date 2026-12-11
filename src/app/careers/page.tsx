@@ -1,4 +1,5 @@
 import { FinalCta } from "@/components/sections/final-cta";
+import { HubFaq } from "@/components/sections/hub-faq";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Reveal } from "@/components/motion/reveal";
@@ -7,11 +8,12 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { SITE } from "@/lib/constants";
 import { breadcrumbSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/seo";
+import { CAREERS_FAQS } from "@/content/hub-faqs";
 
 export const metadata = buildMetadata({
-  title: "Careers",
+  title: "Careers at Vedasynk Technologies",
   description:
-    "Join Vedasynk Technologies in Bangalore—an open, founder-led studio building products, brands, and growth systems. Email hr@vedasynk.com.",
+    "Join a small, founder-led Bangalore studio building software, AI, brands, and growth systems. See the disciplines we hire for and how to apply.",
   path: "/careers",
 });
 
@@ -81,8 +83,8 @@ export default function CareersPage() {
       <section className="bg-bg-soft py-16 md:py-24">
         <div className="container-page">
           <SectionHeading
-            title="Sample roles"
-            description="We hire against real pipeline needs. Even if a role is not listed, send a note."
+            title="Disciplines we hire for"
+            description="We hire against real project needs. If your discipline is below, introduce yourself—there may not be an open role today, but good work stays on file."
           />
           <div className="mt-12 space-y-0">
             {ROLES.map((role) => (
@@ -100,8 +102,8 @@ export default function CareersPage() {
                     </p>
                   </div>
                   <Button asChild variant="outline" className="self-center">
-                    <a href={`mailto:${SITE.emailHr}?subject=Application: ${role.title}`}>
-                      Apply
+                    <a href={`mailto:${SITE.emailHr}?subject=Introduction: ${role.title}`}>
+                      Introduce yourself
                     </a>
                   </Button>
                 </div>
@@ -125,6 +127,12 @@ export default function CareersPage() {
           </div>
         </div>
       </section>
+
+      <HubFaq
+        title="Questions before you apply"
+        description="How hiring works, what we look for, and what to send."
+        faqs={CAREERS_FAQS}
+      />
 
       <FinalCta title="Not looking for a job—but need a partner?" />
     </>

@@ -6,6 +6,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FinalCta } from "@/components/sections/final-cta";
+import { HubFaq } from "@/components/sections/hub-faq";
+import { TrustLine } from "@/components/sections/trust-line";
+import { INDUSTRIES_FAQS } from "@/content/hub-faqs";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Reveal, FadeInStagger, FadeItem } from "@/components/motion/reveal";
@@ -94,7 +97,7 @@ export function IndustriesHubPage() {
             <Link
               key={`${industry.slug}-${i}`}
               href={`/industries/${industry.slug}`}
-              className="mx-6 inline-flex items-baseline gap-3 whitespace-nowrap font-display text-2xl tracking-tight text-white/80 transition-colors hover:text-white md:mx-10 md:text-3xl"
+              className="mx-6 inline-flex min-h-11 items-center gap-3 whitespace-nowrap font-display text-2xl tracking-tight text-white/80 transition-colors hover:text-white md:mx-10 md:text-3xl"
             >
               <span className="font-mono text-xs text-white/35">
                 {String((i % INDUSTRIES.length) + 1).padStart(2, "0")}
@@ -205,6 +208,14 @@ export function IndustriesHubPage() {
           </Reveal>
         </div>
       </section>
+
+      <HubFaq
+        title="Questions about industry software"
+        description="Compliance, field work, and how we learn an operation before designing."
+        faqs={INDUSTRIES_FAQS}
+      />
+
+      <TrustLine />
 
       <FinalCta
         title="Building software for your industry?"

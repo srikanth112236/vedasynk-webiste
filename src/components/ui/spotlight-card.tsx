@@ -25,13 +25,11 @@ export function SpotlightCard({
         mouseY.set(e.clientY - rect.top);
       }}
     >
-      {!reduce && (
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{ background: bg }}
-        />
-      )}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:hidden"
+        style={{ background: bg }}
+      />
       <div className="relative z-10 h-full">{children}</div>
     </div>
   );

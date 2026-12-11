@@ -26,7 +26,7 @@ export function localBusinessSchema() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: SITE.name,
-    image: absoluteUrl("/og-default.svg"),
+    image: absoluteUrl("/og-default.png"),
     url: SITE.url,
     telephone: SITE.phone,
     email: SITE.emailSales,
@@ -101,6 +101,9 @@ export function articleSchema(input: {
   datePublished: string;
   dateModified?: string;
   category?: string;
+  image?: string;
+  keywords?: string[];
+  about?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -123,8 +126,11 @@ export function articleSchema(input: {
         url: absoluteUrl("/logo-black.png"),
       },
     },
+    image: absoluteUrl(input.image ?? "/og-default.png"),
     mainEntityOfPage: absoluteUrl(input.path),
     articleSection: input.category,
+    keywords: input.keywords?.join(", "),
+    about: input.about?.map((name) => ({ "@type": "Thing", name })),
   };
 }
 

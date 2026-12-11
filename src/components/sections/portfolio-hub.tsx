@@ -5,6 +5,9 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { FinalCta } from "@/components/sections/final-cta";
+import { HubFaq } from "@/components/sections/hub-faq";
+import { TrustLine } from "@/components/sections/trust-line";
+import { PORTFOLIO_FAQS } from "@/content/hub-faqs";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Reveal } from "@/components/motion/reveal";
@@ -49,23 +52,7 @@ export function PortfolioHubPage() {
         secondaryCta={{ label: "Case studies", href: "/case-studies" }}
       />
 
-      <section className="border-b border-border bg-bg-soft py-10 md:py-14">
-        <div className="container-page max-w-3xl">
-          <Reveal>
-            <SectionHeading
-              title="Work that stays honest about scope"
-              description="We publish engagements where milestones were clear and outcomes measurable. When confidentiality requires it, we describe the problem and result without exposing proprietary detail."
-            />
-            <p className="mt-5 text-sm leading-relaxed text-ink-secondary md:text-base">
-              Looking for a deeper narrative? Open any project for challenge,
-              solution, results, tech, and related services—or request an NDA
-              walkthrough of relevant unpublished work on a discovery call.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="bg-bg py-16 md:py-24">
+      <section className="bg-bg py-12 md:py-20">
         <div className="container-page">
           <Reveal>
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -94,7 +81,7 @@ export function PortfolioHubPage() {
                   aria-selected={active}
                   onClick={() => setFilter(cat)}
                   className={cn(
-                    "border px-3.5 py-1.5 text-sm transition-colors",
+                    "inline-flex min-h-11 items-center border px-3.5 text-sm transition-colors",
                     active
                       ? "border-ink bg-ink text-white"
                       : "border-border text-ink-secondary hover:border-accent hover:text-accent",
@@ -172,6 +159,14 @@ export function PortfolioHubPage() {
           </MagneticWrapper>
         </div>
       </section>
+
+      <HubFaq
+        title="Questions about the work"
+        description="What is live, what stays under NDA, and how to scope something similar."
+        faqs={PORTFOLIO_FAQS}
+      />
+
+      <TrustLine />
 
       <FinalCta
         title="Want similar outcomes for your team?"

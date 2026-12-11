@@ -94,7 +94,7 @@ export function StickyProcessTabs() {
                     aria-selected={isSelected}
                     onClick={() => setActiveId(tab.id)}
                     className={cn(
-                      "rounded-full border px-4 py-2 font-mono text-xs font-medium transition-colors tabular-nums",
+                      "inline-flex min-h-11 items-center rounded-full border px-4 font-mono text-xs font-medium transition-colors tabular-nums",
                       isSelected
                         ? "border-accent bg-accent text-white"
                         : "border-border bg-bg text-ink-secondary hover:border-ink/30 hover:text-ink",

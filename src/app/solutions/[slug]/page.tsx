@@ -4,7 +4,6 @@ import {
   getAllSolutionSlugs,
   getSolution,
 } from "@/content/solutions";
-import { getSolutionExtra } from "@/content/solution-extras";
 import { buildMetadata } from "@/lib/seo";
 
 type Props = {
@@ -19,11 +18,8 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const solution = getSolution(slug);
   if (!solution) return {};
-  const extra = getSolutionExtra(slug);
   return buildMetadata({
-    title: extra
-      ? `${solution.metaTitle} | ${extra.primaryKeyword}`
-      : solution.metaTitle,
+    title: solution.metaTitle,
     description: solution.metaDescription,
     path: `/solutions/${solution.slug}`,
   });

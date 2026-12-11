@@ -33,7 +33,7 @@ export function Logo({
     <Link
       href="/"
       className={cn(
-        "inline-flex h-11 shrink-0 items-center overflow-hidden",
+        "inline-flex h-11 min-h-11 shrink-0 items-center overflow-hidden",
         className,
       )}
       aria-label={`${SITE.name} home`}
@@ -41,11 +41,11 @@ export function Logo({
       <Image
         src={LOGO_SRC[variant]}
         alt={SITE.name}
-        width={width}
+        width={height}
         height={height}
         priority={priority}
-        className="h-auto w-auto object-contain object-left"
-        style={{ height, width: "auto", maxWidth: width }}
+        className="object-contain object-left"
+        style={{ height, width: height, maxWidth: width }}
       />
     </Link>
   );

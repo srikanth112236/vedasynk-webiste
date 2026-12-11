@@ -1,0 +1,148 @@
+---
+title: A Next.js Technical SEO Checklist That Works
+description: >-
+  The Next.js SEO checks that matter after launch: rendering, metadata,
+  canonicals, sitemaps, schema, images, fonts, and the mistakes that hide
+  content from search.
+date: '2026-06-18'
+category: SEO
+slug: nextjs-technical-seo-checklist
+coverImage: >-
+  https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80
+coverAlt: Analytics dashboard used for a Next.js technical SEO checklist
+faqs:
+  - question: Does Next.js automatically make a site SEO-friendly?
+    answer: >-
+      No. It gives you good primitives for rendering and metadata, but titles,
+      canonicals, internal links, content, and performance are still decisions
+      you have to make correctly.
+  - question: Should every page be statically rendered?
+    answer: >-
+      Static rendering is a good default for marketing pages and content.
+      Personalised dashboards and search results can render dynamically, but
+      they usually should not be indexed.
+  - question: Do I need a sitemap if I have internal links?
+    answer: >-
+      Yes. A sitemap is a discovery aid, not a replacement for links. Keep it
+      accurate, exclude noindex and private URLs, and update it when pages are
+      added or removed.
+  - question: What is the most common Next.js SEO mistake?
+    answer: >-
+      Rendering the primary content only on the client, or blocking it behind a
+      loading state. If the HTML does not contain the text, search engines have
+      to work much harder to understand the page.
+  - question: How do I check the rendered HTML?
+    answer: >-
+      Use curl or view-source on the built page, not just the browser inspector.
+      Confirm the title, description, canonical, H1, body copy, and JSON-LD are
+      present before JavaScript runs.
+---
+
+Next.js is a strong default for marketing sites and product front ends, but it does not rank pages by itself. Most technical SEO problems we audit are not framework bugs. They are decisions: content rendered too late, metadata that duplicates, canonicals that point to the wrong place, or a launch that forgot the sitemap.
+
+This is the checklist we run on a built Next.js site, in the order that catches the most expensive mistakes first.
+
+## 1. Check the HTML, not the browser
+
+Open the built page with JavaScript disabled, or use `curl` and search the response. Confirm the following are in the initial HTML:
+
+- The `<title>` and meta description.
+- The canonical URL.
+- The H1 and the main body copy.
+- Internal links to the pages that matter.
+- JSON-LD for the page type.
+
+If the main copy appears only after hydration, you are relying on Google to render JavaScript. It often can, but it is slower and less reliable than shipping the content in the response.
+
+## 2. Make metadata a first-class field
+
+Every indexable page needs:
+
+- A unique title that names the page and the buyer or place.
+- A description between roughly 120 and 160 characters.
+- One canonical URL.
+- Open Graph and Twitter tags for sharing.
+- A robots directive that matches the page's purpose.
+
+Avoid applying a template suffix twice. "Page | Brand | Brand" is a common bug when the page title already contains the brand and the layout template adds it again.
+
+## 3. Decide what should be indexed
+
+Not every route deserves a place in search. Common noindex candidates:
+
+- Thank-you and confirmation pages.
+- Internal search results.
+- Account, admin, and dashboard routes.
+- Thin pagination pages with no unique content.
+- Duplicate landing pages kept only for a campaign.
+
+Use `noindex` and remove those URLs from the sitemap. Do not rely on robots.txt to hide content; it blocks crawling, not indexing, and it can leak the URL.
+
+## 4. Keep the sitemap honest
+
+A sitemap should list canonical, indexable, 200-status URLs. It should not include:
+
+- Redirects.
+- Noindex pages.
+- Private or authenticated routes.
+- The same page under multiple URLs.
+
+Regenerate it when routes change. A sitemap with 200 URLs where 40 redirect is a signal that the site has outgrown its information architecture.
+
+## 5. Use schema for the page, not for decoration
+
+Match the schema to what the page actually is:
+
+- `Organization` and `LocalBusiness` on the site.
+- `Service` on service pages.
+- `Article` on editorial pages with a real author and date.
+- `FAQPage` only when the questions and answers are visible.
+- `BreadcrumbList` on nested pages.
+- `SoftwareApplication` for a product page.
+
+Validate the JSON-LD. A valid graph is more useful than a long one.
+
+## 6. Treat images and fonts as performance work
+
+- Serve correctly sized images with modern formats.
+- Set width and height to prevent layout shift.
+- Lazy-load below-the-fold media; prioritise the hero.
+- Use `next/font` or self-hosted fonts with `font-display: swap`.
+- Avoid loading four font families for one page.
+
+Core Web Vitals are not a ranking guarantee, but slow pages lose users before they convert.
+
+## 7. Build internal links deliberately
+
+Every important page should be reachable within a few clicks from the home page and from at least one relevant page. Use descriptive anchors, not "click here".
+
+Common gaps:
+
+- Service pages that link only to contact.
+- Case studies that are linked only from the portfolio grid.
+- Blog posts that never link to the service they support.
+- Footer links that duplicate the main navigation without adding depth.
+
+## 8. Check the post-launch basics
+
+- The production domain is canonical, not a preview URL.
+- HTTPS and one hostname (with or without `www`) are consistent.
+- 404s return a real 404 status and a useful page.
+- Redirects are single-hop, not chains.
+- Analytics and Search Console are verified.
+- The sitemap is submitted and the robots file is correct.
+
+## A launch checklist
+
+- Initial HTML contains title, description, canonical, H1, copy, and schema.
+- One canonical per page, matching the live hostname.
+- No duplicate titles or descriptions.
+- Noindex on private, search, and thank-you routes.
+- Sitemap contains only canonical 200 URLs.
+- Images have dimensions, alt text, and sensible sizes.
+- Fonts are limited and self-hosted.
+- Internal links reach every money page.
+- 404 and redirect behaviour are tested.
+- Search Console and analytics are live before the first campaign.
+
+For the content side of search, pair this with [local SEO for service businesses](/blog/local-seo-bangalore-services). For implementation, see [web development](/services/web-development).

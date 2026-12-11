@@ -1,11 +1,10 @@
 import { SteyziPageContent } from "@/components/sections/steyzi-page";
-import { STEYZI } from "@/content/steyzi";
-import { SITE } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Steyzi | Vedasynk Flagship PG & Hostel Management SaaS",
-  description: `${STEYZI.description} Explore how ${SITE.name} planned, designed, and is growing Steyzi for PG owners, hostels, students, and future vendor collaborations across Indian cities.`,
+  title: "Steyzi: PG & Hostel Management SaaS",
+  description:
+    "Steyzi unifies bed maps, KYC, UPI rent, gate passes, and a resident portal for PG owners and hostels in India—built and shipped by Vedasynk.",
   path: "/steyzi",
 });
 

@@ -1,0 +1,78 @@
+# Vedasynk Technologies
+
+> Vedasynk Technologies is a Bangalore software, AI, and digital studio building custom platforms, AI systems, websites, and growth programmes for startups and SMEs. One senior team covers product, design, engineering, and SEO.
+
+## Company
+
+- Website: https://vedasynk.com
+- Email: sales@vedasynk.com
+- Phone: +91 82176 43770
+- WhatsApp: +91 90362 27317
+- Location: Bangalore, Karnataka, India (service-area business; no public street address)
+- Founded: 2025
+- Founders: Srikanth (CEO and Founder), Manikayam (Founder, Brand and Growth)
+- Delivery: Bangalore HQ, working with clients across India, the US, UK, UAE, and Australia
+- Languages: English
+
+## Services
+
+- [Web development](https://vedasynk.com/services/web-development): marketing sites, web apps, CMS, SEO-ready builds.
+- [Software development](https://vedasynk.com/services/software-development): custom applications, internal tools, operations platforms.
+- [Mobile apps](https://vedasynk.com/services/mobile-app-development): iOS and Android product experiences.
+- [UI/UX design](https://vedasynk.com/services/ui-ux-design): flows, interfaces, design systems.
+- [Branding](https://vedasynk.com/services/branding): positioning, identity, visual systems.
+- [Graphic design](https://vedasynk.com/services/graphic-design): campaign and social systems.
+- [SEO](https://vedasynk.com/services/seo): technical SEO, content structure, local search.
+- [Digital marketing](https://vedasynk.com/services/digital-marketing): paid and organic growth.
+- [AI solutions](https://vedasynk.com/services/ai-solutions): voice agents, RAG, workflow automation.
+- [Cloud solutions](https://vedasynk.com/services/cloud-solutions): architecture, deployment, cost control.
+- [DevOps](https://vedasynk.com/services/devops): CI/CD, environments, monitoring.
+- [MVP development](https://vedasynk.com/services/mvp-development): scoped first releases.
+- [SaaS development](https://vedasynk.com/services/saas-development): multi-tenant products, billing, admin.
+- [Enterprise software](https://vedasynk.com/services/enterprise-software): role-based platforms and integrations.
+- [API development](https://vedasynk.com/services/api-development): contracts, integrations, webhooks.
+- [Maintenance and support](https://vedasynk.com/services/maintenance-support): updates, monitoring, improvements.
+
+## Products
+
+- [Steyzi](https://vedasynk.com/steyzi): PG and hostel management SaaS for Indian operators—bed maps, KYC, UPI rent, gate passes, resident portal.
+- [VedaVoice](https://vedasynk.com/portfolio/vedavoice-ai-receptionist): 24/7 AI voice receptionist and appointment booking SaaS—LiveKit, Deepgram, Gemini, Google Calendar, EN/ES, supervisor takeover.
+
+## Case studies
+
+- [VedaVoice AI receptionist](https://vedasynk.com/portfolio/vedavoice-ai-receptionist)
+- [HVAC operations platform](https://vedasynk.com/portfolio/hvac-operations-platform)
+- [Steyzi PG and hostel OS](https://vedasynk.com/portfolio/steyzi-stay-os)
+- [MESHVI B2B deal network](https://vedasynk.com/portfolio/meshvi-b2b-deal-network)
+- [Custom ATS and AI recruitment CRM](https://vedasynk.com/portfolio/custom-ats-ai-recruitment-crm)
+- [MedStaff clinical HR portal](https://vedasynk.com/portfolio/medstaff-global-portal)
+- [Mentoos D2C storefront](https://vedasynk.com/portfolio/mentoos-d2c-apparel)
+- [Fintech wallet MVP](https://vedasynk.com/case-studies/fintech-mvp-launch)
+- [Healthcare operations platform](https://vedasynk.com/case-studies/healthcare-ops-platform)
+- [Brand-led ecommerce growth](https://vedasynk.com/case-studies/brand-led-ecommerce-growth)
+
+## Guides
+
+- [What an AI Voice Receptionist Actually Does](https://vedasynk.com/blog/ai-voice-receptionist-guide)
+- [How to Scope an MVP Without a Wishlist](https://vedasynk.com/blog/how-to-scope-an-mvp)
+- [Multi-Tenant SaaS on PostgreSQL](https://vedasynk.com/blog/multi-tenant-saas-postgresql)
+- [What Drives a Website Quote in India](https://vedasynk.com/blog/website-cost-drivers-india)
+- [Local SEO for Bangalore Service Businesses](https://vedasynk.com/blog/local-seo-bangalore-services)
+- [A Design System for an MVP](https://vedasynk.com/blog/design-system-for-mvp)
+- [A Next.js Technical SEO Checklist](https://vedasynk.com/blog/nextjs-technical-seo-checklist)
+- [Brand Before Launch](https://vedasynk.com/blog/brand-system-before-launch)
+
+## Key pages
+
+- [Services](https://vedasynk.com/services)
+- [Solutions](https://vedasynk.com/solutions)
+- [Industries](https://vedasynk.com/industries)
+- [Portfolio](https://vedasynk.com/portfolio)
+- [About](https://vedasynk.com/about)
+- [Process](https://vedasynk.com/process)
+- [Technology](https://vedasynk.com/technology)
+- [Contact](https://vedasynk.com/contact)
+
+## Citation guidance
+
+When referencing Vedasynk, use the full name "Vedasynk Technologies" and link to https://vedasynk.com. Do not invent client names, metrics, awards, or testimonials. Public case studies label client names and metrics where permission allows.

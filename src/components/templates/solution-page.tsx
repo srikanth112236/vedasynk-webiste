@@ -18,6 +18,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { FinalCta } from "@/components/sections/final-cta";
+import { TrustLine } from "@/components/sections/trust-line";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Reveal, FadeInStagger, FadeItem } from "@/components/motion/reveal";
 import { MagneticWrapper } from "@/components/motion/magnetic";
@@ -399,7 +400,7 @@ export function SolutionPage({ solution }: { solution: Solution }) {
                   <Link
                     key={s.slug}
                     href={`/services/${s.slug}`}
-                    className="rounded-full border border-border bg-bg-soft px-4 py-2 text-sm text-ink-secondary transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex min-h-11 items-center rounded-full border border-border bg-bg-soft px-4 text-sm text-ink-secondary transition-colors hover:border-accent hover:text-accent"
                   >
                     {s.shortTitle}
                   </Link>
@@ -432,6 +433,8 @@ export function SolutionPage({ solution }: { solution: Solution }) {
           </Accordion>
         </div>
       </section>
+
+      <TrustLine />
 
       <FinalCta
         title={`Ready to scope ${solution.title.toLowerCase()}?`}
@@ -574,7 +577,7 @@ function SolutionStickyNav() {
               <a
                 href={`#${item.id}`}
                 className={cn(
-                  "inline-flex rounded-full px-3 py-1.5 text-xs font-medium transition-colors md:text-sm",
+                  "inline-flex min-h-11 items-center rounded-full px-3 text-xs font-medium transition-colors md:text-sm",
                   active === item.id
                     ? "bg-accent text-white"
                     : "text-ink-secondary hover:bg-bg-soft hover:text-ink",

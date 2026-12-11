@@ -26,9 +26,9 @@ import { buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/constants";
 
 export const metadata = buildMetadata({
-  title: `${SITE.name} | Custom Software, AI Systems, Websites & Growth`,
+  title: `${SITE.name} | Software, AI & Growth`,
   description:
-    "Vedasynk Technologies is a Bangalore software, AI, and digital agency building all-in-one business platforms, 24/7 AI voice receptionists, custom websites, mobile apps, branding, and SEO/AEO growth systems for startups and SMEs worldwide.",
+    "Vedasynk Technologies builds custom software, AI systems, websites, and growth systems for startups and SMEs—one senior Bangalore team, global delivery.",
   path: "/",
 });
 

@@ -20,11 +20,8 @@ export function MagneticWrapper({
   const springX = useSpring(x, { stiffness: 260, damping: 18, mass: 0.4 });
   const springY = useSpring(y, { stiffness: 260, damping: 18, mass: 0.4 });
 
-  if (reduce) {
-    return <div className={cn("inline-flex", className)}>{children}</div>;
-  }
-
   function onMove(e: React.MouseEvent) {
+    if (reduce) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -40,7 +37,7 @@ export function MagneticWrapper({
   return (
     <motion.div
       ref={ref}
-      style={{ x: springX, y: springY }}
+      style={{ x: reduce ? 0 : springX, y: reduce ? 0 : springY }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       className={cn("inline-flex will-change-transform", className)}

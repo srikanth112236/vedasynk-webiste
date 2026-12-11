@@ -232,13 +232,12 @@ function TiltCard({ children }: { children: React.ReactNode }) {
   const springRx = useSpring(rx, { stiffness: 200, damping: 20 });
   const springRy = useSpring(ry, { stiffness: 200, damping: 20 });
 
-  if (reduce) return <div>{children}</div>;
-
   return (
     <motion.div
       ref={ref}
-      style={{ rotateX: springRx, rotateY: springRy, transformPerspective: 900 }}
+      style={reduce ? undefined : { rotateX: springRx, rotateY: springRy, transformPerspective: 900 }}
       onMouseMove={(e) => {
+        if (reduce) return;
         const el = ref.current;
         if (!el) return;
         const rect = el.getBoundingClientRect();
@@ -251,7 +250,7 @@ function TiltCard({ children }: { children: React.ReactNode }) {
         rx.set(0);
         ry.set(0);
       }}
-      className="h-full will-change-transform"
+      className={`h-full ${reduce ? "" : "will-change-transform"}`}
     >
       {children}
     </motion.div>
@@ -379,7 +378,7 @@ export function GrowthSignalsSection() {
                       key={chip.label}
                       type="button"
                       onClick={() => setActive(i)}
-                      className={`rounded-full border px-3.5 py-2 text-left text-xs font-medium transition-all md:text-sm ${
+                      className={`inline-flex min-h-11 items-center rounded-full border px-3.5 py-2 text-left text-xs font-medium transition-all md:text-sm ${
                         active === i
                           ? "border-accent bg-accent text-white shadow-sm"
                           : "border-border bg-bg-soft text-ink-secondary hover:border-accent/50 hover:text-ink"
@@ -398,7 +397,7 @@ export function GrowthSignalsSection() {
                   </p>
                   <Link
                     href={KEYWORD_CHIPS[active]?.href ?? "/services"}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                    className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent hover:underline"
                   >
                     {KEYWORD_CHIPS[active]?.cta ?? "Learn more"}
                     <ArrowUpRight className="h-3.5 w-3.5" />

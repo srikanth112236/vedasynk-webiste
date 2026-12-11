@@ -26,6 +26,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { FinalCta } from "@/components/sections/final-cta";
+import { TrustLine } from "@/components/sections/trust-line";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Reveal, FadeInStagger, FadeItem } from "@/components/motion/reveal";
 import { MagneticWrapper } from "@/components/motion/magnetic";
@@ -478,6 +479,8 @@ export function ServicePage({ service }: { service: Service }) {
         </div>
       </section>
 
+      <TrustLine />
+
       <FinalCta
         title={`Ready to start ${service.shortTitle.toLowerCase()} with Vedasynk?`}
         description={`Talk to our Bangalore team about your ${service.shortTitle.toLowerCase()} goals. We’ll clarify scope and share a realistic timeline.`}
@@ -617,18 +620,16 @@ function ServiceDetailHero({
 
         <Reveal delay={0.12}>
           <div className="relative rounded-3xl p-[1px] shadow-[0_28px_70px_-32px_oklch(16%_0.02_250/0.22)]">
-            {!reduce && (
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
-              >
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                  className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_290deg,oklch(49%_0.19_258)_330deg,oklch(68%_0.14_190)_355deg,transparent_360deg)] opacity-75"
-                />
-              </div>
-            )}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl motion-reduce:hidden"
+            >
+              <motion.div
+                animate={reduce ? undefined : { rotate: 360 }}
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_290deg,oklch(49%_0.19_258)_330deg,oklch(68%_0.14_190)_355deg,transparent_360deg)] opacity-75"
+              />
+            </div>
             <div className="relative rounded-[calc(1.5rem-1px)] border border-border/80 bg-bg/95 p-6 backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-border pb-3.5">
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink">
@@ -696,7 +697,7 @@ function ServiceStickyNav() {
               <a
                 href={`#${item.id}`}
                 className={cn(
-                  "inline-flex rounded-full px-3 py-1.5 text-xs font-medium transition-colors md:text-sm",
+                  "inline-flex min-h-11 items-center rounded-full px-3 text-xs font-medium transition-colors md:text-sm",
                   active === item.id
                     ? "bg-accent text-white"
                     : "text-ink-secondary hover:bg-bg-soft hover:text-ink",

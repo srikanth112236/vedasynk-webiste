@@ -12,6 +12,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { FinalCta } from "@/components/sections/final-cta";
+import { TrustLine } from "@/components/sections/trust-line";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Reveal, FadeInStagger, FadeItem } from "@/components/motion/reveal";
 import { MagneticWrapper } from "@/components/motion/magnetic";
@@ -211,6 +212,8 @@ export function IndustryPage({ industry }: { industry: Industry }) {
           </Accordion>
         </div>
       </section>
+
+      <TrustLine />
 
       <FinalCta
         title={`Building for ${industry.title.toLowerCase()}?`}
