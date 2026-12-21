@@ -53,6 +53,7 @@
 
 ## Guides
 
+- [Model Context Protocol (MCP) for Business Automation: A Practical Guide](https://vedasynk.com/blog/mcp-business-automation-guide)
 - [Brand Consulting Services Checklist for Bangalore Startups](https://vedasynk.com/blog/brand-consulting-checklist-bangalore)
 - [HVAC Field-Service Operations OS: Architecture of a One-Login Platform](https://vedasynk.com/blog/hvac-field-service-software-architecture)
 - [Custom ATS & AI Recruitment CRM: Build vs Buy](https://vedasynk.com/blog/custom-ats-vs-off-the-shelf-crm)
