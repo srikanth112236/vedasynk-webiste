@@ -66,6 +66,8 @@ Healthcare, Education, Real Estate, Finance, SaaS, Startups, Retail & Ecommerce,
 
 ## Technical Guides (https://vedasynk.com/blog)
 
+- [Brand Consulting Services Checklist for Bangalore Startups](https://vedasynk.com/blog/brand-consulting-checklist-bangalore)
+- [HVAC Field-Service Operations OS: Architecture of a One-Login Platform](https://vedasynk.com/blog/hvac-field-service-software-architecture)
 - [Custom ATS & AI Recruitment CRM: Build vs Buy](https://vedasynk.com/blog/custom-ats-vs-off-the-shelf-crm)
 - [PG & Hostel Management Software vs Registers and WhatsApp](https://vedasynk.com/blog/pg-hostel-management-software-vs-registers)
 - [Custom Software vs No-Code MVP: Which Should You Build?](https://vedasynk.com/blog/custom-software-vs-no-code-mvp)

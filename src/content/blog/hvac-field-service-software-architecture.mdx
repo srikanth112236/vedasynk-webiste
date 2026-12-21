@@ -1,0 +1,73 @@
+---
+title: 'HVAC Field-Service Operations OS: Architecture of a One-Login Platform'
+description: >-
+  How Vedasynk designed a single-login HVAC operations platform uniting CMS,
+  CRM, dispatch, revision-locked quotations, invoicing, and payroll in 25 screens.
+date: '2026-12-21'
+category: Engineering
+slug: hvac-field-service-software-architecture
+coverImage: >-
+  https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1400&q=80
+coverAlt: Engineering operations workflow representing field-service software architecture
+faqs:
+  - question: Why do HVAC contractors replace multiple tools with one operations OS?
+    answer: >-
+      Juggling a disconnected website, spreadsheets, inbox, dispatch board, and
+      invoicing app causes double-bookings, re-keyed totals, and stale customer
+      records. One shared database links every enquiry, job, quote, invoice, and
+      payroll entry on a single timeline.
+  - question: What workspaces are included in the HVAC operations platform?
+    answer: >-
+      The reference build unites 25 connected screens across 5 role-based
+      workspaces in one login: public website & Content Studio CMS, CRM,
+      dispatch, quotations & invoicing, and payroll/newsletters.
+  - question: How does the Content Studio CMS avoid breaking the live website?
+    answer: >-
+      Every change writes to an immutable revision ledger supporting site-level,
+      page-level, and field-level rollback. Updates publish to open browsers in
+      under 10 seconds without requiring a code deploy.
+  - question: What stack powers the platform?
+    answer: >-
+      Next.js, TypeScript, PostgreSQL, role-based authentication, and Tailwind
+      CSS.
+  - question: Can this one-login architecture be adapted to other field-service businesses?
+    answer: >-
+      Yes. The same shared-record pattern fits plumbing, electrical, solar,
+      facility management, and multi-branch maintenance teams.
+---
+
+Service contractors rarely suffer from a lack of software. They suffer from **too many disconnected tools**: a marketing website in one place, enquiries in a shared inbox, scheduling on a whiteboard or spreadsheet, quotes in PDFs, and invoices in a separate accounting tool.
+
+In Vedasynk's [HVAC operations platform reference build](/portfolio/hvac-operations-platform) (`Coolvane HVAC`), we replaced that stack with a **single-login Operations OS**: **25 connected screens across 5 role-based workspaces**.
+
+## One shared record from enquiry to payroll
+
+Instead of syncing fragile webhooks between five SaaS tools, every workflow writes to the same **PostgreSQL** record:
+
+1. A **public website enquiry** becomes a scored CRM lead immediately.
+2. Sales converts the lead into a **dispatch job** with no re-keying.
+3. Technicians and managers issue a **revision-locked quotation**.
+4. Approved work flows straight into **invoicing** and **payroll commissions** on one shared timeline.
+
+Because every role reads and updates the same source of truth inside **role-based authentication**, double-bookings and mismatched totals disappear.
+
+## Content Studio CMS with immutable rollback
+
+Non-technical operations teams need to update service pages, seasonal offers, and banners without waiting on a developer deploy—without risking a broken live site.
+
+The built-in **Content Studio CMS** solves both:
+
+- **Immutable revision ledger** recording every change
+- **Site, page, and field-level rollback** so mistakes undo in seconds
+- **Fast publishing**: updates appear in open browsers in **under 10 seconds** without a full rebuild
+
+## Core technical stack
+
+- **Frontend & SSR:** Next.js, TypeScript, Tailwind CSS
+- **Database:** PostgreSQL
+- **Access control:** Role-based authentication across 5 workspaces
+- **Auditability:** Shared timeline and immutable CMS revision history
+
+## Building a white-label operations OS?
+
+If your service business—or SaaS product—is outgrowing spreadsheets and disconnected apps, explore our [enterprise software](/services/enterprise-software), [SaaS development](/services/saas-development), and [web development](/services/web-development) services, or [book a discovery call](/contact) with Vedasynk Technologies.

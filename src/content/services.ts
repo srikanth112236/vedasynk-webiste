@@ -472,9 +472,9 @@ export const SERVICES: Service[] = [
     slug: "branding",
     title: "Branding",
     shortTitle: "Branding",
-    metaTitle: "Brand Identity & Branding Services",
+    metaTitle: "Brand Consulting & Identity Services Bangalore",
     metaDescription:
-      "Brand identity and systems from Vedasynk—positioning, visual identity, and guidelines that keep product, web, and campaigns coherent.",
+      "Brand consulting services in Bangalore from Vedasynk—positioning, visual identity, and guidelines that keep product, web, and campaigns coherent.",
     heroHeadline: "Brand systems that make every touchpoint feel intentional",
     heroSubhead:
       "We help startups and growing companies define who they are, how they look, and how they speak—so marketing and product stop drifting apart.",

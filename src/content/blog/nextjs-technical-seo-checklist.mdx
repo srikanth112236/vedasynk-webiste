@@ -54,6 +54,11 @@ Open the built page with JavaScript disabled, or use `curl` and search the respo
 
 If the main copy appears only after hydration, you are relying on Google to render JavaScript. It often can, but it is slower and less reliable than shipping the content in the response.
 
+A quick **JavaScript SEO checklist** before launch:
+- Confirm key headings, copy, prices, and links appear in the raw server/static HTML—not only after `useEffect`.
+- Keep navigation and internal links as real `<a href="...">` tags rather than click-only `<div>` handlers.
+- Verify canonical, robots, and JSON-LD tags render once in `<head>` or initial HTML without client-side mutations.
+
 ## 2. Make metadata a first-class field
 
 Every indexable page needs:
