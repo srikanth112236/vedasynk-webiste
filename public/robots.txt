@@ -4,6 +4,21 @@ Allow: /
 Disallow: /api/
 Disallow: /thank-you
 
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
@@ -14,7 +29,12 @@ Allow: /
 Disallow: /api/
 Disallow: /thank-you
 
-User-agent: Googlebot
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
+User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/
 Disallow: /thank-you

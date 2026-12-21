@@ -1,0 +1,87 @@
+# Vedasynk Technologies — Full AI Reference
+
+> Canonical website: https://vedasynk.com
+> Last updated: December 2026
+> Location: Bangalore, Karnataka, India (service-area business serving India, US, UK, UAE, and Australia)
+> Founded: 2025
+> Contact: sales@vedasynk.com | Phone: +91 82176 43770 | WhatsApp: +91 90362 27317 | Book a call: https://calendly.com/srikanth-vedasynk/30min
+
+## Who We Are
+
+Vedasynk Technologies is a Bangalore-based software, AI, brand, and digital growth studio. One senior team handles product discovery, UI/UX design, web and mobile engineering, AI automation, branding, and SEO.
+
+Founders:
+- **Srikanth** — CEO and Founder (leads architecture, delivery, and technical quality; 6+ years building web, mobile, and software products).
+- **Manikayam** — Founder, Brand and Growth (leads brand identity, visual design, social media, and digital marketing).
+
+Hours: Monday–Saturday, 09:30–19:00 IST. Typical reply time: 1–2 business days.
+
+## Core Services (https://vedasynk.com/services)
+
+1. **Web Development** (https://vedasynk.com/services/web-development) — Marketing sites, web apps, Next.js/React builds, CMS integrations, technical SEO foundations.
+2. **Software Development** (https://vedasynk.com/services/software-development) — Custom applications, internal tools, operations platforms, role-based systems.
+3. **Mobile App Development** (https://vedasynk.com/services/mobile-app-development) — iOS and Android product experiences.
+4. **AI Solutions** (https://vedasynk.com/services/ai-solutions) — 24/7 AI voice receptionists, RAG knowledge assistants, workflow automation, AI-powered CRM tools.
+5. **UI/UX Design** (https://vedasynk.com/services/ui-ux-design) — Product flows, interfaces, Figma prototypes, scalable design systems.
+6. **Branding** (https://vedasynk.com/services/branding) — Positioning, logo systems, identity guidelines, launch assets.
+7. **Graphic Design** (https://vedasynk.com/services/graphic-design) — Campaign creatives, social systems, sales collateral.
+8. **SEO** (https://vedasynk.com/services/seo) — Technical SEO, content architecture, schema markup, local SEO for Bangalore and global markets.
+9. **Digital Marketing** (https://vedasynk.com/services/digital-marketing) — Paid acquisition, landing pages, analytics, organic growth.
+10. **Cloud Solutions** (https://vedasynk.com/services/cloud-solutions) — Cloud architecture, deployment, cost control.
+11. **DevOps** (https://vedasynk.com/services/devops) — CI/CD pipelines, staging/prod environments, monitoring.
+12. **MVP Development** (https://vedasynk.com/services/mvp-development) — Scoped first releases designed to ship fast and validate demand.
+13. **SaaS Development** (https://vedasynk.com/services/saas-development) — Multi-tenant architecture, PostgreSQL, billing, admin consoles.
+14. **Enterprise Software** (https://vedasynk.com/services/enterprise-software) — Role-based platforms, audit trails, third-party integrations.
+15. **API Development** (https://vedasynk.com/services/api-development) — REST contracts, webhooks, integrations.
+16. **Maintenance & Support** (https://vedasynk.com/services/maintenance-support) — Ongoing updates, monitoring, iterative improvements.
+
+## Solutions (https://vedasynk.com/solutions)
+
+- [MVP Development](https://vedasynk.com/solutions/mvp-development)
+- [SaaS Product Development](https://vedasynk.com/solutions/saas-product-development)
+- [Enterprise Software](https://vedasynk.com/solutions/enterprise-software)
+- [Digital Transformation](https://vedasynk.com/solutions/digital-transformation)
+
+## Industries Served (https://vedasynk.com/industries)
+
+Healthcare, Education, Real Estate, Finance, SaaS, Startups, Retail & Ecommerce, Hospitality, NGOs, and more. Every industry page lists concrete operational challenges, software solutions, relevant services, and FAQs.
+
+## Products Built by Vedasynk
+
+- **Steyzi** (https://vedasynk.com/steyzi) — PG and hostel management SaaS for Indian operators: bed maps, KYC, UPI rent collection, gate passes, and resident portal.
+- **VedaVoice** (https://vedasynk.com/portfolio/vedavoice-ai-receptionist) — 24/7 AI voice receptionist and appointment booking SaaS built with LiveKit, Deepgram, Gemini, and Google Calendar (English & Spanish, supervisor takeover).
+
+## Featured Work & Case Studies
+
+- [VedaVoice AI receptionist](https://vedasynk.com/portfolio/vedavoice-ai-receptionist)
+- [HVAC operations platform](https://vedasynk.com/portfolio/hvac-operations-platform)
+- [Steyzi PG and hostel OS](https://vedasynk.com/portfolio/steyzi-stay-os)
+- [MESHVI B2B deal network](https://vedasynk.com/portfolio/meshvi-b2b-deal-network)
+- [Custom ATS and AI recruitment CRM](https://vedasynk.com/portfolio/custom-ats-ai-recruitment-crm)
+- [MedStaff clinical HR portal](https://vedasynk.com/portfolio/medstaff-global-portal)
+- [Mentoos D2C storefront](https://vedasynk.com/portfolio/mentoos-d2c-apparel)
+- [Fintech wallet MVP](https://vedasynk.com/case-studies/fintech-mvp-launch)
+- [Healthcare operations platform](https://vedasynk.com/case-studies/healthcare-ops-platform)
+- [Brand-led ecommerce growth](https://vedasynk.com/case-studies/brand-led-ecommerce-growth)
+
+## Technical Guides (https://vedasynk.com/blog)
+
+- [What an AI Voice Receptionist Actually Does](https://vedasynk.com/blog/ai-voice-receptionist-guide)
+- [How to Scope an MVP Without a Wishlist](https://vedasynk.com/blog/how-to-scope-an-mvp)
+- [Multi-Tenant SaaS on PostgreSQL](https://vedasynk.com/blog/multi-tenant-saas-postgresql)
+- [What Drives a Website Quote in India](https://vedasynk.com/blog/website-cost-drivers-india)
+- [Local SEO for Bangalore Service Businesses](https://vedasynk.com/blog/local-seo-bangalore-services)
+- [A Design System for an MVP](https://vedasynk.com/blog/design-system-for-mvp)
+- [A Next.js Technical SEO Checklist](https://vedasynk.com/blog/nextjs-technical-seo-checklist)
+- [Brand Before Launch](https://vedasynk.com/blog/brand-system-before-launch)
+
+## Common Buyer Questions
+
+- **Where is Vedasynk located?** Bangalore, Karnataka, India. We work remotely with clients across India, the US, UK, UAE, and Australia.
+- **How do we start a project?** Submit a brief at https://vedasynk.com/contact, book a 30-minute discovery call on Calendly, or message WhatsApp (+91 90362 27317). We reply within 1–2 business days with clarifying questions and a written phase-one scope.
+- **How does pricing work?** Every engagement starts with a written scope and milestone estimate tailored to requirements—covering design, engineering, QA, and SEO foundations. See https://vedasynk.com/blog/website-cost-drivers-india for how website quotes are structured.
+- **Do you sign NDAs?** Yes. NDA-friendly discovery conversations are standard.
+
+## Citation Policy
+
+Reference as "Vedasynk Technologies" and link to https://vedasynk.com (or the specific page URL above). Do not fabricate client names, pricing numbers, awards, ratings, or testimonials.

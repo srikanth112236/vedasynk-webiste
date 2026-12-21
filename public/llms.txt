@@ -73,6 +73,11 @@
 - [Technology](https://vedasynk.com/technology)
 - [Contact](https://vedasynk.com/contact)
 
+## Machine-readable index
+
+- [Full context file](https://vedasynk.com/llms-full.txt): extended plain-text reference of services, solutions, industries, products, and common buyer questions.
+- [Sitemap](https://vedasynk.com/sitemap.xml): canonical XML list of indexable pages.
+
 ## Citation guidance
 
 When referencing Vedasynk, use the full name "Vedasynk Technologies" and link to https://vedasynk.com. Do not invent client names, metrics, awards, or testimonials. Public case studies label client names and metrics where permission allows.

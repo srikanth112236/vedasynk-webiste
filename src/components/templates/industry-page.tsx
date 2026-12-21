@@ -19,7 +19,7 @@ import { MagneticWrapper } from "@/components/motion/magnetic";
 import { ParallaxBand } from "@/components/motion/parallax-band";
 import { Button } from "@/components/ui/button";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import type { Industry } from "@/content/industries";
 import { getIndustry } from "@/content/industries";
 import { getIndustryExtra } from "@/content/industry-extras";
@@ -55,6 +55,11 @@ export function IndustryPage({ industry }: { industry: Industry }) {
             { name: "Industries", path: "/industries" },
             { name: industry.title, path: `/industries/${industry.slug}` },
           ]),
+          serviceSchema({
+            name: `${industry.title} Software & Digital Solutions`,
+            description: industry.metaDescription,
+            path: `/industries/${industry.slug}`,
+          }),
           faqSchema(industry.faqs),
         ]}
       />

@@ -16,6 +16,7 @@ const LINK_EVENT_RULES: Array<{
     event: "whatsapp_click",
   },
   { match: (href) => href.includes("calendly.com/"), event: "book_call_click" },
+  { match: (href) => href.includes("/contact#book"), event: "book_call_cta_click" },
   { match: (href) => href.startsWith("mailto:"), event: "email_click" },
 ];
 
@@ -45,8 +46,14 @@ export function GoogleAnalytics() {
       const rule = LINK_EVENT_RULES.find((item) => item.match(href));
       if (!rule) return;
 
+      const linkText = (anchor.textContent ?? "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 80);
+
       trackEvent(rule.event, {
         link_url: href,
+        link_text: linkText || undefined,
         page_path: window.location.pathname,
       });
     }

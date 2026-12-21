@@ -62,6 +62,28 @@ export function organizationSchema() {
     ],
     sameAs: Object.values(SITE.social),
     foundingDate: String(SITE.foundedYear),
+    founder: [
+      { "@type": "Person", name: "Srikanth", jobTitle: "CEO and Founder" },
+      {
+        "@type": "Person",
+        name: "Manikayam",
+        jobTitle: "Founder, Brand and Growth",
+      },
+    ],
+    knowsAbout: [
+      "Custom software development",
+      "Web development",
+      "Mobile app development",
+      "AI voice agents",
+      "RAG and workflow automation",
+      "Multi-tenant SaaS development",
+      "MVP development",
+      "UI/UX design",
+      "Branding",
+      "Technical SEO",
+      "Local SEO",
+      "Digital marketing",
+    ],
   };
 }
 
