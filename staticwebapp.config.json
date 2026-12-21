@@ -26,11 +26,6 @@
       "statusCode": 301
     },
     {
-      "route": "/blog/page/2",
-      "redirect": "/blog",
-      "statusCode": 301
-    },
-    {
       "route": "/blog/page/3",
       "redirect": "/blog",
       "statusCode": 301

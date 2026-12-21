@@ -454,7 +454,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     services: [
       "saas-development",
-      "ai-development",
+      "ai-solutions",
       "ui-ux-design",
       "web-development",
     ],
@@ -522,7 +522,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     services: [
       "enterprise-software",
-      "ai-development",
+      "ai-solutions",
       "ui-ux-design",
       "api-development",
     ],

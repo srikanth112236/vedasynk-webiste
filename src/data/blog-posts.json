@@ -1,5 +1,71 @@
 [
   {
+    "title": "Custom ATS & AI Recruitment CRM: Build vs Buy",
+    "description": "Honest comparison of building a custom ATS and AI recruitment CRM versus buying off-the-shelf hiring software—workflow fit, AI matching, cost, and scale.",
+    "date": "2026-12-21",
+    "category": "AI",
+    "slug": "custom-ats-vs-off-the-shelf-crm",
+    "coverImage": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=80",
+    "coverAlt": "Recruiting team reviewing candidate pipeline and workflow stages",
+    "faqs": [
+      {
+        "question": "Should a staffing agency build a custom ATS or buy one?",
+        "answer": "Buy an off-the-shelf ATS if your hiring workflow is standard and you have fewer than ten recruiters. Build a custom ATS and AI recruitment CRM when per-seat licensing, custom client submission portals, specialized AI matching, or agency fee tracking force your team back into spreadsheets."
+      },
+      {
+        "question": "What features belong in an AI recruitment CRM?",
+        "answer": "Core modules include client intake, AI job description drafting, structured resume extraction, semantic candidate-to-role scoring, multi-stage shortlisting, client feedback portals, interview scheduling, and placement fee tracking."
+      },
+      {
+        "question": "How does AI resume matching avoid bad shortlists?",
+        "answer": "Good AI matching extracts structured fields—skills, years, location, domain, and notice period—before scoring candidates against explicit role criteria, and lets recruiters override or explain every shortlist decision."
+      },
+      {
+        "question": "Can a custom ATS integrate with existing email and calendars?",
+        "answer": "Yes. A custom platform exposes clean APIs and webhooks to sync calendars, email threads, client portals, and exported PDF candidate packs."
+      },
+      {
+        "question": "How long does it take to ship a phase-one recruitment CRM?",
+        "answer": "A focused phase-one pipeline covering intake, parsing, matching, and shortlisting typically ships in six to twelve weeks once workflow stages are locked."
+      }
+    ],
+    "content": "\nStaffing agencies and high-volume hiring teams usually start on spreadsheets, email threads, and a generic ATS. That works until recruiters spend more time formatting resumes, chasing client feedback, and reconciling placement fees than talking to candidates.\n\nThe decision to **buy** an off-the-shelf tool or **build** a custom ATS + AI recruitment CRM comes down to workflow fit, seat economics, and whether your matching process is a real competitive edge.\n\n## Custom ATS + AI CRM vs Off-the-Shelf Software\n\n| Factor | Off-the-Shelf ATS | Custom ATS + AI Recruitment CRM |\n|---|---|---|\n| **Setup speed** | Days to weeks | 6–12 weeks for phase one |\n| **Workflow fit** | Standard hiring pipeline | Built for your exact stages and approvals |\n| **AI resume parsing & matching** | Often rigid add-on or per-credit fee | Tailored structured extraction & scoring |\n| **Client submission portal** | Basic or locked to higher tiers | Branded client portal & feedback loop |\n| **Placement & fee tracking** | Usually requires spreadsheets/ERP | Built directly into the pipeline |\n| **Per-seat cost at scale** | Grows linearly with recruiters | Predictable infrastructure + ownership |\n| **Data ownership & export** | Vendor-controlled schemas | Full PostgreSQL ownership & PDF export |\n\n## When buying off-the-shelf is the smarter choice\n\nBuy a standard SaaS ATS when:\n\n- Your team runs a single straightforward hiring pipeline (apply → screen → interview → offer).\n- You do not need custom client-facing submission portals or split-fee agency accounting.\n- You want something live this week with minimal engineering maintenance.\n\nForcing a custom build before your recruitment process stabilizes usually wastes budget on requirements that change twice a month.\n\n## When building a custom AI recruitment CRM pays off\n\nBuild custom when **two or more** of these are true:\n\n- Recruiters export candidates out of the ATS into Excel just to track client submissions and feedback.\n- Per-seat and AI-credit fees rise faster than placements.\n- Your differentiation depends on **fast, accurate shortlisting** across niche domains.\n- You need one unified system from **client intake to verified placement**.\n\n## What we built inside our Custom ATS + AI Recruitment CRM\n\nIn Vedasynk's [Custom ATS + AI Recruitment CRM case study](/portfolio/custom-ats-ai-recruitment-crm), the system covers a **10-stage pipeline** across an 18-screen product architecture built with React, TypeScript, Node.js, PostgreSQL, and AI matching:\n\n1. Client intake and role briefing\n2. AI-assisted job description drafting\n3. Structured resume extraction\n4. Semantic candidate-to-role scoring\n5. Ranked shortlist curation\n6. Branded client submission portal and feedback loop\n7. Interview coordination\n8. Offer and placement verification\n9. Placement fee tracking\n10. Formatted candidate PDF exports\n\n## Planning a build-vs-buy decision?\n\nIf your agency is outgrowing spreadsheets or paying for disconnected hiring tools, explore our [enterprise software](/services/enterprise-software), [AI solutions](/services/ai-solutions), and [API development](/services/api-development) capabilities—or [book a discovery call](/contact) with Vedasynk Technologies to map a realistic phase-one scope.\n",
+    "readingTime": "2 min read"
+  },
+  {
+    "title": "Custom Software vs No-Code MVP: Which Should You Build?",
+    "description": "A practical decision guide comparing custom Next.js/PostgreSQL MVPs against no-code builders—speed, cost, ownership, SEO, and when to switch.",
+    "date": "2026-12-21",
+    "category": "Engineering",
+    "slug": "custom-software-vs-no-code-mvp",
+    "coverImage": "https://images.unsplash.com/photo-1519389950473-47ba027847c5?auto=format&fit=crop&w=1400&q=80",
+    "coverAlt": "Product team comparing architecture and development options for an MVP",
+    "faqs": [
+      {
+        "question": "When is no-code better than custom software for an MVP?",
+        "answer": "No-code is faster and cheaper when you are testing an unvalidated idea with a simple form, directory, or internal workflow over one to two weeks and do not need complex permissions, high performance, or custom integrations."
+      },
+      {
+        "question": "When should you choose a custom MVP from day one?",
+        "answer": "Choose custom software when the product handles multi-tenant customer data, strict role-based permissions, real-time workflows (such as AI voice or live dispatch), custom billing, or SEO-critical public pages."
+      },
+      {
+        "question": "Can a no-code MVP rank well on Google?",
+        "answer": "Simple marketing sites can rank, but complex no-code web apps often suffer from slower mobile performance, rigid URL structures, and limited schema control compared with static or server-rendered Next.js builds."
+      },
+      {
+        "question": "Is migrating off no-code expensive?",
+        "answer": "Yes—migration usually requires rebuilding the frontend, data model, and automations from scratch. Treat a no-code prototype as a throwaway test, not a permanent foundation."
+      },
+      {
+        "question": "How long does a custom phase-one MVP take?",
+        "answer": "A tightly scoped custom MVP with one core workflow, auth, PostgreSQL, and deployment typically ships in four to ten weeks."
+      }
+    ],
+    "content": "\nFounders often ask whether to validate with a no-code builder or invest in custom software from day one. Neither choice is universally right. The wrong choice is picking no-code for a complex multi-tenant SaaS—or spending three months writing custom code before testing whether anyone wants the workflow.\n\n## Custom MVP vs No-Code Builder\n\n| Factor | No-Code MVP | Custom Software MVP |\n|---|---|---|\n| **Speed to prototype** | Days to 2 weeks | 4–10 weeks (focused phase one) |\n| **Upfront investment** | Lower | Higher, milestone-based |\n| **Complex logic & roles** | Quickly becomes fragile | Clean server-side permissions & RLS |\n| **Mobile performance & SEO** | Often heavier / limited markup | Full control over Core Web Vitals & JSON-LD |\n| **AI & real-time integrations** | Basic webhook glue | Streaming APIs, workers, voice, webhooks |\n| **Long-term ownership** | Tied to platform limits & pricing | Full Git repo & PostgreSQL ownership |\n| **Migration effort later** | Usually a full rewrite | Extend incrementally from the same base |\n\n## Use no-code when validating demand\n\nNo-code shines when your main question is **\"Will users sign up or pay for this?\"** and your workflow is simple:\n\n- Waitlist or concierge service site\n- Simple internal tracker or approval form\n- Low-volume directory or manual booking flow\n\nIf a spreadsheet plus a landing page answers the question in seven days, build that first.\n\n## Build custom software when the workflow *is* the product\n\nMove straight to a clean custom stack (such as Next.js, TypeScript, and PostgreSQL) when:\n\n- You sell B2B SaaS requiring **strict tenant isolation** and role-based access.\n- Your product relies on **custom APIs, real-time AI, payments, or offline/field workflows**.\n- Organic search and fast mobile loading matter to customer acquisition.\n- Investors or enterprise buyers will audit security, backups, and code ownership.\n\nFor architecture specifics, read our [MVP System Design Blueprint](/blog/mvp-system-design-blueprint) and [How to Scope an MVP Without a Wishlist](/blog/how-to-scope-an-mvp).\n\n## Ready to decide with real numbers?\n\nCompare your requirements against a written phase-one plan. Explore Vedasynk's [MVP development](/services/mvp-development), [custom software development](/services/software-development), and [web development](/services/web-development) services—or [book a discovery call](/contact) and we will tell you honestly whether no-code or custom makes more sense for your stage.\n",
+    "readingTime": "2 min read"
+  },
+  {
     "title": "MVP System Design Blueprint for Startups",
     "description": "A practical MVP system design blueprint covering architecture layers, database choices, API contracts, auth, observability, and cost traps before you build.",
     "date": "2026-12-21",
@@ -31,6 +97,39 @@
     ],
     "content": "\nGood MVP system design is not a stripped-down diagram of a unicorn's architecture. It is the smallest reliable system that validates your core business loop, handles real customer data safely, and lets you iterate every week without rewriting the foundation.\n\nIf you have not finalized scope yet, start with [How to Scope an MVP Without a Wishlist](/blog/how-to-scope-an-mvp) and pair your build with [A Design System for an MVP](/blog/design-system-for-mvp). Once the core flow is agreed, this blueprint maps every technical layer you actually need.\n\n## 1. Start with one modular monolith\n\nMost early startups lose months wiring up service discovery, message brokers, and six separate repositories before they have ten paying customers. A modular monolith gives you the opposite trade-off: one codebase, one deployment pipeline, and strict internal folders by domain (`auth`, `billing`, `projects`, `notifications`).\n\n- **Frontend and API together** when the product is web-first (for example, Next.js with a clean typed API layer).\n- **Separate worker process** only when you run long-running or latency-sensitive tasks such as video transcoding, scheduled digests, webhooks, or real-time voice streams.\n- **Typed contracts** between frontend and backend so schema changes fail at build time instead of in production.\n\nTeams that want a production-ready foundation from day one usually pair this layout with our [MVP development](/services/mvp-development) and [custom software development](/services/software-development) delivery milestones.\n\n## 2. Use one relational database (PostgreSQL)\n\nChoose **PostgreSQL** as your default system of record. It handles strict transactions, foreign keys, `JSONB` for genuinely flexible attributes, indexing, and tenant isolation via row-level security.\n\nBefore writing feature code, model the five core tables that rarely change:\n\n1. `organizations` (or `workspaces`) for tenant ownership\n2. `users` and `memberships` with explicit roles\n3. Core domain entity (orders, bookings, candidates, properties)\n4. `audit_events` for status changes and high-stakes actions\n5. `subscriptions` or `invoices` synced with your payment gateway\n\nIf you are building a B2B product with multiple customer accounts, read [Multi-Tenant SaaS on PostgreSQL](/blog/multi-tenant-saas-postgresql) and plan your [SaaS development](/services/saas-development) schema before onboarding your first pilot tenant.\n\n## 3. Keep authentication and authorization boring\n\nDo not build custom cryptography or homemade password reset flows for a phase-one launch. Use a proven authentication library or managed identity provider, store roles in your own database, and enforce permissions on the server—never only in the UI.\n\n- Verify tenant ownership on every read and write endpoint.\n- Use short-lived tokens for external workers and webhooks.\n- Log admin overrides and role changes.\n- Rate-limit login, signup, and public form endpoints from day one.\n\n## 4. Design APIs for reliability, not cleverness\n\nConsistent REST endpoints with predictable error responses beat clever abstractions every time. Validate every input payload at the boundary, make webhook handlers **idempotent** (safe to retry without double-charging or duplicating rows), and return pagination on every list endpoint.\n\nExternal integrations—payments, WhatsApp, email, calendars, CRMs—should sit behind thin adapter modules. When a provider changes an API or experiences an outage, you isolate the blast radius to one file and retry safely.\n\n## 5. Minimum viable cloud and observability\n\nYou do not need Kubernetes to launch an MVP. A managed container or serverless host with staging and production environments, automated deploys on merge, and managed PostgreSQL with daily point-in-time backups covers most teams well past their first thousand users.\n\nThree observability checks belong in week one:\n\n- **Structured error tracking** with request IDs so bugs are reproducible in minutes.\n- **Uptime alerts** on `/health` and checkout/booking flows.\n- **Core product analytics** tracking signups, activation, and lead submissions—not just page views.\n\nOur [cloud solutions](/services/cloud-solutions) and [DevOps](/services/devops) teams keep infrastructure lean so monthly hosting stays predictable while you validate demand.\n\n## 6. Common MVP system design mistakes\n\n- **Building for 10 million users before getting 10.** Premature sharding, multi-region active-active databases, and event buses slow feature velocity to a crawl.\n- **Skipping staging and backups.** One bad migration on a live database can destroy early customer trust.\n- **Hiding business rules inside UI components.** Any rule about pricing, limits, or access must live in the backend.\n- **Ignoring mobile and slow networks.** Test core screens on a mid-range phone over throttled mobile data before launch.\n\n## Turn the blueprint into a phase-one build\n\nIf you want a second pair of eyes on your architecture—or a fixed-scope phase-one plan covering database schema, APIs, UI, and deployment—[book a discovery call](/contact) with the Vedasynk engineering team in Bangalore. We reply within one to two business days with concrete recommendations.\n",
     "readingTime": "4 min read"
+  },
+  {
+    "title": "PG & Hostel Management Software vs Registers and WhatsApp",
+    "description": "How Indian PG owners and hostel operators compare dedicated Stay OS software against paper registers, Excel sheets, and WhatsApp groups.",
+    "date": "2026-12-21",
+    "category": "Product",
+    "slug": "pg-hostel-management-software-vs-registers",
+    "coverImage": "https://images.unsplash.com/photo-1560448204-e02f11328773?auto=format&fit=crop&w=1400&q=80",
+    "coverAlt": "Modern co-living and PG accommodation interior",
+    "faqs": [
+      {
+        "question": "What is the difference between a PG app and Excel or WhatsApp?",
+        "answer": "Excel and WhatsApp keep occupancy, rent screenshots, KYC documents, and visitor logs scattered across disconnected chats and files. Dedicated PG management software unifies live bed maps, digital KYC, automated QR/UPI rent tracking, visitor OTPs, and gate passes in one system."
+      },
+      {
+        "question": "Who benefits most from PG and hostel management software?",
+        "answer": "Paying Guest owners, student hostel wardens, and multi-property co-living operators in India who manage dozens to hundreds of beds and want faster rent collection, cleaner occupancy visibility, and auditable gate passes."
+      },
+      {
+        "question": "How does automated UPI rent collection work?",
+        "answer": "Each resident gets a digital rent schedule linked to QR/UPI payment flows with automatic overdue reminders, replacing manual screenshot chasing on WhatsApp."
+      },
+      {
+        "question": "Can parents and wardens approve student gate passes digitally?",
+        "answer": "Yes. Residents submit a gate-pass request from the resident portal, and parents or wardens approve it digitally with a timestamped record and visitor OTP verification where needed."
+      },
+      {
+        "question": "Does PG software work well on mobile data?",
+        "answer": "It should. Steyzi runs on Next.js and Cloudflare Workers at the edge so owners, wardens, and residents get fast mobile load times across India."
+      }
+    ],
+    "content": "\nMost Paying Guest (PG) accommodations and student hostels in India still run on a mix of paper registers, spreadsheets, and noisy WhatsApp groups. That works for one small floor. The moment an operator manages multiple buildings, late-night gate passes, deposits, and monthly rent cycles, manual tracking leaks both cash and time.\n\nThis guide compares **paper registers + WhatsApp** against a dedicated **PG & hostel operating system** like [Steyzi](/steyzi).\n\n## Dedicated PG Software vs Registers & WhatsApp\n\n| Workflow | Paper Registers & WhatsApp | Dedicated PG Software (Steyzi) |\n|---|---|---|\n| **Bed occupancy** | Memory, phone calls, outdated sheets | Live floor and bed occupancy map |\n| **Resident KYC** | Loose photocopies or chat images | Digital KYC and e-sign onboarding |\n| **Rent collection** | Manual WhatsApp reminders & screenshots | Automated QR/UPI rent tracking & reminders |\n| **Visitor logs** | Unverified paper entry book | Visitor OTP verification |\n| **Gate passes** | Phone calls to parents/wardens | Digital parent/warden-approved gate passes |\n| **Resident self-service** | Constant calls to manager | Dedicated resident portal |\n| **Multi-branch visibility** | Separate notebooks per building | One owner control panel |\n\n## Where manual management breaks first\n\n1. **Uncollected or late rent.** When rent confirmations live as screenshots inside WhatsApp chats, missed payments slip past the due date unnoticed.\n2. **Double-booked or vacant beds.** Without a live bed map, staff miss upcoming vacancies or quote the wrong room availability.\n3. **Weak security & audit trail.** Paper visitor registers are hard to search, easy to skip, and give parents no real-time visibility into student gate passes.\n4. **Move-in friction.** Collecting ID proofs, agreements, and deposits manually slows onboarding and creates support calls.\n\n## How Steyzi solves it in one Stay OS\n\nVedasynk built [Steyzi](/steyzi) (also documented in the [Steyzi portfolio case study](/portfolio/steyzi-stay-os)) specifically for Indian PG and hostel operators:\n\n- **Owner control panel** for live floor/bed maps, rent status, and resident records\n- **Dedicated resident portal** for move-in onboarding, rent payments, and requests\n- **Digital KYC / e-sign** replacing paper files\n- **Automated QR/UPI rent tracking** and overdue reminders\n- **Visitor OTPs and parent-approved gate passes**\n- **Built on Next.js, TypeScript, PostgreSQL, and Cloudflare Workers** for fast edge performance on mobile networks\n\n## Building a vertical SaaS platform for your industry?\n\nWhether you are a PG operator exploring [Steyzi](/steyzi) or a founder planning a niche SaaS product with similar multi-role workflows, check our [SaaS development](/services/saas-development) and [cloud solutions](/services/cloud-solutions) services—or [book a discovery call](/contact) with Vedasynk Technologies.\n",
+    "readingTime": "2 min read"
   },
   {
     "title": "Inside VedaVoice: Architecture of a Sub-Second AI Voice Receptionist",
