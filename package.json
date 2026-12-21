@@ -9,6 +9,7 @@
     "lint": "eslint",
     "generate:countries": "node scripts/generate-countries-phone.mjs",
     "generate:blog": "node scripts/generate-blog-data.mjs",
+    "indexnow": "node scripts/submit-indexnow.mjs",
     "prebuild": "npm run generate:blog",
     "postinstall": "node scripts/patch-opennext-windows.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
