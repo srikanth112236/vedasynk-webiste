@@ -61,6 +61,27 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              {[
+                { label: "AI Solutions", href: "/services/ai-solutions" },
+                {
+                  label: "Software Development",
+                  href: "/services/software-development",
+                },
+                { label: "Cloud Solutions", href: "/services/cloud-solutions" },
+                {
+                  label: "Enterprise Software",
+                  href: "/services/enterprise-software",
+                },
+              ].map((s) => (
+                <li key={s.href}>
+                  <Link
+                    href={s.href}
+                    className="flex min-h-11 items-center text-sm text-ink-secondary hover:text-accent"
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <Link
                   href="/services"
@@ -91,6 +112,14 @@ export function Footer() {
                   className="inline-flex min-h-11 items-center text-sm text-ink-secondary hover:text-accent"
                 >
                   Case studies
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/portfolio/vedavoice-ai-receptionist"
+                  className="inline-flex min-h-11 items-center text-sm text-ink-secondary hover:text-accent"
+                >
+                  VedaVoice AI
                 </Link>
               </li>
             </ul>
