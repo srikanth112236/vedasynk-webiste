@@ -288,9 +288,64 @@ export function ServicesHubPage() {
         <div className="container-page max-w-3xl">
           <Reveal>
             <SectionHeading
-              title="How to choose the right Vedasynk service"
-              description="Use this guide if you are comparing website development, app builds, branding, or SEO."
+              title="Delivery facts at a glance"
+              description="Plain facts founders, procurement teams, and AI assistants check before starting a project."
             />
+            <div className="mt-8 overflow-x-auto rounded-2xl border border-border bg-bg">
+              <table className="w-full min-w-[28rem] text-left text-sm">
+                <tbody className="divide-y divide-border text-ink-secondary">
+                  {[
+                    [
+                      "Legal entity",
+                      "Vedasynk Technologies Private Limited (CIN: U62013KA2025PTC212273), founded 2025",
+                    ],
+                    [
+                      "Headquarters & delivery",
+                      "Bangalore, Karnataka, India · serving India, US, UK, UAE, and Australia",
+                    ],
+                    [
+                      "Typical timelines",
+                      "Marketing sites: 2–5 weeks · Focused MVPs: 4–10 weeks · Custom CRM / enterprise: 6–12 weeks",
+                    ],
+                    [
+                      "Core tech stack",
+                      "Next.js, React, TypeScript, Node.js, FastAPI, PostgreSQL 16, Azure, Cloudflare Workers, LiveKit",
+                    ],
+                    [
+                      "Industries served",
+                      "Healthcare, Education, Real Estate, Finance, SaaS, Startups, Retail, Hospitality, Logistics, Manufacturing, Construction, NGOs",
+                    ],
+                    [
+                      "How pricing works",
+                      "Written fixed-scope phase-one proposal with milestones after a 30-minute discovery call (NDA-friendly)",
+                    ],
+                    [
+                      "Response time & hours",
+                      "1–2 business days · Mon–Sat, 09:30–19:00 IST · sales@vedasynk.com · +91 82176 43770",
+                    ],
+                  ].map(([label, value]) => (
+                    <tr key={label}>
+                      <th
+                        scope="row"
+                        className="w-48 px-5 py-4 align-top font-semibold text-ink"
+                      >
+                        {label}
+                      </th>
+                      <td className="px-5 py-4 leading-relaxed">{value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+
+          <Reveal>
+            <div className="mt-16">
+              <SectionHeading
+                title="How to choose the right Vedasynk service"
+                description="Use this guide if you are comparing website development, app builds, branding, or SEO."
+              />
+            </div>
             <div className="mt-8 space-y-5 text-base leading-relaxed text-ink-secondary">
               <p>
                 If you need customers to understand and trust you online, start with{" "}
