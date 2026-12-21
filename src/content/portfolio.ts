@@ -139,7 +139,7 @@ export const PROJECTS: PortfolioProject[] = [
       "Deployed on Azure Container Apps with 7 tiered SaaS plans",
     ],
     services: [
-      "ai-development",
+      "ai-solutions",
       "saas-development",
       "api-development",
       "ui-ux-design",

@@ -1,5 +1,71 @@
 [
   {
+    "title": "MVP System Design Blueprint for Startups",
+    "description": "A practical MVP system design blueprint covering architecture layers, database choices, API contracts, auth, observability, and cost traps before you build.",
+    "date": "2026-12-21",
+    "category": "Engineering",
+    "slug": "mvp-system-design-blueprint",
+    "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+    "coverAlt": "Software architecture and system metrics dashboard for MVP planning",
+    "faqs": [
+      {
+        "question": "What should an MVP system design include?",
+        "answer": "An MVP system design should cover core user flows, a single relational database schema, authentication and authorization, API contracts, error logging, backups, and a repeatable deployment pipeline. Skip microservices and multi-region setups until real traffic demands them."
+      },
+      {
+        "question": "Monolith or microservices for an MVP?",
+        "answer": "Start with a modular monolith. It keeps deployment, debugging, and schema changes fast for a small team. Split out a worker or service only when a specific workload—such as real-time voice or heavy batch jobs—has clear scaling or isolation needs."
+      },
+      {
+        "question": "Which database works best for most SaaS MVPs?",
+        "answer": "PostgreSQL covers relational data, JSONB flexibility, full-text search, and row-level security in one engine. Adding a second database early usually doubles operational work without solving a real problem."
+      },
+      {
+        "question": "How do you avoid over-engineering while staying scalable?",
+        "answer": "Keep module boundaries clean, index foreign keys and query paths, add automated backups, and measure slow requests. Clean boundaries let you extract services later without slowing down your first release."
+      },
+      {
+        "question": "How long does it take to design and ship a phase-one MVP?",
+        "answer": "Most focused B2B or consumer MVPs take four to ten weeks when scope is locked around one core workflow and one primary user role."
+      }
+    ],
+    "content": "\nGood MVP system design is not a stripped-down diagram of a unicorn's architecture. It is the smallest reliable system that validates your core business loop, handles real customer data safely, and lets you iterate every week without rewriting the foundation.\n\nIf you have not finalized scope yet, start with [How to Scope an MVP Without a Wishlist](/blog/how-to-scope-an-mvp) and pair your build with [A Design System for an MVP](/blog/design-system-for-mvp). Once the core flow is agreed, this blueprint maps every technical layer you actually need.\n\n## 1. Start with one modular monolith\n\nMost early startups lose months wiring up service discovery, message brokers, and six separate repositories before they have ten paying customers. A modular monolith gives you the opposite trade-off: one codebase, one deployment pipeline, and strict internal folders by domain (`auth`, `billing`, `projects`, `notifications`).\n\n- **Frontend and API together** when the product is web-first (for example, Next.js with a clean typed API layer).\n- **Separate worker process** only when you run long-running or latency-sensitive tasks such as video transcoding, scheduled digests, webhooks, or real-time voice streams.\n- **Typed contracts** between frontend and backend so schema changes fail at build time instead of in production.\n\nTeams that want a production-ready foundation from day one usually pair this layout with our [MVP development](/services/mvp-development) and [custom software development](/services/software-development) delivery milestones.\n\n## 2. Use one relational database (PostgreSQL)\n\nChoose **PostgreSQL** as your default system of record. It handles strict transactions, foreign keys, `JSONB` for genuinely flexible attributes, indexing, and tenant isolation via row-level security.\n\nBefore writing feature code, model the five core tables that rarely change:\n\n1. `organizations` (or `workspaces`) for tenant ownership\n2. `users` and `memberships` with explicit roles\n3. Core domain entity (orders, bookings, candidates, properties)\n4. `audit_events` for status changes and high-stakes actions\n5. `subscriptions` or `invoices` synced with your payment gateway\n\nIf you are building a B2B product with multiple customer accounts, read [Multi-Tenant SaaS on PostgreSQL](/blog/multi-tenant-saas-postgresql) and plan your [SaaS development](/services/saas-development) schema before onboarding your first pilot tenant.\n\n## 3. Keep authentication and authorization boring\n\nDo not build custom cryptography or homemade password reset flows for a phase-one launch. Use a proven authentication library or managed identity provider, store roles in your own database, and enforce permissions on the server—never only in the UI.\n\n- Verify tenant ownership on every read and write endpoint.\n- Use short-lived tokens for external workers and webhooks.\n- Log admin overrides and role changes.\n- Rate-limit login, signup, and public form endpoints from day one.\n\n## 4. Design APIs for reliability, not cleverness\n\nConsistent REST endpoints with predictable error responses beat clever abstractions every time. Validate every input payload at the boundary, make webhook handlers **idempotent** (safe to retry without double-charging or duplicating rows), and return pagination on every list endpoint.\n\nExternal integrations—payments, WhatsApp, email, calendars, CRMs—should sit behind thin adapter modules. When a provider changes an API or experiences an outage, you isolate the blast radius to one file and retry safely.\n\n## 5. Minimum viable cloud and observability\n\nYou do not need Kubernetes to launch an MVP. A managed container or serverless host with staging and production environments, automated deploys on merge, and managed PostgreSQL with daily point-in-time backups covers most teams well past their first thousand users.\n\nThree observability checks belong in week one:\n\n- **Structured error tracking** with request IDs so bugs are reproducible in minutes.\n- **Uptime alerts** on `/health` and checkout/booking flows.\n- **Core product analytics** tracking signups, activation, and lead submissions—not just page views.\n\nOur [cloud solutions](/services/cloud-solutions) and [DevOps](/services/devops) teams keep infrastructure lean so monthly hosting stays predictable while you validate demand.\n\n## 6. Common MVP system design mistakes\n\n- **Building for 10 million users before getting 10.** Premature sharding, multi-region active-active databases, and event buses slow feature velocity to a crawl.\n- **Skipping staging and backups.** One bad migration on a live database can destroy early customer trust.\n- **Hiding business rules inside UI components.** Any rule about pricing, limits, or access must live in the backend.\n- **Ignoring mobile and slow networks.** Test core screens on a mid-range phone over throttled mobile data before launch.\n\n## Turn the blueprint into a phase-one build\n\nIf you want a second pair of eyes on your architecture—or a fixed-scope phase-one plan covering database schema, APIs, UI, and deployment—[book a discovery call](/contact) with the Vedasynk engineering team in Bangalore. We reply within one to two business days with concrete recommendations.\n",
+    "readingTime": "4 min read"
+  },
+  {
+    "title": "Inside VedaVoice: Architecture of a Sub-Second AI Voice Receptionist",
+    "description": "How Vedasynk architected VedaVoice on LiveKit Cloud, Deepgram Nova-3, Gemini 2.5 Flash, FastAPI, PostgreSQL 16 RLS, and Azure Container Apps.",
+    "date": "2026-12-21",
+    "category": "AI",
+    "slug": "vedavoice-ai-architecture",
+    "coverImage": "https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=1400&q=80",
+    "coverAlt": "Modern studio microphone representing real-time AI voice architecture",
+    "faqs": [
+      {
+        "question": "What stack powers VedaVoice?",
+        "answer": "VedaVoice runs on LiveKit Cloud for real-time media rooms, Deepgram Nova-3 for speech-to-text, Gemini 2.5 Flash for reasoning, Inworld or Rime for speech synthesis, FastAPI for the control plane, PostgreSQL 16 with row-level security, Next.js for the dashboard, and Azure Container Apps."
+      },
+      {
+        "question": "How does VedaVoice keep latency under 1.1 seconds?",
+        "answer": "Audio stays in a streaming LiveKit media room with telephony noise cancellation and semantic end-of-turn detection. Speech recognition, LLM reasoning, and voice synthesis stream continuously rather than waiting for full turns to buffer."
+      },
+      {
+        "question": "Does the voice worker access the database directly?",
+        "answer": "No. The voice worker never touches PostgreSQL directly. It communicates through a separate control plane using short-lived signed tokens, while PostgreSQL row-level security isolates every tenant."
+      },
+      {
+        "question": "How does human supervisor takeover work?",
+        "answer": "Supervisors see the live call transcript in the dashboard and can whisper silent guidance to the agent, barge into the LiveKit room, or take over the call in one click."
+      },
+      {
+        "question": "Can VedaVoice handle English and Spanish calls?",
+        "answer": "Yes. VedaVoice supports bilingual English and Spanish conversations, direct Google Calendar booking, 100-point automated call QA, and 20 industry packs."
+      }
+    ],
+    "content": "\nBuilding an AI voice receptionist that sounds good in a recorded video is easy. Building one that answers real phone calls on the first ring, handles noisy callers, books directly into Google Calendar, isolates tenant data, and lets a human supervisor step in live is a real-time systems problem.\n\nFor the product overview and capabilities, visit the [VedaVoice case study](/portfolio/vedavoice-ai-receptionist) or read [What an AI Voice Receptionist Actually Does](/blog/ai-voice-receptionist-guide). This post breaks down the engineering decisions behind VedaVoice.\n\n## The core pipeline: streaming from ring to response\n\nEvery inbound call lands on an IP-allowlisted SIP trunk and joins a **LiveKit Cloud** media room. Inside that session, a dedicated voice worker coordinates three streaming stages:\n\n1. **Speech-to-text (`Deepgram Nova-3`)** with telephony noise cancellation so background traffic, shop floors, or clinic chatter do not derail intent detection.\n2. **Reasoning (`Gemini 2.5 Flash`)** grounded in the tenant's approved pricing, hours, policies, and service-area rules.\n3. **Speech synthesis (`Inworld / Rime`)** streaming audio back immediately as phrases complete.\n\nSemantic end-of-turn detection lets callers pause naturally without being cut off, while barge-in handling stops the AI instantly when the caller interrupts. The target across the full loop is **under 1.1 seconds end-to-end**.\n\n## Isolating the voice worker from the database\n\nReal-time media workers and multi-tenant databases should not share broad credentials. In VedaVoice, **the voice worker never touches PostgreSQL directly**:\n\n- A **FastAPI** control plane on **Azure Container Apps** owns authentication, tenant rules, calendar writes, and billing across 7 tiered SaaS plans.\n- Voice workers receive **short-lived signed tokens** scoped to a single call and tenant.\n- **PostgreSQL 16** enforces **row-level security (RLS)** so tenant records stay isolated at the database layer, not just in application queries.\n\nThis architecture follows the same isolation principles described in [Multi-Tenant SaaS on PostgreSQL](/blog/multi-tenant-saas-postgresql).\n\n## Booking without double-booking\n\nThe calendar is where most voice demos break. VedaVoice integrates directly with **Google Calendar API** to check live availability before offering a slot, confirms caller details, and writes the confirmed appointment back inside the same call session.\n\nEach business configures one of **20 industry packs** (covering common service questions, booking fields, and escalation boundaries) so teams can go live in around **15 minutes** without writing prompts from scratch.\n\n## Live human oversight and 100-point call QA\n\nAutomated answering works best when supervisors stay in control. The **Next.js** operations dashboard gives managers:\n\n- **Live transcript streaming** while the call is active\n- **Whisper controls** to guide the AI silently mid-call\n- **Barge-in and one-click takeover** to move a caller straight to a human\n- **100-point automated call QA** scoring latency, sentiment, and policy adherence after every call\n\nEvery decision—from token expiry to call QA scoring—supports the reliability bar required by clinics, home-service teams, legal offices, and growing SMBs.\n\n## Planning a custom AI voice or workflow system?\n\nIf your team wants to build a production voice agent, RAG assistant, or multi-tenant AI SaaS rather than a fragile prototype, explore our [AI solutions](/services/ai-solutions), [SaaS development](/services/saas-development), and [API development](/services/api-development) services, or [book a discovery call](/contact) with Vedasynk Technologies.\n",
+    "readingTime": "3 min read"
+  },
+  {
     "title": "What an AI Voice Receptionist Actually Does",
     "description": "A practical look at AI phone receptionists: latency, grounding, calendar booking, human takeover, and the compliance checks that matter before you buy.",
     "date": "2026-12-01",

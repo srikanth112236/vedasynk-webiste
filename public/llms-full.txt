@@ -66,6 +66,8 @@ Healthcare, Education, Real Estate, Finance, SaaS, Startups, Retail & Ecommerce,
 
 ## Technical Guides (https://vedasynk.com/blog)
 
+- [MVP System Design Blueprint for Startups](https://vedasynk.com/blog/mvp-system-design-blueprint)
+- [Inside VedaVoice: Architecture of a Sub-Second AI Voice Receptionist](https://vedasynk.com/blog/vedavoice-ai-architecture)
 - [What an AI Voice Receptionist Actually Does](https://vedasynk.com/blog/ai-voice-receptionist-guide)
 - [How to Scope an MVP Without a Wishlist](https://vedasynk.com/blog/how-to-scope-an-mvp)
 - [Multi-Tenant SaaS on PostgreSQL](https://vedasynk.com/blog/multi-tenant-saas-postgresql)
@@ -74,6 +76,11 @@ Healthcare, Education, Real Estate, Finance, SaaS, Startups, Retail & Ecommerce,
 - [A Design System for an MVP](https://vedasynk.com/blog/design-system-for-mvp)
 - [A Next.js Technical SEO Checklist](https://vedasynk.com/blog/nextjs-technical-seo-checklist)
 - [Brand Before Launch](https://vedasynk.com/blog/brand-system-before-launch)
+
+## Product Architecture Facts
+
+- **VedaVoice** (https://vedasynk.com/portfolio/vedavoice-ai-receptionist): Sub-1.1s end-to-end latency; LiveKit Cloud media rooms, Deepgram Nova-3 STT, Gemini 2.5 Flash LLM, Inworld/Rime TTS; FastAPI control plane on Azure Container Apps; PostgreSQL 16 with row-level security (voice worker never accesses DB directly); Next.js dashboard; bilingual EN/ES; Google Calendar booking; 100-point automated call QA; live whisper/barge-in/takeover; 7 SaaS plans; 20 industry packs; ~15-minute setup.
+- **Steyzi** (https://vedasynk.com/steyzi): PG and hostel management SaaS built for Indian operators featuring bed maps, KYC verification, UPI rent tracking, gate passes, and resident portal.
 
 ## Common Buyer Questions
 

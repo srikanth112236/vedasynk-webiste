@@ -53,6 +53,8 @@
 
 ## Guides
 
+- [MVP System Design Blueprint for Startups](https://vedasynk.com/blog/mvp-system-design-blueprint)
+- [Inside VedaVoice: Architecture of a Sub-Second AI Voice Receptionist](https://vedasynk.com/blog/vedavoice-ai-architecture)
 - [What an AI Voice Receptionist Actually Does](https://vedasynk.com/blog/ai-voice-receptionist-guide)
 - [How to Scope an MVP Without a Wishlist](https://vedasynk.com/blog/how-to-scope-an-mvp)
 - [Multi-Tenant SaaS on PostgreSQL](https://vedasynk.com/blog/multi-tenant-saas-postgresql)

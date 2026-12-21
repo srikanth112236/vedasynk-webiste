@@ -1,0 +1,85 @@
+---
+title: 'Inside VedaVoice: Architecture of a Sub-Second AI Voice Receptionist'
+description: >-
+  How Vedasynk architected VedaVoice on LiveKit Cloud, Deepgram Nova-3, Gemini
+  2.5 Flash, FastAPI, PostgreSQL 16 RLS, and Azure Container Apps.
+date: '2026-12-21'
+category: AI
+slug: vedavoice-ai-architecture
+coverImage: >-
+  https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=1400&q=80
+coverAlt: Modern studio microphone representing real-time AI voice architecture
+faqs:
+  - question: What stack powers VedaVoice?
+    answer: >-
+      VedaVoice runs on LiveKit Cloud for real-time media rooms, Deepgram Nova-3
+      for speech-to-text, Gemini 2.5 Flash for reasoning, Inworld or Rime for
+      speech synthesis, FastAPI for the control plane, PostgreSQL 16 with
+      row-level security, Next.js for the dashboard, and Azure Container Apps.
+  - question: How does VedaVoice keep latency under 1.1 seconds?
+    answer: >-
+      Audio stays in a streaming LiveKit media room with telephony noise
+      cancellation and semantic end-of-turn detection. Speech recognition, LLM
+      reasoning, and voice synthesis stream continuously rather than waiting for
+      full turns to buffer.
+  - question: Does the voice worker access the database directly?
+    answer: >-
+      No. The voice worker never touches PostgreSQL directly. It communicates
+      through a separate control plane using short-lived signed tokens, while
+      PostgreSQL row-level security isolates every tenant.
+  - question: How does human supervisor takeover work?
+    answer: >-
+      Supervisors see the live call transcript in the dashboard and can whisper
+      silent guidance to the agent, barge into the LiveKit room, or take over
+      the call in one click.
+  - question: Can VedaVoice handle English and Spanish calls?
+    answer: >-
+      Yes. VedaVoice supports bilingual English and Spanish conversations, direct
+      Google Calendar booking, 100-point automated call QA, and 20 industry
+      packs.
+---
+
+Building an AI voice receptionist that sounds good in a recorded video is easy. Building one that answers real phone calls on the first ring, handles noisy callers, books directly into Google Calendar, isolates tenant data, and lets a human supervisor step in live is a real-time systems problem.
+
+For the product overview and capabilities, visit the [VedaVoice case study](/portfolio/vedavoice-ai-receptionist) or read [What an AI Voice Receptionist Actually Does](/blog/ai-voice-receptionist-guide). This post breaks down the engineering decisions behind VedaVoice.
+
+## The core pipeline: streaming from ring to response
+
+Every inbound call lands on an IP-allowlisted SIP trunk and joins a **LiveKit Cloud** media room. Inside that session, a dedicated voice worker coordinates three streaming stages:
+
+1. **Speech-to-text (`Deepgram Nova-3`)** with telephony noise cancellation so background traffic, shop floors, or clinic chatter do not derail intent detection.
+2. **Reasoning (`Gemini 2.5 Flash`)** grounded in the tenant's approved pricing, hours, policies, and service-area rules.
+3. **Speech synthesis (`Inworld / Rime`)** streaming audio back immediately as phrases complete.
+
+Semantic end-of-turn detection lets callers pause naturally without being cut off, while barge-in handling stops the AI instantly when the caller interrupts. The target across the full loop is **under 1.1 seconds end-to-end**.
+
+## Isolating the voice worker from the database
+
+Real-time media workers and multi-tenant databases should not share broad credentials. In VedaVoice, **the voice worker never touches PostgreSQL directly**:
+
+- A **FastAPI** control plane on **Azure Container Apps** owns authentication, tenant rules, calendar writes, and billing across 7 tiered SaaS plans.
+- Voice workers receive **short-lived signed tokens** scoped to a single call and tenant.
+- **PostgreSQL 16** enforces **row-level security (RLS)** so tenant records stay isolated at the database layer, not just in application queries.
+
+This architecture follows the same isolation principles described in [Multi-Tenant SaaS on PostgreSQL](/blog/multi-tenant-saas-postgresql).
+
+## Booking without double-booking
+
+The calendar is where most voice demos break. VedaVoice integrates directly with **Google Calendar API** to check live availability before offering a slot, confirms caller details, and writes the confirmed appointment back inside the same call session.
+
+Each business configures one of **20 industry packs** (covering common service questions, booking fields, and escalation boundaries) so teams can go live in around **15 minutes** without writing prompts from scratch.
+
+## Live human oversight and 100-point call QA
+
+Automated answering works best when supervisors stay in control. The **Next.js** operations dashboard gives managers:
+
+- **Live transcript streaming** while the call is active
+- **Whisper controls** to guide the AI silently mid-call
+- **Barge-in and one-click takeover** to move a caller straight to a human
+- **100-point automated call QA** scoring latency, sentiment, and policy adherence after every call
+
+Every decision—from token expiry to call QA scoring—supports the reliability bar required by clinics, home-service teams, legal offices, and growing SMBs.
+
+## Planning a custom AI voice or workflow system?
+
+If your team wants to build a production voice agent, RAG assistant, or multi-tenant AI SaaS rather than a fragile prototype, explore our [AI solutions](/services/ai-solutions), [SaaS development](/services/saas-development), and [API development](/services/api-development) services, or [book a discovery call](/contact) with Vedasynk Technologies.
