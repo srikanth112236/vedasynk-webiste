@@ -34,8 +34,14 @@ export function organizationSchema() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: SITE.name,
+    legalName: "Vedasynk Technologies Private Limited",
     alternateName: SITE.shortName,
     url: SITE.url,
+    identifier: {
+      "@type": "PropertyValue",
+      name: "CIN",
+      value: "U62013KA2025PTC212273",
+    },
     logo: {
       "@type": "ImageObject",
       url: absoluteUrl("/logo-black.png"),
