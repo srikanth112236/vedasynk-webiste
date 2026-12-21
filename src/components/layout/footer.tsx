@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE, NAV_LINKS } from "@/lib/constants";
 import { PRIMARY_SERVICES } from "@/content/services";
+import { INDUSTRIES } from "@/content/industries";
 import { Logo } from "./logo";
 
 const companyLinks = [
@@ -142,7 +143,25 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pb-16 pt-8 text-sm text-ink-muted md:flex-row md:items-center md:justify-between md:pb-0">
+        <div className="mt-12 border-t border-border pt-8">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
+            Industries
+          </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-secondary">
+            {INDUSTRIES.map((industry) => (
+              <li key={industry.slug}>
+                <Link
+                  href={`/industries/${industry.slug}`}
+                  className="hover:text-accent"
+                >
+                  {industry.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pb-16 pt-8 text-sm text-ink-muted md:flex-row md:items-center md:justify-between md:pb-0">
           <p>
             © {new Date().getFullYear()} {SITE.name}. All rights reserved.
           </p>

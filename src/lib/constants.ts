@@ -36,6 +36,9 @@ export const NAV_LINKS = [
       { label: "Branding", href: "/services/branding" },
       { label: "Digital Marketing", href: "/services/digital-marketing" },
       { label: "AI Solutions", href: "/services/ai-solutions" },
+      { label: "Software Development", href: "/services/software-development" },
+      { label: "Cloud Solutions", href: "/services/cloud-solutions" },
+      { label: "Enterprise Software", href: "/services/enterprise-software" },
     ],
   },
   {
