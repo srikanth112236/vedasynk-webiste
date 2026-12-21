@@ -4,7 +4,7 @@ import { getAllIndustrySlugs } from "@/content/industries";
 import { getAllProjectSlugs } from "@/content/portfolio";
 import { getAllServiceSlugs } from "@/content/services";
 import { getAllSolutionSlugs } from "@/content/solutions";
-import { getAllPostSlugs, getTotalBlogPages } from "@/lib/blog";
+import { getAllPosts, getTotalBlogPages } from "@/lib/blog";
 import { SITE } from "@/lib/constants";
 
 export const dynamic = "force-static";
@@ -73,12 +73,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const blog = getAllPostSlugs().map((slug) => ({
-    url: `${SITE.url}/blog/${slug}`,
-    lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: 0.65,
-  }));
+  const blog = getAllPosts().map((post) => {
+    const parsedDate = new Date(post.date);
+    return {
+      url: `${SITE.url}/blog/${post.slug}`,
+      lastModified: Number.isNaN(parsedDate.getTime()) ? now : parsedDate,
+      changeFrequency: "weekly" as const,
+      priority: 0.65,
+    };
+  });
 
   const totalPages = getTotalBlogPages();
   const blogPages = Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({

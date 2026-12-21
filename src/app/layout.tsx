@@ -9,7 +9,11 @@ import { LeadModalProvider } from "@/components/forms/lead-modal";
 import { LenisProvider } from "@/components/motion/lenis-provider";
 import { ScrollProgressBar } from "@/components/motion/scroll-progress-bar";
 import { JsonLd } from "@/components/seo/json-ld";
-import { organizationSchema, localBusinessSchema } from "@/lib/schema";
+import {
+  organizationSchema,
+  localBusinessSchema,
+  websiteSchema,
+} from "@/lib/schema";
 import { SITE } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
 import "./globals.css";
@@ -67,7 +71,9 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <JsonLd data={[organizationSchema(), localBusinessSchema()]} />
+        <JsonLd
+          data={[organizationSchema(), localBusinessSchema(), websiteSchema()]}
+        />
         <Suspense fallback={null}>
           <GoogleAnalytics />
         </Suspense>

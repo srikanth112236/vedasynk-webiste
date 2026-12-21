@@ -11,7 +11,7 @@ import { buildMetadata } from "@/lib/seo";
 import { CONTACT_FAQS } from "@/content/hub-faqs";
 
 export const metadata = buildMetadata({
-  title: "Contact Vedasynk Technologies",
+  title: "Contact Vedasynk | Software & AI Studio, Bangalore",
   description:
     "Book a discovery call, send a project brief, or reach the Bangalore studio on WhatsApp, phone, or email. We reply within one to two business days.",
   path: "/contact",

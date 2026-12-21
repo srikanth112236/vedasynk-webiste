@@ -1,0 +1,23 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+
+Sitemap: https://vedasynk.com/sitemap.xml
+Host: https://vedasynk.com

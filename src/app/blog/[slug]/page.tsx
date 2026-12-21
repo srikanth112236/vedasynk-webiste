@@ -42,6 +42,7 @@ export async function generateMetadata({ params }: Props) {
     title: post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
+    image: post.coverImage,
   });
 }
 
@@ -69,6 +70,7 @@ export default async function BlogPostPage({ params }: Props) {
             path: `/blog/${post.slug}`,
             datePublished: post.date,
             category: post.category,
+            image: post.coverImage,
           }),
         ]}
       />

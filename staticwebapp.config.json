@@ -191,11 +191,6 @@
       "statusCode": 301
     },
     {
-      "route": "/blog/how-to-scope-an-mvp",
-      "redirect": "/blog/how-to-scope-an-mvp",
-      "statusCode": 301
-    },
-    {
       "route": "/blog/how-to-write-case-studies-that-rank",
       "redirect": "/blog/how-to-scope-an-mvp",
       "statusCode": 301
@@ -293,6 +288,21 @@
     {
       "route": "/blog/why-nextjs-for-startups",
       "redirect": "/blog/nextjs-technical-seo-checklist",
+      "statusCode": 301
+    },
+    {
+      "route": "/services/website-development",
+      "redirect": "/services/web-development",
+      "statusCode": 301
+    },
+    {
+      "route": "/services/ai-development",
+      "redirect": "/services/ai-solutions",
+      "statusCode": 301
+    },
+    {
+      "route": "/products/pg-management",
+      "redirect": "/steyzi",
       "statusCode": 301
     }
   ]
