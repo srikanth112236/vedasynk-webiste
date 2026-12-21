@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 788" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="788" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172554"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="788" fill="url(#bg)"/>
+  <path d="M930 570L1045 430L1115 470L1255 245" stroke="#34D399" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1255" cy="245" r="14" fill="#34D399"/>
+  <rect x="92" y="108" width="210" height="44" rx="22" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-opacity="0.45"/>
+  <text x="197" y="137" fill="#A7F3D0" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="2" text-anchor="middle">STARTUP &amp; MVP</text>
+  <text x="92" y="340" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">Product Scope</text>
+  <text x="92" y="422" fill="#34D399" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">&amp; Launch Playbooks</text>
+  <text x="92" y="510" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="26">Ship focused phase-one releases without over-engineering.</text>
+  <text x="92" y="698" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="2">VEDASYNK TECHNOLOGIES · INSIGHTS</text>
+</svg>

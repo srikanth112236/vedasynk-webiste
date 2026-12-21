@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 788" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1400" y2="788" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="788" fill="url(#bg)"/>
+  <g stroke="#38BDF8" stroke-opacity="0.16" stroke-width="2">
+    <rect x="920" y="190" width="340" height="90" rx="14" fill="#0EA5E9" fill-opacity="0.08"/>
+    <rect x="920" y="340" width="155" height="120" rx="14" fill="#2563EB" fill-opacity="0.12"/>
+    <rect x="1105" y="340" width="155" height="120" rx="14" fill="#0D9488" fill-opacity="0.12"/>
+    <rect x="920" y="520" width="340" height="80" rx="14" fill="#FFFFFF" fill-opacity="0.04"/>
+    <path d="M1090 280v60M998 460v60M1182 460v60"/>
+  </g>
+  <rect x="92" y="108" width="270" height="44" rx="22" fill="#0EA5E9" fill-opacity="0.18" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="227" y="137" fill="#BAE6FD" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="2" text-anchor="middle">SOFTWARE ARCHITECTURE</text>
+  <text x="92" y="340" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">Systems &amp;</text>
+  <text x="92" y="422" fill="#7DD3FC" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">SaaS Engineering</text>
+  <text x="92" y="510" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="26">Databases, APIs, multi-tenancy, and reliable delivery.</text>
+  <text x="92" y="698" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="2">VEDASYNK TECHNOLOGIES · INSIGHTS</text>
+</svg>

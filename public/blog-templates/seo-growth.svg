@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 788" fill="none">
+  <rect width="1400" height="788" fill="#F1F5F9"/>
+  <rect x="0" y="0" width="16" height="788" fill="#0D9488"/>
+  <g stroke="#0D9488" stroke-width="2" stroke-opacity="0.28">
+    <circle cx="1100" cy="394" r="190"/>
+    <circle cx="1100" cy="394" r="130"/>
+    <circle cx="1100" cy="394" r="70"/>
+  </g>
+  <circle cx="1100" cy="394" r="22" fill="#0D9488"/>
+  <rect x="92" y="108" width="220" height="44" rx="22" fill="#CCFBF1"/>
+  <text x="202" y="137" fill="#0F766E" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="2" text-anchor="middle">SEO · AEO · GEO</text>
+  <text x="92" y="340" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">Search &amp; AI</text>
+  <text x="92" y="422" fill="#0D9488" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">Visibility Guides</text>
+  <text x="92" y="510" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="26">Technical SEO, local search, schema, and LLM citations.</text>
+  <text x="92" y="698" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="2">VEDASYNK TECHNOLOGIES · INSIGHTS</text>
+</svg>

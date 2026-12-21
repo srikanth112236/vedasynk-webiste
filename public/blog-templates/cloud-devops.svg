@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 788" fill="none">
+  <rect width="1400" height="788" fill="#0B1120"/>
+  <g stroke="#60A5FA" stroke-opacity="0.22" stroke-width="2">
+    <path d="M930 470h320a70 70 0 0 0-12-139 95 95 0 0 0-183-18 68 68 0 0 0-125 157Z" fill="#2563EB" fill-opacity="0.1"/>
+  </g>
+  <rect x="92" y="108" width="210" height="44" rx="22" fill="#1E3A8A" fill-opacity="0.55" stroke="#60A5FA" stroke-opacity="0.45"/>
+  <text x="197" y="137" fill="#DBEAFE" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="2" text-anchor="middle">CLOUD &amp; DEVOPS</text>
+  <text x="92" y="340" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">Infrastructure</text>
+  <text x="92" y="422" fill="#60A5FA" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">&amp; Security Basics</text>
+  <text x="92" y="510" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="26">Edge deploys, CI/CD, observability, and cloud cost control.</text>
+  <text x="92" y="698" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="2">VEDASYNK TECHNOLOGIES · INSIGHTS</text>
+</svg>
