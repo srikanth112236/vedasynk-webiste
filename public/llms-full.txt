@@ -66,6 +66,7 @@ Healthcare, Education, Real Estate, Finance, SaaS, Startups, Retail & Ecommerce,
 
 ## Technical Guides (https://vedasynk.com/blog)
 
+- [W3C Design Tokens in Practice: Bridging Figma Variables and Production Code](https://vedasynk.com/blog/w3c-design-tokens-figma-to-code)
 - [GEO and AEO in Practice: How Websites Earn Citations in AI Search](https://vedasynk.com/blog/geo-aeo-ai-search-technical-guide)
 - [From AI Prototype to Production MVP: What Founders Must Harden Before Launch](https://vedasynk.com/blog/ai-prototype-to-production-mvp)
 - [Model Context Protocol (MCP) for Business Automation: A Practical Guide](https://vedasynk.com/blog/mcp-business-automation-guide)
