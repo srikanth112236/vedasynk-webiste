@@ -1,0 +1,165 @@
+---
+title: 'Zero-Trust CI/CD in Practice: OIDC, SLSA Provenance, and Sigstore'
+description: >-
+  How SaaS and cloud teams replace static CI secrets with OIDC, SLSA v1.2 build
+  provenance, and Sigstore keyless signing before production deployment.
+date: '2026-12-27'
+category: Cloud & Security
+slug: zero-trust-cicd-slsa-oidc-sigstore
+coverImage: /blog-templates/cloud-devops.svg
+coverAlt: Branded Vedasynk cover for Zero-Trust CI/CD, OIDC federation, SLSA provenance, and Sigstore software supply chain security guide
+faqs:
+  - question: Why should CI/CD pipelines replace static cloud API keys with OIDC?
+    answer: >-
+      Static cloud keys and JSON service account files stored in CI secrets
+      remain valid until manually rotated and can be exfiltrated by a
+      compromised workflow step or third-party action. OpenID Connect (OIDC)
+      exchanges a short-lived, job-scoped JWT for temporary cloud credentials
+      restricted to a specific repository, branch, or deployment environment.
+  - question: What does SLSA v1.2 build provenance actually verify?
+    answer: >-
+      SLSA build provenance is signed metadata describing which source
+      repository, commit SHA, workflow definition, and build platform produced a
+      binary or container digest. It lets deployment gates verify that an
+      artifact came from an authorized CI build rather than a developer laptop or
+      a tampered registry upload.
+  - question: How does Sigstore keyless signing remain valid after a 10-minute certificate expires?
+    answer: >-
+      Sigstore's Fulcio CA issues an ephemeral X.509 certificate tied to an OIDC
+      identity, and Cosign records the signature and certificate in Rekor, an
+      append-only transparency log. Verifiers check the cryptographic inclusion
+      proof showing the artifact was signed while that short-lived certificate
+      was valid.
+  - question: Are GitHub Artifact Attestations available on private repositories?
+    answer: >-
+      GitHub Artifact Attestations are available for public repositories across
+      GitHub plans, while private and internal repositories require GitHub
+      Enterprise Cloud. Teams on private repositories on lower tiers can run
+      Sigstore Cosign directly in CI alongside their own container registry.
+  - question: What should a startup or SaaS team implement first for CI/CD supply chain security?
+    answer: >-
+      Start by removing long-lived cloud deployment keys in favor of OIDC,
+      pinning third-party GitHub Actions to full commit SHAs, deploying container
+      images by immutable SHA-256 digest rather than mutable tags, and
+      generating signed provenance for production releases.
+---
+
+Most production cloud compromises no longer begin with a broken firewall rule. They begin inside the delivery pipeline—through a long-lived cloud key copied into a CI secret, an unpinned third-party build action, or a container image pulled by a mutable tag like `:latest`.
+
+When enterprise buyers and security reviewers evaluate [SaaS product development](/solutions/saas-product-development) or regulated platforms in [fintech](/industries/finance), they increasingly ask for verifiable evidence of how code moves from commit to cluster. Aligning your [DevOps](/services/devops) and [cloud solutions](/services/cloud-solutions) around **OIDC workload identity, SLSA v1.2 provenance, and Sigstore signing** closes those gaps without slowing down daily releases.
+
+## Why traditional CI/CD pipelines fail security reviews
+
+A typical early-stage pipeline stores an `AWS_ACCESS_KEY_ID`, GCP service account JSON, or kubeconfig token inside repository secrets and pushes build outputs to a registry using branch or release tags. That pattern introduces four structural risks:
+
+- **Standing credentials:** Static IAM keys do not expire between deploys. Any compromised dependency or pull-request workflow that reads environment variables gains persistent cloud access.
+- **Unverified third-party steps:** Referencing a CI action by a mutable tag such as `@v4` allows upstream tag moves to inject arbitrary build-time code.
+- **Mutable deployment targets:** Deploying `api:prod` instead of an immutable `@sha256:...` digest means an attacker with registry write access can swap the running binary without touching Git.
+- **Zero cryptographic lineage:** Without signed provenance, a Kubernetes cluster or cloud runner cannot tell whether an image was built by your protected `main` release workflow or pushed manually from an engineer's workstation.
+
+The [**NIST Secure Software Development Framework (SSDF, SP 800-218)**](https://csrc.nist.gov/pubs/sp/800/218/final) formalizes this shift directly: protect every component of the build environment, verify third-party dependencies, and produce tamper-evident provenance for released software.
+
+## The four pillars of a zero-trust CI/CD pipeline
+
+| Security Layer | Legacy Practice | Zero-Trust Standard | Primary Failure Prevented |
+|---|---|---|---|
+| **Cloud authentication** | Static IAM access keys or JSON key files in CI secrets | Short-lived OIDC federation scoped by repo, branch, and environment | Credential leakage and lateral cloud movement after a CI compromise |
+| **Action & dependency pinning** | Mutable version tags (`@v4`, `latest`) | Full Git commit SHAs, lockfiles, and automated dependency updates | Upstream action hijacking and transitive package substitution |
+| **Build provenance** | Plain CI logs or manual release notes | Signed [**SLSA v1.2**](https://slsa.dev/spec/v1.2/) provenance linking digest to commit and workflow | Unauthorized builds or post-build binary tampering |
+| **Artifact verification** | Pull by mutable tag without signature checks | Keyless [**Sigstore**](https://docs.sigstore.dev/about/overview/) signing plus deploy-time digest verification | Deploying unsigned, spoofed, or altered container images |
+
+## 1. Replace static cloud keys with OIDC federation
+
+According to [**GitHub's OpenID Connect (OIDC) documentation**](https://docs.github.com/en/actions/concepts/security/openid-connect), workflows can request a short-lived JSON Web Token directly from GitHub's OIDC provider (`https://token.actions.githubusercontent.com`) and exchange it with AWS STS, Google Cloud Workload Identity Federation, or Azure Entra ID for temporary credentials.
+
+Because the cloud provider validates the token claims on every job run, you no longer store cloud keys in repository secrets at all.
+
+```yaml
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26559e9a14b6d464c # v4.0.2
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/github-prod-deploy
+          aws-region: ap-south-1
+```
+
+Two rules make OIDC safe in production:
+
+1. **Scope trust policies tightly:** In AWS IAM or GCP Workload Identity, restrict the `sub` claim to your exact organization, repository, and protected `environment:production` or `refs/heads/main`. Never grant a wildcard trust policy to an entire GitHub organization.
+2. **Pin actions to full commit SHAs:** Notice the 40-character SHA hashes above rather than `@v4`. Combined with GitHub environment protection rules (required reviewers before `production` secrets or OIDC roles unlock), pull requests cannot hijack deployment identity.
+
+## 2. Map your builds to SLSA v1.2 levels
+
+The [**SLSA v1.2 specification**](https://slsa.dev/spec/v1.2/) organizes supply-chain guarantees into two tracks: a **Build Track** (protecting artifact integrity and build isolation) and a **Source Track** (protecting source revision history and review controls).
+
+For most engineering teams shipping [custom software](/services/software-development) or [SaaS platforms](/services/saas-development), the Build Track provides a clear maturity ladder:
+
+| SLSA Build Level | Core Requirement | Threat Neutralized | Practical Reality |
+|---|---|---|---|
+| **Build L1** | Automated build outputs unsigned provenance | Accidental manual builds and undocumented inputs | Useful baseline, but provenance can still be forged |
+| **Build L2** | Hosted build platform plus cryptographically signed provenance | Post-build tampering in registries or download mirrors | Achievable in days with GitHub Actions + Sigstore |
+| **Build L3** | Hardened, ephemeral, isolated build platform with non-forgeable provenance | Build-time cross-job tampering and privilege escalation inside CI | Requires isolated hosted runners and non-writable signing flow |
+
+Reaching **SLSA Build L2** already eliminates unverified manual uploads. Moving to **SLSA Build L3** matters when multiple teams share runners or when enterprise security audits require isolation between build steps and the signing authority.
+
+## 3. Sign artifacts keylessly with Sigstore and Artifact Attestations
+
+Managing long-lived GPG or cosign private keys inside CI recreates the exact secret-rotation problem OIDC solved. [**Sigstore**](https://docs.sigstore.dev/about/overview/) removes static signing keys through three components:
+
+- **Cosign:** Generates an ephemeral public/private key pair locally inside the CI job, signs the container digest or binary, and discards the private key immediately.
+- **Fulcio:** Sigstore's certificate authority verifies the CI job's OIDC token and issues a short-lived X.509 certificate (valid for roughly 10 minutes) binding the signature to the exact workflow identity and repository.
+- **Rekor:** An append-only transparency log records the signature, certificate, and cryptographic timestamp so verifiers can prove the signature existed during the certificate's valid window long after those 10 minutes expire.
+
+If your repositories are public—or on GitHub Enterprise Cloud—[**GitHub Artifact Attestations**](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations) wrap this Sigstore workflow natively inside Actions:
+
+```yaml
+permissions:
+  id-token: write
+  contents: read
+  attestations: write
+
+steps:
+  - name: Build release artifact
+    run: npm run build
+
+  - name: Generate SLSA build provenance
+    uses: actions/attest-build-provenance@v1
+    with:
+      subject-path: 'dist/server.tar.gz'
+```
+
+Before deploying or promoting an artifact, your release gate verifies provenance against the repository owner:
+
+```bash
+gh attestation verify dist/server.tar.gz --owner your-org
+```
+
+For private repositories on standard GitHub Team or Free plans where GitHub Artifact Attestations are gated to Enterprise Cloud, teams can run `cosign sign` and `cosign attest` directly against their OCI registry using the exact same OIDC-to-Fulcio flow.
+
+## 4. Enforce digest pinning and runtime isolation at deploy time
+
+Provenance and signatures only protect production if the deployment target checks them before starting containers.
+
+1. **Deploy immutable digests, never tags:** Configure your deployment manifest, ECS task definition, or Kubernetes Helm values to reference `ghcr.io/your-org/api@sha256:...` returned by the build job.
+2. **Gate cluster admission with policy-as-code:** Tools like Kyverno or Open Policy Agent (OPA) can reject any pod whose image lacks a valid Cosign signature from your organization's `https://token.actions.githubusercontent.com` workflow identity.
+3. **Separate build planes from runtime data planes:** A build runner should push signed images to a registry—not hold direct `SELECT` or admin access to production databases. When we architected [VedaVoice](/portfolio/vedavoice-ai-receptionist), we enforced strict separation between stateless media workers and the PostgreSQL 16 control plane using row-level security; the same principle applies to CI/CD runners and production state.
+
+## A pragmatic rollout plan by team stage
+
+You do not need every enterprise compliance control on day one. Sequence your hardening work so each milestone removes a real attack vector without stalling product shipping:
+
+- **MVP & early SaaS:** Enable branch protection on `main`, remove static cloud IAM keys via OIDC, pin third-party Actions to commit SHAs, and deploy images by SHA-256 digest.
+- **Scaling multi-tenant SaaS:** Add CycloneDX or SPDX SBOM generation in CI, sign container releases with Sigstore/Cosign or GitHub Artifact Attestations, and separate staging and production OIDC roles with manual approval gates.
+- **Enterprise & regulated environments:** Enforce admission-controller signature verification in Kubernetes, align build controls to SLSA Build L3 and NIST SP 800-218, and centralize audit logs across source control, registry, and cluster events.
+
+If your engineering team is migrating off static CI secrets, hardening a multi-environment cloud release pipeline, or preparing for an enterprise security audit, explore our [DevOps](/services/devops), [cloud architecture](/services/cloud-solutions), and [enterprise software](/services/enterprise-software) capabilities—or [contact Vedasynk Technologies](/contact) for a pipeline and architecture review.
