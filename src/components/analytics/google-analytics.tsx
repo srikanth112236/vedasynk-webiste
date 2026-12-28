@@ -4,10 +4,15 @@ import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import Script from "next/script";
 import { GA_MEASUREMENT_ID, trackEvent } from "@/lib/analytics";
+import {
+  captureFirstTouchAttribution,
+  decorateCalendlyUrl,
+} from "@/lib/attribution";
 
 const LINK_EVENT_RULES: Array<{
   match: (href: string) => boolean;
   event: string;
+  contactType?: (href: string) => string;
 }> = [
   { match: (href) => href.startsWith("tel:"), event: "phone_click" },
   {
@@ -17,7 +22,16 @@ const LINK_EVENT_RULES: Array<{
   },
   { match: (href) => href.includes("calendly.com/"), event: "book_call_click" },
   { match: (href) => href.includes("/contact#book"), event: "book_call_cta_click" },
-  { match: (href) => href.startsWith("mailto:"), event: "email_click" },
+  {
+    match: (href) => /^mailto:hr@/i.test(href),
+    event: "hr_email_click",
+    contactType: () => "hr",
+  },
+  {
+    match: (href) => href.startsWith("mailto:"),
+    event: "email_click",
+    contactType: (href) => (/^mailto:sales@/i.test(href) ? "sales" : "other"),
+  },
 ];
 
 /** Loads GA4 gtag.js, tracks App Router page views, and delegates lead link clicks. */
@@ -38,11 +52,29 @@ export function GoogleAnalytics() {
   }, [pathname, searchParams]);
 
   useEffect(() => {
+    const attr = captureFirstTouchAttribution();
+    if (!attr || !GA_MEASUREMENT_ID || typeof window.gtag !== "function") return;
+    window.gtag("set", "user_properties", {
+      ...(attr.utm_source ? { first_touch_source: attr.utm_source } : {}),
+      ...(attr.utm_medium ? { first_touch_medium: attr.utm_medium } : {}),
+      ...(attr.utm_campaign ? { first_touch_campaign: attr.utm_campaign } : {}),
+      ...(attr.ai_source ? { ai_source: attr.ai_source } : {}),
+    });
+  }, []);
+
+  useEffect(() => {
     function handleLinkClick(event: MouseEvent) {
       const target = event.target as HTMLElement | null;
       const anchor = target?.closest("a");
       if (!anchor) return;
-      const href = anchor.getAttribute("href") ?? "";
+      let href = anchor.getAttribute("href") ?? "";
+      if (href.includes("calendly.com/")) {
+        const decorated = decorateCalendlyUrl(href);
+        if (decorated !== href) {
+          anchor.setAttribute("href", decorated);
+          href = decorated;
+        }
+      }
       const rule = LINK_EVENT_RULES.find((item) => item.match(href));
       if (!rule) return;
 
@@ -55,11 +87,14 @@ export function GoogleAnalytics() {
         link_url: href,
         link_text: linkText || undefined,
         page_path: window.location.pathname,
+        contact_type: rule.contactType?.(href),
+        transport_type: "beacon",
       });
     }
 
-    document.addEventListener("click", handleLinkClick);
-    return () => document.removeEventListener("click", handleLinkClick);
+    // Use capture phase so stopPropagation or immediate navigation cannot drop events.
+    document.addEventListener("click", handleLinkClick, true);
+    return () => document.removeEventListener("click", handleLinkClick, true);
   }, []);
 
   if (!GA_MEASUREMENT_ID) return null;

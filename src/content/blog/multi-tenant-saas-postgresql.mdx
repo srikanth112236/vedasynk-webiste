@@ -1,8 +1,8 @@
 ---
-title: 'Postgres Multi-Tenancy: A Practical Setup for SaaS'
+title: 'PostgreSQL Multi-Tenancy: RLS, Schemas & Isolation Guide'
 description: >-
-  A working approach to Postgres multi-tenancy with row-level security, scoped
-  API sessions, signed worker tokens, and an outbox that does not lose events.
+  Compare shared schema + RLS, schema-per-tenant, and database-per-tenant in
+  PostgreSQL. Includes transaction-local SQL, worker tokens, and outbox patterns.
 date: '2026-10-22'
 category: Engineering
 slug: multi-tenant-saas-postgresql
@@ -43,13 +43,15 @@ This is the setup we use for products where many customers share one application
 
 ## Start with the three isolation models
 
-There are three common shapes:
+There are three common PostgreSQL multi-tenancy architectures. Pick the simplest one that satisfies your compliance and scale requirements:
 
-- **Database per tenant.** Strong isolation, easy per-tenant restore, expensive to operate at hundreds of tenants.
-- **Schema per tenant.** Good isolation, simpler than separate databases, but migrations across hundreds of schemas become a project.
-- **Shared schema with a tenant column and row-level security.** Efficient, one migration path, and strong enough when implemented with care.
+| Model | Isolation | Migrations | Ops Cost | Best For |
+|---|---|---|---|---|
+| **Shared schema + RLS** | Logical (row policy) | One migration path | Lowest | Early-to-growth B2B SaaS (10–1,000+ tenants) |
+| **Schema per tenant** | Namespace-level | Per-schema loop | Medium | Mid-market apps needing per-tenant restores |
+| **Database per tenant** | Physical (separate DB) | Per-DB pipeline | Highest | Regulated enterprise or noisy-neighbor isolation |
 
-For most early SaaS products, the shared schema is the right default. The mistake is treating the tenant column as a convention rather than an enforced boundary.
+For most early SaaS products, a shared schema with Row-Level Security (RLS) is the right default. The mistake is treating `tenant_id` as a query convention rather than an enforced database boundary.
 
 ## Make the tenant part of the session
 
@@ -70,13 +72,14 @@ Enable RLS on every tenant-owned table and write a policy that compares the row'
 
 ```sql
 ALTER TABLE invoices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE invoices FORCE ROW LEVEL SECURITY;
 
 CREATE POLICY tenant_isolation ON invoices
-  USING (tenant_id = current_setting('app.tenant_id')::uuid)
-  WITH CHECK (tenant_id = current_setting('app.tenant_id')::uuid);
+  USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid)
+  WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
 ```
 
-The application role should not be the table owner and should not have `BYPASSRLS`. Migrations run under a separate role. If every query already includes `where tenant_id = ...`, RLS is the second lock, not the only one.
+Passing `true` to `current_setting('app.tenant_id', true)` prevents runtime errors when the setting is missing; `NULLIF` returns `NULL`, so queries fail closed and return zero rows instead of leaking data. The application role should not be the table owner and should not have `BYPASSRLS`. Migrations run under a separate role. If every query already includes `where tenant_id = ...`, RLS is the second lock, not the only one.
 
 ## Keep workers away from the database
 
@@ -117,4 +120,4 @@ This gives you idempotency, retries, and a support trail. It is more work than f
 - A two-tenant test covers every endpoint and worker path.
 - Logs redact personal data while keeping the audit trail.
 
-If you are designing the product around this database, the [MVP scoping guide](/blog/how-to-scope-an-mvp) explains how to keep the first release small. For a build partner, see [SaaS development](/services/saas-development).
+If you are designing the product around this database, the [MVP scoping guide](/blog/how-to-scope-an-mvp) explains how to keep the first release small, and [Steyzi](/steyzi) shows this multi-tenant approach in a live Indian SaaS product. For a build partner, explore our [SaaS engineering services](/services/saas-development) or [B2B SaaS product development](/solutions/saas-product-development).

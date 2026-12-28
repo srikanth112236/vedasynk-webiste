@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/accordion";
 import { JsonLd } from "@/components/seo/json-ld";
 import { HubFaq } from "@/components/sections/hub-faq";
-import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { ORG_ID, articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import {
   PROJECTS,
   type CaseChapterVisual,
@@ -117,7 +117,7 @@ export function PortfolioPage({ project }: { project: PortfolioProject }) {
             ],
             about: [project.category, ...project.services],
           }),
-          ...(cs
+          ...(project.slug === "vedavoice-ai-receptionist"
             ? [
                 {
                   "@context": "https://schema.org",
@@ -135,9 +135,7 @@ export function PortfolioPage({ project }: { project: PortfolioProject }) {
                     "100-point automated call QA",
                   ],
                   provider: {
-                    "@type": "Organization",
-                    name: "Vedasynk Technologies",
-                    url: "https://vedasynk.com",
+                    "@id": ORG_ID,
                   },
                 },
               ]

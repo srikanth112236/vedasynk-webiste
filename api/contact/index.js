@@ -32,6 +32,11 @@ module.exports = async function (context, req) {
     const phone = String(body.phone || "").replace(/\D/g, "");
     const countryCode = normalizeDialCode(body.countryCode);
     const serviceInterest = String(body.serviceInterest || "").trim();
+    const heardFrom = String(body.heardFrom || "").trim().slice(0, 120);
+    const attr =
+      body.attribution && typeof body.attribution === "object"
+        ? body.attribution
+        : null;
     const message = String(body.message || "").trim();
     const page = String(body.page || "/contact").trim();
     const source = String(body.source || "vedasynk_website").trim();
@@ -64,6 +69,27 @@ module.exports = async function (context, req) {
       return;
     }
 
+    const attrParts = [];
+    if (heardFrom) attrParts.push(`heard_from=${heardFrom}`);
+    if (attr) {
+      for (const key of [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "ai_source",
+        "initial_referrer",
+        "landing_page",
+        "gclid",
+      ]) {
+        const val = attr[key];
+        if (val) attrParts.push(`${key}=${String(val).trim().slice(0, 120)}`);
+      }
+    }
+    const enrichedMessage =
+      attrParts.length > 0
+        ? `${message}\n\n[Attribution: ${attrParts.join(" | ")}]`
+        : message;
+
     const payload = {
       name,
       email,
@@ -71,7 +97,7 @@ module.exports = async function (context, req) {
       countryCode,
       phone,
       serviceInterest,
-      message,
+      message: enrichedMessage,
       page,
       source,
       companyWebsite: "",

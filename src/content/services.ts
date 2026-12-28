@@ -1251,9 +1251,9 @@ export const SERVICES: Service[] = [
     slug: "mvp-development",
     title: "MVP Development",
     shortTitle: "MVP Development",
-    metaTitle: "MVP Development Services",
+    metaTitle: "MVP Engineering & Build Services",
     metaDescription:
-      "MVP development for startups from Vedasynk—scoped builds that prove demand with production-quality core journeys and a clear next roadmap.",
+      "Full-stack MVP engineering services from Vedasynk—APIs, auth, web or mobile builds, launch analytics, and a keepable codebase ready to scale.",
     heroHeadline: "MVPs that answer a real question in market",
     heroSubhead:
       "We help founders cut scope ruthlessly and ship a credible first product users can try—and investors can believe.",
@@ -1364,9 +1364,9 @@ export const SERVICES: Service[] = [
     slug: "saas-development",
     title: "SaaS Development",
     shortTitle: "SaaS Development",
-    metaTitle: "SaaS Development Services",
+    metaTitle: "Multi-Tenant SaaS Engineering Services",
     metaDescription:
-      "SaaS development from Vedasynk—multi-tenant products, onboarding UX, billing-ready foundations, and cloud delivery for B2B software teams.",
+      "Multi-tenant SaaS engineering from Vedasynk—PostgreSQL RLS isolation, RBAC, Stripe billing hooks, APIs, and CI/CD for B2B software platforms.",
     heroHeadline: "SaaS products built for adoption, tenancy, and steady release",
     heroSubhead:
       "We engineer multi-tenant applications with clear UX, operable admin tools, and architecture that can grow with your customer base.",
@@ -1477,9 +1477,9 @@ export const SERVICES: Service[] = [
     slug: "enterprise-software",
     title: "Enterprise Software",
     shortTitle: "Enterprise Software",
-    metaTitle: "Enterprise Software Development",
+    metaTitle: "Custom Enterprise Software Engineering",
     metaDescription:
-      "Enterprise software from Vedasynk—operations platforms, internal tools, and integrations that modernise how multi-team organisations work.",
+      "Custom enterprise software engineering—RBAC platforms, ERP/CRM integrations, partner portals, and phased rollouts for multi-team organisations.",
     heroHeadline: "Enterprise systems staff adopt because they match real work",
     heroSubhead:
       "We build operations software, portals, and integrations through phased rollouts—starting with the teams who feel the pain most.",

@@ -1,8 +1,8 @@
 ---
-title: MVP System Design Blueprint for Startups
+title: 'MVP System Design Blueprint: Architecture Stack & Checklist'
 description: >-
-  A practical MVP system design blueprint covering architecture layers, database
-  choices, API contracts, auth, observability, and cost traps before you build.
+  Complete MVP system design blueprint for startups: modular monolith layout,
+  PostgreSQL schema, auth, API reliability, observability, and cost traps.
 date: '2026-12-21'
 category: Engineering
 slug: mvp-system-design-blueprint
@@ -50,7 +50,17 @@ Most early startups lose months wiring up service discovery, message brokers, an
 - **Separate worker process** only when you run long-running or latency-sensitive tasks such as video transcoding, scheduled digests, webhooks, or real-time voice streams.
 - **Typed contracts** between frontend and backend so schema changes fail at build time instead of in production.
 
-Teams that want a production-ready foundation from day one usually pair this layout with our [MVP development](/services/mvp-development) and [custom software development](/services/software-development) delivery milestones.
+Teams that want a production-ready foundation from day one usually pair this layout with our [MVP launch solution](/solutions/mvp-development), [MVP engineering services](/services/mvp-development), and [custom vs no-code MVP guide](/blog/custom-software-vs-no-code-mvp).
+
+### MVP architecture stack at a glance
+
+| Layer | Phase-One Default | When to Split or Upgrade |
+|---|---|---|
+| **Application** | Modular monolith (Next.js + typed API) | Extract a service when one workload needs independent scaling |
+| **Database** | Single PostgreSQL instance | Add read replicas or per-tenant DBs for heavy compliance |
+| **Async / Workers** | Outbox table + lightweight worker | Introduce queues when webhook/job volume outgrows polling |
+| **Auth** | Proven library / managed IdP + server RBAC | Add SSO/SAML when enterprise buyers require it |
+| **Hosting** | Managed serverless/containers + staging | Move to VPC/dedicated clusters for strict data residency |
 
 ## 2. Use one relational database (PostgreSQL)
 

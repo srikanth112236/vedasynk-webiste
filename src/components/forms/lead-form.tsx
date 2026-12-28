@@ -14,6 +14,7 @@ import {
   type LeadFormValues,
 } from "@/lib/lead";
 import { trackEvent } from "@/lib/analytics";
+import { getFirstTouchAttribution } from "@/lib/attribution";
 
 type Props = {
   page?: string;
@@ -48,6 +49,7 @@ export function LeadForm({
       countryCode: "IN",
       phoneNational: "",
       serviceInterest: "",
+      heardFrom: "",
       message: "",
       companyWebsite: "",
     },
@@ -56,7 +58,12 @@ export function LeadForm({
 
   async function onSubmit(values: LeadFormValues) {
     setServerError(null);
-    const payload = buildLeadPayload(values, page || pathname || "/contact");
+    const attr = getFirstTouchAttribution();
+    const payload = buildLeadPayload(
+      values,
+      page || pathname || "/contact",
+      attr,
+    );
 
     try {
       const res = await fetch("/api/contact", {
@@ -82,6 +89,13 @@ export function LeadForm({
       trackEvent("generate_lead", {
         page: payload.page,
         service_interest: values.serviceInterest || "general",
+        ...(values.heardFrom?.trim()
+          ? { heard_from: values.heardFrom.trim() }
+          : {}),
+        ...(attr.utm_source ? { first_touch_source: attr.utm_source } : {}),
+        ...(attr.utm_medium ? { first_touch_medium: attr.utm_medium } : {}),
+        ...(attr.utm_campaign ? { first_touch_campaign: attr.utm_campaign } : {}),
+        ...(attr.ai_source ? { ai_source: attr.ai_source } : {}),
       });
 
       reset({
@@ -91,6 +105,7 @@ export function LeadForm({
         countryCode: "IN",
         phoneNational: "",
         serviceInterest: "",
+        heardFrom: "",
         message: "",
         companyWebsite: "",
       });
@@ -192,6 +207,15 @@ export function LeadForm({
               error={errors.serviceInterest?.message}
             />
           )}
+        />
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="lead-heard-from">How did you hear about us?</Label>
+        <Input
+          id="lead-heard-from"
+          placeholder="Google, ChatGPT, LinkedIn, referral…"
+          {...register("heardFrom")}
         />
       </div>
 

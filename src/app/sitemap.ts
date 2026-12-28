@@ -9,6 +9,9 @@ import { SITE } from "@/lib/constants";
 
 export const dynamic = "force-static";
 
+// Update deliberately when static templates or core copy change materially.
+const SITE_LAST_UPDATED = new Date("2026-12-28T00:00:00Z");
+
 const STATIC_ROUTES = [
   "/",
   "/services",
@@ -29,7 +32,7 @@ const STATIC_ROUTES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const now = SITE_LAST_UPDATED;
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((path) => ({
     url: `${SITE.url}${path === "/" ? "" : path}`,

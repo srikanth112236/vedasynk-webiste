@@ -20,6 +20,7 @@ export const leadFormSchema = z
     countryCode: z.string().min(1, "Select a country"),
     phoneNational: z.string().min(1, "Enter a phone number"),
     serviceInterest: z.string().min(1, "Select a service"),
+    heardFrom: z.string().trim().max(120).optional().or(z.literal("")),
     message: z
       .string()
       .trim()
@@ -61,6 +62,7 @@ export { toLeadPhone };
 export function buildLeadPayload(
   values: LeadFormValues,
   page: string,
+  attribution?: Record<string, string | undefined>,
 ): {
   name: string;
   email: string;
@@ -68,10 +70,12 @@ export function buildLeadPayload(
   phone: string;
   countryCode: string;
   serviceInterest: string;
+  heardFrom: string;
   message: string;
   page: string;
   source: "vedasynk_website";
   companyWebsite: string;
+  attribution?: Record<string, string | undefined>;
 } {
   return {
     name: values.name.trim(),
@@ -80,10 +84,12 @@ export function buildLeadPayload(
     phone: toLeadPhone(values.phoneNational),
     countryCode: toApiDialCode(values.countryCode),
     serviceInterest: values.serviceInterest,
+    heardFrom: (values.heardFrom ?? "").trim(),
     message: values.message.trim(),
     page,
     source: "vedasynk_website",
     companyWebsite: "",
+    ...(attribution ? { attribution } : {}),
   };
 }
 

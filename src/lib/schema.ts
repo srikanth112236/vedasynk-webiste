@@ -202,7 +202,13 @@ export function articleSchema(input: {
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
     author: {
-      "@id": ORG_ID,
+      "@type": "Person",
+      name: "Srikanth",
+      jobTitle: "CEO and Founder",
+      worksFor: {
+        "@id": ORG_ID,
+      },
+      url: absoluteUrl("/about"),
     },
     publisher: {
       "@id": ORG_ID,

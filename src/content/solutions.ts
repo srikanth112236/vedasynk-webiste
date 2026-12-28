@@ -18,9 +18,9 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "mvp-development",
     title: "MVP Development",
-    metaTitle: "MVP Development for Startups",
+    metaTitle: "MVP Launch Solution for Startups",
     metaDescription:
-      "Ship a focused MVP with Vedasynk—clear scope, usable product experience, and a foundation ready for real users, feedback, and the next funding milestone.",
+      "Go from idea to investor-ready MVP in 8–16 weeks. Scope cutting, core UX, launch instrumentation, and a prioritized post-launch roadmap.",
     heroHeadline: "Ship an MVP that proves the idea—not a half-built wishlist",
     heroSubhead:
       "We help founders turn a sharp hypothesis into a product users can try, so you learn faster and raise or iterate with evidence.",
@@ -114,9 +114,9 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "saas-product-development",
     title: "SaaS Product Development",
-    metaTitle: "SaaS Product Development",
+    metaTitle: "B2B SaaS Product Development Solution",
     metaDescription:
-      "Design and build multi-tenant SaaS products with Vedasynk—from onboarding and billing-ready foundations to dashboards, APIs, and scalable cloud delivery.",
+      "End-to-end B2B SaaS product delivery—product framing, onboarding UX, admin consoles, entitlements, and go-to-market site alignment.",
     heroHeadline: "Build SaaS products that customers can adopt and you can operate",
     heroSubhead:
       "We design multi-tenant foundations, clear product UX, and release habits that support growth—not just a first version that looks good in a pitch deck.",
@@ -210,9 +210,9 @@ export const SOLUTIONS: Solution[] = [
   {
     slug: "enterprise-software",
     title: "Enterprise Software",
-    metaTitle: "Enterprise Software Programmes",
+    metaTitle: "Enterprise Operations Modernisation",
     metaDescription:
-      "Custom enterprise software from Vedasynk—operations platforms, internal tools, and integrations that replace spreadsheets with reliable workflows.",
+      "Replace fragile spreadsheets and chat handoffs with reliable operations platforms—workflow mapping, approvals, reporting, and controlled pilots.",
     heroHeadline: "Enterprise software that matches how your teams actually work",
     heroSubhead:
       "We replace fragile spreadsheet and chat-driven processes with systems staff can trust—designed around real workflows, roles, and integrations.",

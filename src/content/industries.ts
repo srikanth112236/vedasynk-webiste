@@ -494,9 +494,9 @@ export const INDUSTRIES: Industry[] = [
   {
     slug: "saas",
     title: "SaaS",
-    metaTitle: "SaaS Product Design & Development",
+    metaTitle: "Engineering & Growth for B2B SaaS Teams",
     metaDescription:
-      "SaaS design and engineering from Vedasynk—multi-tenant products, onboarding UX, analytics, and growth sites for B2B software teams.",
+      "Dedicated design, engineering, and PLG website support for B2B SaaS companies—embed with your team to speed up releases and improve activation.",
     heroHeadline: "SaaS partners for product craft and sustainable delivery",
     heroSubhead:
       "We help SaaS teams ship features customers adopt—clean UX, solid tenancy, and marketing sites that match the product story.",
@@ -547,9 +547,9 @@ export const INDUSTRIES: Industry[] = [
   {
     slug: "startups",
     title: "Startups",
-    metaTitle: "Startup MVP, Brand & Product Development",
+    metaTitle: "Product, Brand & GTM for Startups",
     metaDescription:
-      "Startup partners for MVP development, branding, and go-to-market systems from Vedasynk Technologies—Bangalore founders shipping with focus.",
+      "A single founder-led studio for pre-seed and seed startups—founding brand identity, conversion sites, launch kits, and early product iterations.",
     heroHeadline: "A product and brand partner for ambitious startup teams",
     heroSubhead:
       "From first MVP to early growth, we help founders ship focused products and a market presence that can earn trust quickly.",
