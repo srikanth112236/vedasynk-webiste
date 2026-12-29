@@ -5,7 +5,7 @@ export const STEYZI = {
   url: "https://www.steyzi.com",
   urlAlt: "https://www.steyzi.in",
   playStore:
-    "https://play.google.com/store/apps/details?id=com.steyzi.app",
+    "https://play.google.com/store/apps/details?id=com.steyzi.mobileapp",
   phone: "+918217643770",
   phoneDisplay: "+91 82176 43770",
   description:

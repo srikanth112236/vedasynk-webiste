@@ -371,7 +371,7 @@ export const PROJECTS: PortfolioProject[] = [
     client: "Steyzi · Flagship Vedasynk SaaS",
     category: "Vertical SaaS · PropTech",
     highlightMetric: "Bed maps · QR/UPI rent · Gate passes",
-    liveUrl: "https://a0c80091-steyzi-website.srikanth-8ab.workers.dev/",
+    liveUrl: "https://www.steyzi.com",
     summary:
       "An operations HQ for Paying Guest accommodations and student hostels in India—unifying bed occupancy maps, KYC onboarding, UPI rent collection, and digital gate passes.",
     challenge:
@@ -507,7 +507,6 @@ export const PROJECTS: PortfolioProject[] = [
     client: "Enterprise Staffing & HR",
     category: "HR Tech · AI CRM",
     highlightMetric: "10-stage pipeline · AI JD & matching",
-    liveUrl: "https://site-c1e0c3fdf57c49a38164d1402c1e41d6.freebuff.page/#6",
     summary:
       "An end-to-end recruitment operating system covering client intake, AI job description drafting, resume parsing, semantic candidate matching, shortlisting, and placement tracking.",
     challenge:

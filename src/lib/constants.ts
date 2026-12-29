@@ -21,7 +21,7 @@ export const SITE = {
   social: {
     linkedin: "https://www.linkedin.com/company/vedasynk",
     twitter: "https://twitter.com/vedasynk",
-    instagram: "https://www.instagram.com/vedasynk",
+    instagram: "https://www.instagram.com/vedasynk_technologies",
   },
 } as const;
 
