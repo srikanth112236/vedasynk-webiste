@@ -6,7 +6,7 @@
       "direction": "in",
       "name": "req",
       "methods": ["get", "patch", "delete"],
-      "route": "admin/leads/{id}"
+      "route": "crm/leads/{id}"
     },
     {
       "type": "http",

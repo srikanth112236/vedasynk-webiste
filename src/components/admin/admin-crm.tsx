@@ -228,23 +228,23 @@ export function AdminCrm() {
       const params = buildFilterQuery();
       params.set("page", String(page));
       params.set("limit", "25");
-      const res = await fetch(`/api/admin/leads?${params.toString()}`, {
+      const res = await fetch(`/api/crm/leads?${params.toString()}`, {
         credentials: "include",
       });
       if (res.status === 401) {
         setUser(null);
         return;
       }
-      const data = (await res.json()) as {
+      const data = (await res.json().catch(() => null)) as {
         success?: boolean;
         error?: string;
         leads?: Lead[];
         stats?: Stats;
         services?: string[];
         pagination?: { total: number; totalPages: number };
-      };
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Failed to load leads.");
+      } | null;
+      if (!res.ok || !data?.success) {
+        throw new Error(data?.error || `Failed to load leads (HTTP ${res.status}).`);
       }
       setLeads(data.leads || []);
       setStats(data.stats || null);
@@ -313,7 +313,7 @@ export function AdminCrm() {
     setConfirmDelete(false);
     setDrawerLoading(true);
     try {
-      const res = await fetch(`/api/admin/leads/${lead.id}`, {
+      const res = await fetch(`/api/crm/leads/${lead.id}`, {
         credentials: "include",
       });
       if (res.status === 401) {
@@ -344,7 +344,7 @@ export function AdminCrm() {
     setSavingDraft(true);
     setSaveMessage(null);
     try {
-      const res = await fetch(`/api/admin/leads/${selectedLead.id}`, {
+      const res = await fetch(`/api/crm/leads/${selectedLead.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -380,7 +380,7 @@ export function AdminCrm() {
     if (!selectedLead) return;
     setDeleting(true);
     try {
-      const res = await fetch(`/api/admin/leads/${selectedLead.id}`, {
+      const res = await fetch(`/api/crm/leads/${selectedLead.id}`, {
         method: "DELETE",
         credentials: "include",
       });
@@ -400,7 +400,7 @@ export function AdminCrm() {
   function handleExportCsv() {
     const params = buildFilterQuery();
     params.set("format", "csv");
-    window.location.href = `/api/admin/leads?${params.toString()}`;
+    window.location.href = `/api/crm/leads?${params.toString()}`;
   }
 
   const attributionEntries = useMemo(() => {
