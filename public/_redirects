@@ -1,3 +1,7 @@
+/blog/page/1 /blog 301
+/blog/page/3 /blog 301
+/blog/page/4 /blog 301
+/blog/page/5 /blog 301
 /blog/ai-agents-for-business-workflows-2026 /blog/mcp-business-automation-guide 301
 /blog/ai-automation-vs-hiring-early-team /services/ai-solutions 301
 /blog/ai-coding-assistants-agency-delivery /blog/ai-prototype-to-production-mvp 301
@@ -50,3 +54,4 @@
 /services/website-development /services/web-development 301
 /services/ai-development /services/ai-solutions 301
 /products/pg-management /steyzi 301
+/portfolio/clinic-booking-platform /portfolio/vedavoice-ai-receptionist 301

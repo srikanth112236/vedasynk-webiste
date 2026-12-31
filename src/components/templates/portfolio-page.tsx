@@ -137,6 +137,11 @@ export function PortfolioPage({ project }: { project: PortfolioProject }) {
                   provider: {
                     "@id": ORG_ID,
                   },
+                  offers: {
+                    "@type": "Offer",
+                    availability: "https://schema.org/InStock",
+                    url: "https://vedasynk.com/contact",
+                  },
                 },
               ]
             : []),

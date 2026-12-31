@@ -125,7 +125,7 @@ export const PROJECTS: PortfolioProject[] = [
     client: "Vedasynk Product · Live SaaS",
     category: "Applied AI · Voice SaaS",
     highlightMetric: "First-ring answer · 20 industry packs",
-    liveUrl: "https://dashboard.kindstone-eaab21b4.eastus2.azurecontainerapps.io/",
+    liveUrl: "https://vedavoice.vedasynk.com/demo",
     summary:
       "An AI phone receptionist and appointment-booking platform that answers every inbound call on the first ring, qualifies intent, and books directly into calendars.",
     challenge:

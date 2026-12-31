@@ -299,6 +299,11 @@
       "route": "/products/pg-management",
       "redirect": "/steyzi",
       "statusCode": 301
+    },
+    {
+      "route": "/portfolio/clinic-booking-platform",
+      "redirect": "/portfolio/vedavoice-ai-receptionist",
+      "statusCode": 301
     }
   ]
 }
