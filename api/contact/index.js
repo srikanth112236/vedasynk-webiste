@@ -1,6 +1,14 @@
 const crypto = require("crypto");
-const { query } = require("../shared/db");
+const { query, ensureLeadSchema } = require("../shared/db");
 const { jsonRes, getClientIp, getUserAgent } = require("../shared/http");
+const {
+  classifyEmailType,
+  sanitizeProjectDetails,
+  computeLeadQualification,
+} = require("../shared/lead-qualify");
+
+const RATE_LIMIT_MAX = 8;
+const RATE_LIMIT_WINDOW_MINUTES = 10;
 
 function normalizeDialCode(raw) {
   const s = String(raw || "+91").trim();
@@ -35,6 +43,8 @@ function sanitizeAttribution(raw) {
 
 module.exports = async function (context, req) {
   try {
+    await ensureLeadSchema();
+
     const body = req.body || {};
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
@@ -43,11 +53,16 @@ module.exports = async function (context, req) {
     const countryCode = normalizeDialCode(body.countryCode);
     const serviceInterest = String(body.serviceInterest || "").trim().slice(0, 120);
     const heardFrom = String(body.heardFrom || "").trim().slice(0, 120);
+    const projectType = String(body.projectType || "").trim().slice(0, 60);
+    const budget = String(body.budget || "").trim().slice(0, 60);
+    const timeline = String(body.timeline || "").trim().slice(0, 60);
+    const projectDetails = sanitizeProjectDetails(body.projectDetails);
     const attribution = sanitizeAttribution(body.attribution);
     const message = String(body.message || "").trim();
     const page = String(body.page || "/contact").trim().slice(0, 200);
     const source = String(body.source || "vedasynk_website").trim().slice(0, 80);
     const companyWebsite = String(body.companyWebsite || "").trim();
+    const clientIp = getClientIp(req);
 
     // Honeypot triggered: silently accept without writing to DB
     if (companyWebsite) {
@@ -77,6 +92,36 @@ module.exports = async function (context, req) {
       return;
     }
 
+    const emailType = classifyEmailType(email);
+    if (emailType === "disposable") {
+      context.res = jsonRes(400, {
+        success: false,
+        error: "Please use a real work or personal email address.",
+        message: "Please use a real work or personal email address.",
+      });
+      return;
+    }
+
+    // DB-backed per-IP rate limit (serverless safe)
+    if (clientIp) {
+      const rateRes = await query(
+        `SELECT COUNT(*)::int AS cnt
+         FROM leads
+         WHERE ip_address = $1
+           AND created_at >= NOW() - ($2::int * INTERVAL '1 minute')`,
+        [clientIp, RATE_LIMIT_WINDOW_MINUTES],
+      );
+      if ((rateRes.rows[0]?.cnt || 0) >= RATE_LIMIT_MAX) {
+        context.res = jsonRes(429, {
+          success: false,
+          error: "Too many submissions. Please wait a few minutes and try again.",
+          message:
+            "Too many submissions. Please wait a few minutes and try again.",
+        });
+        return;
+      }
+    }
+
     // Detect duplicate lead from same email or phone within last 24 hours
     const dupRes = await query(
       `SELECT id
@@ -89,19 +134,32 @@ module.exports = async function (context, req) {
     );
     const duplicateOf = dupRes.rows[0]?.id || null;
     const isDuplicate = Boolean(duplicateOf);
+
+    const { score, priority } = computeLeadQualification({
+      emailType,
+      company,
+      budget,
+      timeline,
+      message,
+      projectDetails,
+      isDuplicate,
+    });
+
     const leadId = crypto.randomUUID();
 
     await query(
       `INSERT INTO leads (
          id, name, email, company, country_code, phone,
          service_interest, heard_from, message, page, source,
-         attribution, status, priority, is_duplicate, duplicate_of,
-         ip_address, user_agent
+         project_type, budget, timeline, email_type, lead_score,
+         project_details, attribution, status, priority,
+         is_duplicate, duplicate_of, ip_address, user_agent
        ) VALUES (
          $1, $2, $3, $4, $5, $6,
          $7, $8, $9, $10, $11,
-         $12::jsonb, 'new', 'medium', $13, $14,
-         $15, $16
+         $12, $13, $14, $15, $16,
+         $17::jsonb, $18::jsonb, 'new', $19,
+         $20, $21, $22, $23
        )`,
       [
         leadId,
@@ -115,13 +173,29 @@ module.exports = async function (context, req) {
         message,
         page,
         source,
+        projectType,
+        budget,
+        timeline,
+        emailType,
+        score,
+        JSON.stringify(projectDetails),
         JSON.stringify(attribution),
+        priority,
         isDuplicate,
         duplicateOf,
-        getClientIp(req),
+        clientIp,
         getUserAgent(req),
       ],
     );
+
+    const summaryBits = [
+      projectType || serviceInterest,
+      budget || null,
+      timeline || null,
+      `score ${score}/100`,
+    ]
+      .filter(Boolean)
+      .join(" · ");
 
     await query(
       `INSERT INTO lead_activities (id, lead_id, actor_email, action, detail)
@@ -130,8 +204,8 @@ module.exports = async function (context, req) {
         crypto.randomUUID(),
         leadId,
         isDuplicate
-          ? `Submitted via ${page} (possible duplicate of ${duplicateOf})`
-          : `Submitted via ${page}`,
+          ? `Submitted via ${page} (${summaryBits}; duplicate of ${duplicateOf})`
+          : `Submitted via ${page} (${summaryBits})`,
       ],
     );
 
@@ -139,10 +213,12 @@ module.exports = async function (context, req) {
       success: true,
       message: isDuplicate
         ? "Thank you! We received your follow-up message and linked it to your recent inquiry."
-        : "Thank you! Your message has been sent. Our team will get back to you soon.",
+        : "Thank you! Your brief has been sent. Our team will review it and reply shortly.",
       data: {
         id: leadId,
         status: "new",
+        priority,
+        score,
         duplicate: isDuplicate,
       },
     });

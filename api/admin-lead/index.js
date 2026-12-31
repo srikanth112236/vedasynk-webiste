@@ -1,5 +1,5 @@
 const crypto = require("crypto");
-const { query } = require("../shared/db");
+const { query, ensureLeadSchema } = require("../shared/db");
 const { jsonRes } = require("../shared/http");
 const { getAuthenticatedAdmin } = require("../shared/auth");
 
@@ -23,6 +23,8 @@ module.exports = async function (context, req) {
       context.res = jsonRes(401, { success: false, error: "Unauthorized." });
       return;
     }
+
+    await ensureLeadSchema();
 
     const id = String(
       (context.bindingData && context.bindingData.id) || "",

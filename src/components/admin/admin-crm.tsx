@@ -41,10 +41,16 @@ type Lead = {
   id: string;
   name: string;
   email: string;
+  email_type?: string;
   company: string;
   country_code: string;
   phone: string;
   service_interest: string;
+  project_type?: string;
+  budget?: string;
+  timeline?: string;
+  lead_score?: number;
+  project_details?: Record<string, string | string[]> | null;
   heard_from: string;
   message: string;
   page: string;
@@ -76,8 +82,19 @@ type Stats = {
   won_count: number;
   lost_count: number;
   archived_count: number;
+  high_priority_count?: number;
   last_7d: number;
 };
+
+function scoreBadgeClass(score: number) {
+  if (score >= 70) return "border-emerald-200 bg-emerald-50 text-emerald-800";
+  if (score >= 45) return "border-amber-200 bg-amber-50 text-amber-800";
+  return "border-border bg-bg-soft text-ink-muted";
+}
+
+function formatDetailKey(key: string) {
+  return key.replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
 
 const STATUS_OPTIONS: { value: LeadStatus; label: string }[] = [
   { value: "new", label: "New" },
@@ -160,6 +177,7 @@ export function AdminCrm() {
   const [statusFilter, setStatusFilter] = useState("active");
   const [priorityFilter, setPriorityFilter] = useState("");
   const [serviceFilter, setServiceFilter] = useState("");
+  const [sortBy, setSortBy] = useState<"newest" | "score">("newest");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [totalLeads, setTotalLeads] = useState(0);
@@ -217,8 +235,9 @@ export function AdminCrm() {
     else if (statusFilter !== "active") params.set("status", statusFilter);
     if (priorityFilter) params.set("priority", priorityFilter);
     if (serviceFilter) params.set("service", serviceFilter);
+    if (sortBy === "score") params.set("sort", "score");
     return params;
-  }, [search, statusFilter, priorityFilter, serviceFilter]);
+  }, [search, statusFilter, priorityFilter, serviceFilter, sortBy]);
 
   const fetchLeads = useCallback(async () => {
     if (!user) return;
@@ -407,6 +426,14 @@ export function AdminCrm() {
     const attr = selectedLead?.attribution;
     if (!attr || typeof attr !== "object") return [];
     return Object.entries(attr).filter(([, v]) => Boolean(v));
+  }, [selectedLead]);
+
+  const projectDetailEntries = useMemo(() => {
+    const details = selectedLead?.project_details;
+    if (!details || typeof details !== "object") return [];
+    return Object.entries(details).filter(([, v]) =>
+      Array.isArray(v) ? v.length > 0 : Boolean(v),
+    );
   }, [selectedLead]);
 
   if (authLoading) {
@@ -619,6 +646,18 @@ export function AdminCrm() {
             </option>
           ))}
         </select>
+        <select
+          aria-label="Sort leads"
+          value={sortBy}
+          onChange={(e) => {
+            setSortBy(e.target.value as "newest" | "score");
+            setPage(1);
+          }}
+          className="h-10 rounded-lg border border-border bg-bg px-3 text-sm text-ink"
+        >
+          <option value="newest">Sort: Newest</option>
+          <option value="score">Sort: Highest score</option>
+        </select>
       </div>
 
       {crmError ? (
@@ -635,9 +674,9 @@ export function AdminCrm() {
               <tr>
                 <th className="px-4 py-3 font-medium">Lead</th>
                 <th className="px-4 py-3 font-medium">Contact</th>
-                <th className="px-4 py-3 font-medium">Service</th>
+                <th className="px-4 py-3 font-medium">Scope &amp; Budget</th>
+                <th className="px-4 py-3 font-medium">Score</th>
                 <th className="px-4 py-3 font-medium">Status</th>
-                <th className="px-4 py-3 font-medium">Source</th>
                 <th className="px-4 py-3 font-medium">Received</th>
               </tr>
             </thead>
@@ -681,13 +720,38 @@ export function AdminCrm() {
                       ) : null}
                     </td>
                     <td className="px-4 py-3.5 align-top text-xs text-ink-secondary">
-                      <p>{lead.email}</p>
+                      <p className="flex items-center gap-1.5">
+                        <span>{lead.email}</span>
+                        {lead.email_type === "work" ? (
+                          <span className="rounded border border-emerald-200 bg-emerald-50 px-1 py-0 text-[9px] font-medium uppercase text-emerald-700">
+                            Work
+                          </span>
+                        ) : null}
+                      </p>
                       <p className="mt-0.5 font-mono tabular-nums text-ink-muted">
                         {fullPhone(lead)}
                       </p>
                     </td>
-                    <td className="px-4 py-3.5 align-top text-ink-secondary">
-                      {lead.service_interest}
+                    <td className="px-4 py-3.5 align-top text-xs text-ink-secondary">
+                      <p className="font-medium text-ink">
+                        {lead.project_type || lead.service_interest}
+                      </p>
+                      {lead.budget || lead.timeline ? (
+                        <p className="mt-0.5 text-ink-muted">
+                          {[lead.budget, lead.timeline].filter(Boolean).join(" · ")}
+                        </p>
+                      ) : (
+                        <p className="mt-0.5 font-mono text-ink-muted">
+                          {lead.page || "/contact"}
+                        </p>
+                      )}
+                    </td>
+                    <td className="px-4 py-3.5 align-top">
+                      <span
+                        className={`inline-flex rounded-md border px-2 py-0.5 font-mono text-xs font-semibold tabular-nums ${scoreBadgeClass(lead.lead_score ?? 0)}`}
+                      >
+                        {lead.lead_score ?? 0}
+                      </span>
                     </td>
                     <td className="px-4 py-3.5 align-top">
                       <span
@@ -695,14 +759,6 @@ export function AdminCrm() {
                       >
                         {lead.status}
                       </span>
-                    </td>
-                    <td className="px-4 py-3.5 align-top text-xs text-ink-muted">
-                      <p className="font-mono">{lead.page || "/contact"}</p>
-                      {lead.heard_from ? (
-                        <p className="mt-0.5 truncate max-w-[160px]">
-                          {lead.heard_from}
-                        </p>
-                      ) : null}
                     </td>
                     <td className="px-4 py-3.5 align-top font-mono text-xs tabular-nums text-ink-muted">
                       {formatDate(lead.created_at)}
@@ -756,6 +812,11 @@ export function AdminCrm() {
                   <h2 className="font-display text-xl font-semibold text-ink">
                     {selectedLead.name}
                   </h2>
+                  <span
+                    className={`rounded-md border px-2 py-0.5 font-mono text-xs font-semibold tabular-nums ${scoreBadgeClass(selectedLead.lead_score ?? 0)}`}
+                  >
+                    Score {selectedLead.lead_score ?? 0}/100
+                  </span>
                   {selectedLead.is_duplicate ? (
                     <span className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-medium uppercase text-amber-800">
                       Duplicate
@@ -809,14 +870,33 @@ export function AdminCrm() {
               <dl className="grid grid-cols-1 gap-3 rounded-xl border border-border bg-bg-soft p-4 text-sm sm:grid-cols-2">
                 <div>
                   <dt className="text-xs text-ink-muted">Email</dt>
-                  <dd className="mt-0.5 break-all font-medium text-ink">
-                    {selectedLead.email}
+                  <dd className="mt-0.5 flex flex-wrap items-center gap-1.5 break-all font-medium text-ink">
+                    <span>{selectedLead.email}</span>
+                    {selectedLead.email_type ? (
+                      <span className="rounded border border-border bg-bg px-1.5 py-0 text-[10px] font-medium uppercase text-ink-muted">
+                        {selectedLead.email_type}
+                      </span>
+                    ) : null}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-xs text-ink-muted">Phone</dt>
                   <dd className="mt-0.5 font-mono tabular-nums text-ink">
                     {fullPhone(selectedLead)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-ink-muted">Project type</dt>
+                  <dd className="mt-0.5 font-medium text-ink">
+                    {selectedLead.project_type || selectedLead.service_interest}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-ink-muted">Budget &amp; timeline</dt>
+                  <dd className="mt-0.5 text-ink">
+                    {[selectedLead.budget, selectedLead.timeline]
+                      .filter(Boolean)
+                      .join(" · ") || "—"}
                   </dd>
                 </div>
                 <div>
@@ -844,6 +924,40 @@ export function AdminCrm() {
                   </dd>
                 </div>
               </dl>
+
+              {/* Branching project scope answers */}
+              {projectDetailEntries.length > 0 ? (
+                <div>
+                  <h3 className="text-xs font-medium uppercase tracking-wider text-ink-muted">
+                    Project Scope Answers
+                  </h3>
+                  <dl className="mt-2 grid grid-cols-1 gap-2.5 rounded-xl border border-border bg-bg p-4 text-sm sm:grid-cols-2">
+                    {projectDetailEntries.map(([key, value]) => (
+                      <div key={key}>
+                        <dt className="text-xs text-ink-muted">
+                          {formatDetailKey(key)}
+                        </dt>
+                        <dd className="mt-1 flex flex-wrap gap-1">
+                          {Array.isArray(value) ? (
+                            value.map((item) => (
+                              <span
+                                key={item}
+                                className="rounded-md border border-border bg-bg-soft px-2 py-0.5 text-xs text-ink"
+                              >
+                                {item}
+                              </span>
+                            ))
+                          ) : (
+                            <span className="break-all text-xs font-medium text-ink">
+                              {value}
+                            </span>
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ) : null}
 
               {/* Message */}
               <div>

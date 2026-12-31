@@ -36,6 +36,12 @@ CREATE TABLE IF NOT EXISTS leads (
   message TEXT NOT NULL,
   page TEXT NOT NULL DEFAULT '/contact',
   source TEXT NOT NULL DEFAULT 'vedasynk_website',
+  project_type TEXT NOT NULL DEFAULT '',
+  budget TEXT NOT NULL DEFAULT '',
+  timeline TEXT NOT NULL DEFAULT '',
+  email_type TEXT NOT NULL DEFAULT 'personal',
+  lead_score INT NOT NULL DEFAULT 0,
+  project_details JSONB NOT NULL DEFAULT '{}'::jsonb,
   attribution JSONB NOT NULL DEFAULT '{}'::jsonb,
   status TEXT NOT NULL DEFAULT 'new'
     CHECK (status IN ('new', 'contacted', 'qualified', 'proposal', 'won', 'lost', 'archived')),
@@ -54,6 +60,8 @@ CREATE INDEX IF NOT EXISTS idx_leads_created_at ON leads (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_leads_status ON leads (status);
 CREATE INDEX IF NOT EXISTS idx_leads_email_phone ON leads (email, phone);
 CREATE INDEX IF NOT EXISTS idx_leads_service_interest ON leads (service_interest);
+CREATE INDEX IF NOT EXISTS idx_leads_score ON leads (lead_score DESC);
+CREATE INDEX IF NOT EXISTS idx_leads_ip_created ON leads (ip_address, created_at DESC);
 
 CREATE TABLE IF NOT EXISTS lead_activities (
   id UUID PRIMARY KEY,

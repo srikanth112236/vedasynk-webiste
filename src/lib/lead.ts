@@ -6,9 +6,16 @@ import {
   validateEmail,
   validateNationalNumber,
 } from "@/lib/phone";
+import { isDisposableEmail } from "@/lib/lead-flow";
 
 export const leadFormSchema = z
   .object({
+    projectType: z.string().optional().or(z.literal("")),
+    budget: z.string().optional().or(z.literal("")),
+    timeline: z.string().optional().or(z.literal("")),
+    projectDetails: z
+      .record(z.string(), z.union([z.string(), z.array(z.string())]))
+      .optional(),
     name: z
       .string()
       .trim()
@@ -36,6 +43,12 @@ export const leadFormSchema = z
         path: ["email"],
         message: emailErr,
       });
+    } else if (isDisposableEmail(data.email)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["email"],
+        message: "Please use a real work or personal email (no disposable domains)",
+      });
     }
 
     const phoneErr = validateNationalNumber(
@@ -55,10 +68,6 @@ export type LeadFormValues = z.infer<typeof leadFormSchema>;
 
 export { toLeadPhone };
 
-/**
- * Payload matching lead API curl:
- * countryCode: "+91", phone: "9876543210"
- */
 export function buildLeadPayload(
   values: LeadFormValues,
   page: string,
@@ -75,6 +84,10 @@ export function buildLeadPayload(
   page: string;
   source: "vedasynk_website";
   companyWebsite: string;
+  projectType: string;
+  budget: string;
+  timeline: string;
+  projectDetails: Record<string, string | string[]>;
   attribution?: Record<string, string | undefined>;
 } {
   return {
@@ -89,6 +102,10 @@ export function buildLeadPayload(
     page,
     source: "vedasynk_website",
     companyWebsite: "",
+    projectType: (values.projectType ?? "").trim(),
+    budget: (values.budget ?? "").trim(),
+    timeline: (values.timeline ?? "").trim(),
+    projectDetails: values.projectDetails ?? {},
     ...(attribution ? { attribution } : {}),
   };
 }
