@@ -134,7 +134,7 @@ export const PROJECT_TRACKS: ProjectTrack[] = [
     label: "Mobile App",
     shortLabel: "Mobile App",
     description: "iOS, Android, or cross-platform product",
-    defaultServiceInterest: "Mobile App Development",
+    defaultServiceInterest: "Mobile Apps",
     messagePlaceholder:
       "Walk us through the core user flow and key screens you envision…",
     questions: [
