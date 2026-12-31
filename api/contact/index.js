@@ -1,20 +1,6 @@
-const SELLBIRD_FORMS_API_URL = (
-  (process.env.SELLBIRD_FORMS_API_URL || "").trim() ||
-  "https://api.vedasynk.com"
-).replace(/\/+$/, "");
-
-const LEAD_ORIGIN =
-  (process.env.LEAD_ORIGIN || "").trim() ||
-  (process.env.NEXT_PUBLIC_SITE_URL || "").trim() ||
-  "https://vedasynk.com";
-
-function jsonRes(status, body) {
-  return {
-    status,
-    headers: { "Content-Type": "application/json" },
-    body,
-  };
-}
+const crypto = require("crypto");
+const { query } = require("../shared/db");
+const { jsonRes, getClientIp, getUserAgent } = require("../shared/http");
 
 function normalizeDialCode(raw) {
   const s = String(raw || "+91").trim();
@@ -23,25 +9,47 @@ function normalizeDialCode(raw) {
   return digits ? `+${digits}` : "+91";
 }
 
+function sanitizeAttribution(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const allowed = [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "ai_source",
+    "initial_referrer",
+    "landing_page",
+    "gclid",
+    "fbclid",
+  ];
+  const out = {};
+  for (const key of allowed) {
+    const val = raw[key];
+    if (val != null && String(val).trim()) {
+      out[key] = String(val).trim().slice(0, 200);
+    }
+  }
+  return out;
+}
+
 module.exports = async function (context, req) {
   try {
     const body = req.body || {};
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
-    const company = String(body.company || "").trim();
+    const company = String(body.company || "").trim().slice(0, 120);
     const phone = String(body.phone || "").replace(/\D/g, "");
     const countryCode = normalizeDialCode(body.countryCode);
-    const serviceInterest = String(body.serviceInterest || "").trim();
+    const serviceInterest = String(body.serviceInterest || "").trim().slice(0, 120);
     const heardFrom = String(body.heardFrom || "").trim().slice(0, 120);
-    const attr =
-      body.attribution && typeof body.attribution === "object"
-        ? body.attribution
-        : null;
+    const attribution = sanitizeAttribution(body.attribution);
     const message = String(body.message || "").trim();
-    const page = String(body.page || "/contact").trim();
-    const source = String(body.source || "vedasynk_website").trim();
+    const page = String(body.page || "/contact").trim().slice(0, 200);
+    const source = String(body.source || "vedasynk_website").trim().slice(0, 80);
     const companyWebsite = String(body.companyWebsite || "").trim();
 
+    // Honeypot triggered: silently accept without writing to DB
     if (companyWebsite) {
       context.res = jsonRes(200, {
         success: true,
@@ -69,78 +77,74 @@ module.exports = async function (context, req) {
       return;
     }
 
-    const attrParts = [];
-    if (heardFrom) attrParts.push(`heard_from=${heardFrom}`);
-    if (attr) {
-      for (const key of [
-        "utm_source",
-        "utm_medium",
-        "utm_campaign",
-        "ai_source",
-        "initial_referrer",
-        "landing_page",
-        "gclid",
-      ]) {
-        const val = attr[key];
-        if (val) attrParts.push(`${key}=${String(val).trim().slice(0, 120)}`);
-      }
-    }
-    const enrichedMessage =
-      attrParts.length > 0
-        ? `${message}\n\n[Attribution: ${attrParts.join(" | ")}]`
-        : message;
+    // Detect duplicate lead from same email or phone within last 24 hours
+    const dupRes = await query(
+      `SELECT id
+       FROM leads
+       WHERE (email = $1 OR phone = $2)
+         AND created_at >= NOW() - INTERVAL '24 hours'
+       ORDER BY created_at DESC
+       LIMIT 1`,
+      [email, phone],
+    );
+    const duplicateOf = dupRes.rows[0]?.id || null;
+    const isDuplicate = Boolean(duplicateOf);
+    const leadId = crypto.randomUUID();
 
-    const payload = {
-      name,
-      email,
-      company,
-      countryCode,
-      phone,
-      serviceInterest,
-      message: enrichedMessage,
-      page,
-      source,
-      companyWebsite: "",
-    };
+    await query(
+      `INSERT INTO leads (
+         id, name, email, company, country_code, phone,
+         service_interest, heard_from, message, page, source,
+         attribution, status, priority, is_duplicate, duplicate_of,
+         ip_address, user_agent
+       ) VALUES (
+         $1, $2, $3, $4, $5, $6,
+         $7, $8, $9, $10, $11,
+         $12::jsonb, 'new', 'medium', $13, $14,
+         $15, $16
+       )`,
+      [
+        leadId,
+        name,
+        email,
+        company,
+        countryCode,
+        phone,
+        serviceInterest,
+        heardFrom,
+        message,
+        page,
+        source,
+        JSON.stringify(attribution),
+        isDuplicate,
+        duplicateOf,
+        getClientIp(req),
+        getUserAgent(req),
+      ],
+    );
 
-    const targetUrl = `${SELLBIRD_FORMS_API_URL}/api/leads`;
-    const upstream = await fetch(targetUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Origin: LEAD_ORIGIN,
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const rawText = await upstream.text().catch(() => "");
-    let json = null;
-    try {
-      json = rawText ? JSON.parse(rawText) : null;
-    } catch {
-      json = null;
-    }
-
-    if (!upstream.ok || (json && json.success === false)) {
-      const msg =
-        (json && (json.message || json.error)) ||
-        `Lead API (${targetUrl}) returned ${upstream.status}`;
-      context.res = jsonRes(502, {
-        success: false,
-        error: msg,
-        message: msg,
-        upstreamStatus: upstream.status,
-      });
-      return;
-    }
+    await query(
+      `INSERT INTO lead_activities (id, lead_id, actor_email, action, detail)
+       VALUES ($1, $2, 'system', 'created', $3)`,
+      [
+        crypto.randomUUID(),
+        leadId,
+        isDuplicate
+          ? `Submitted via ${page} (possible duplicate of ${duplicateOf})`
+          : `Submitted via ${page}`,
+      ],
+    );
 
     context.res = jsonRes(200, {
       success: true,
-      message:
-        (json && json.message) ||
-        "Thank you! Your message has been sent. Our team will get back to you soon.",
-      data: json,
+      message: isDuplicate
+        ? "Thank you! We received your follow-up message and linked it to your recent inquiry."
+        : "Thank you! Your message has been sent. Our team will get back to you soon.",
+      data: {
+        id: leadId,
+        status: "new",
+        duplicate: isDuplicate,
+      },
     });
   } catch (err) {
     context.log.error("[contact]", err);
