@@ -66,6 +66,7 @@ Healthcare, Education, Real Estate, Finance, SaaS, Startups, Retail & Ecommerce,
 
 ## Technical Guides (https://vedasynk.com/blog)
 
+- [AI Crawl Governance: Content Signals, RSL, and robots.txt for SEO & GEO](https://vedasynk.com/blog/ai-crawl-governance-content-signals-rsl-robots-txt)
 - [AI MVP Pricing Architecture: Seat vs. Hybrid vs. Outcome-Based Models](https://vedasynk.com/blog/ai-mvp-pricing-hybrid-usage-models)
 - [Durable Execution in SaaS Architecture: Temporal vs Restate vs DBOS](https://vedasynk.com/blog/durable-execution-saas-architecture)
 - [Agent2Agent (A2A) Protocol and MCP: Multi-Agent Automation in Practice](https://vedasynk.com/blog/a2a-protocol-multi-agent-automation)
