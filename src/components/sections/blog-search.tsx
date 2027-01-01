@@ -56,7 +56,6 @@ export function BlogSearch({ items, categories = [] }: Props) {
   }, [open]);
 
   useEffect(() => {
-    setActive(0);
     if (listRef.current) listRef.current.scrollTop = 0;
   }, [query, open]);
 
@@ -64,11 +63,13 @@ export function BlogSearch({ items, categories = [] }: Props) {
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        setActive(0);
         setOpen(true);
       }
       if (e.key === "Escape") {
         setOpen(false);
         setQuery("");
+        setActive(0);
       }
     }
     window.addEventListener("keydown", onKey);
@@ -99,6 +100,7 @@ export function BlogSearch({ items, categories = [] }: Props) {
   function close() {
     setOpen(false);
     setQuery("");
+    setActive(0);
   }
 
   function goTo(slug: string) {
@@ -138,7 +140,10 @@ export function BlogSearch({ items, categories = [] }: Props) {
           <button
             type="button"
             aria-label="Search articles"
-            onClick={() => setOpen(true)}
+            onClick={() => {
+              setActive(0);
+              setOpen(true);
+            }}
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-bg text-ink transition-colors hover:border-accent/40 hover:text-accent"
           >
             <Search className="h-4 w-4" />
@@ -156,7 +161,10 @@ export function BlogSearch({ items, categories = [] }: Props) {
             <input
               ref={inputRef}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActive(0);
+              }}
               onKeyDown={onKeyDown}
               placeholder="Search insights, AI, SEO, product…"
               className="h-12 w-full min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"

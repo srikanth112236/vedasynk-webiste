@@ -53,13 +53,24 @@ export function GoogleAnalytics() {
 
   useEffect(() => {
     const attr = captureFirstTouchAttribution();
-    if (!attr || !GA_MEASUREMENT_ID || typeof window.gtag !== "function") return;
-    window.gtag("set", "user_properties", {
+    if (!attr || !GA_MEASUREMENT_ID) return;
+    const userProperties = {
       ...(attr.utm_source ? { first_touch_source: attr.utm_source } : {}),
       ...(attr.utm_medium ? { first_touch_medium: attr.utm_medium } : {}),
       ...(attr.utm_campaign ? { first_touch_campaign: attr.utm_campaign } : {}),
       ...(attr.ai_source ? { ai_source: attr.ai_source } : {}),
-    });
+    };
+    if (Object.keys(userProperties).length === 0) return;
+
+    // Queue via standard gtag stub if ga4-init has not executed yet.
+    const dataLayer = (window.dataLayer = window.dataLayer || []);
+    if (typeof window.gtag !== "function") {
+      window.gtag = function gtag() {
+        // eslint-disable-next-line prefer-rest-params
+        dataLayer.push(arguments);
+      };
+    }
+    window.gtag("set", "user_properties", userProperties);
   }, []);
 
   useEffect(() => {

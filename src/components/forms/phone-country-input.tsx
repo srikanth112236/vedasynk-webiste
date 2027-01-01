@@ -64,7 +64,6 @@ export function PhoneCountryInput({
 
   useEffect(() => {
     if (open) {
-      setQuery("");
       requestAnimationFrame(() => searchRef.current?.focus());
     }
   }, [open]);
@@ -84,7 +83,12 @@ export function PhoneCountryInput({
             aria-haspopup="listbox"
             aria-expanded={open}
             aria-label="Country code"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() =>
+              setOpen((v) => {
+                if (!v) setQuery("");
+                return !v;
+              })
+            }
             className="flex h-11 max-w-[9.5rem] items-center gap-1 bg-bg-soft px-2.5 text-sm text-ink outline-none"
           >
             <span aria-hidden>{country.flag}</span>

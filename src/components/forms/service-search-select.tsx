@@ -51,10 +51,6 @@ export function ServiceSearchSelect({ value, onChange, error, id }: Props) {
   }, [open]);
 
   useEffect(() => {
-    setActive(0);
-  }, [query, open]);
-
-  useEffect(() => {
     function onPointer(e: MouseEvent) {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     }
@@ -66,6 +62,7 @@ export function ServiceSearchSelect({ value, onChange, error, id }: Props) {
     onChange(next);
     setOpen(false);
     setQuery("");
+    setActive(0);
   }
 
   function onKeyDown(e: React.KeyboardEvent) {
@@ -102,7 +99,12 @@ export function ServiceSearchSelect({ value, onChange, error, id }: Props) {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() =>
+          setOpen((v) => {
+            if (!v) setActive(0);
+            return !v;
+          })
+        }
         onKeyDown={onKeyDown}
         className={cn(
           "flex h-11 w-full items-center justify-between gap-2 rounded-lg border bg-bg px-3.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
@@ -123,7 +125,10 @@ export function ServiceSearchSelect({ value, onChange, error, id }: Props) {
             <input
               ref={inputRef}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActive(0);
+              }}
               onKeyDown={onKeyDown}
               placeholder="Type to search services…"
               className="h-11 w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"

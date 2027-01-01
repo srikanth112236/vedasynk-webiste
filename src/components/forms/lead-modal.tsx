@@ -38,6 +38,11 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setOpen(false);
+  }
   const [title, setTitle] = useState("Tell us what you want to build");
   const [description, setDescription] = useState(
     "Share a short brief—we’ll respond with clarifying questions and a recommended next step.",
@@ -58,10 +63,6 @@ export function LeadModalProvider({ children }: { children: React.ReactNode }) {
   );
 
   const closeLeadModal = useCallback(() => setOpen(false), []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   // Pause Lenis while modal is open so the form scrolls natively
   useEffect(() => {

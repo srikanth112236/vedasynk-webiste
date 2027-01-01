@@ -278,7 +278,14 @@ export function AdminCrm() {
   }, [user, buildFilterQuery, page]);
 
   useEffect(() => {
-    if (user) void fetchLeads();
+    if (!user) return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) void fetchLeads();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [user, fetchLeads]);
 
   async function handleLogin(e: React.FormEvent) {

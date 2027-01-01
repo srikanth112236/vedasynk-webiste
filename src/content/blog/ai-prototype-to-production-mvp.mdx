@@ -95,6 +95,8 @@ Inference bills scale with usage, retries, and context length. A single runaway 
 - **Route tasks by complexity.** Use smaller, faster models for classification, extraction, and routing; reserve frontier reasoning models for high-value steps.
 - **Enforce hard quotas and graceful fallbacks.** Add per-minute rate limits, max context windows, and predictable usage allowances so flat-rate trials cannot turn into unbounded compute bills.
 
+For help structuring tiers that protect gross margins as usage grows, read our guide to [AI MVP pricing models: seat vs. hybrid vs. outcome-based](/blog/ai-mvp-pricing-hybrid-usage-models).
+
 ### 4. Replace "vibe checks" with repeatable evals
 
 Manually testing three prompts before deploying works until a small prompt tweak breaks an edge case for paying users. Before launch, build a small, versioned evaluation set of 30 to 50 real inputs—including messy formatting, ambiguous requests, and adversarial prompts—and run it whenever prompts, retrieval settings, or model versions change.

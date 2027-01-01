@@ -89,7 +89,7 @@ Do not build custom cryptography or homemade password reset flows for a phase-on
 
 Consistent REST endpoints with predictable error responses beat clever abstractions every time. Validate every input payload at the boundary, make webhook handlers **idempotent** (safe to retry without double-charging or duplicating rows), and return pagination on every list endpoint.
 
-External integrations—payments, WhatsApp, email, calendars, CRMs—should sit behind thin adapter modules. When a provider changes an API or experiences an outage, you isolate the blast radius to one file and retry safely.
+External integrations—payments, WhatsApp, email, calendars, CRMs—should sit behind thin adapter modules. When a provider changes an API or experiences an outage, you isolate the blast radius to one file and retry safely. Once multi-step billing, onboarding, or webhook workflows outgrow simple retries, evaluate [durable execution in SaaS architecture](/blog/durable-execution-saas-architecture).
 
 ## 5. Minimum viable cloud and observability
 
