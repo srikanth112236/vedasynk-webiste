@@ -146,7 +146,7 @@ If your existing product already has inconsistent buttons, five shades of gray, 
 
 1. **Audit live CSS values first:** Extract every font size, spacing value, border radius, and color currently in production; collapse near-duplicates into one canonical scale.
 2. **Name tokens by role, not appearance:** Replace `gray-100` or `blue-button` with `surface-subtle` and `action-primary`.
-3. **Lock contrast and focus states in the token layer:** Verify foreground/background pairs meet accessibility contrast targets before publishing semantic tokens.
+3. **Lock contrast and focus states in the token layer:** Verify foreground/background pairs meet accessibility contrast targets before publishing semantic tokens—see our guide to [engineering WCAG 2.2 and EAA accessible design systems](/blog/wcag-2-2-eaa-accessible-design-systems).
 4. **Ship one source of truth in code:** Move core palette, typography, and spacing rules into CSS variables or `@theme`, then ban hardcoded hex values in pull requests.
 5. **Add W3C JSON sync and Code Connect where drift hurts most:** Connect high-churn shared components (buttons, inputs, modals, tables, badges) first instead of trying to map every marketing illustration.
 
