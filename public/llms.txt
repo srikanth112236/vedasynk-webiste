@@ -53,6 +53,9 @@
 
 ## Guides
 
+- [AI Recruitment CRM Architecture: Parsing, Scoring & Pipeline Design](https://vedasynk.com/blog/ai-recruitment-crm-architecture-guide)
+- [Local SEO for Clinics in Bangalore: Maps, Schema & Booking Guide](https://vedasynk.com/blog/local-seo-clinics-bangalore-guide)
+- [Custom MVP Software Development: Cost, Scope & Timeline Guide](https://vedasynk.com/blog/custom-mvp-development-cost-scoping-guide)
 - [Accessible Design Systems: Engineering WCAG 2.2 and EAA Compliance](https://vedasynk.com/blog/wcag-2-2-eaa-accessible-design-systems)
 - [AI Crawl Governance: Content Signals, RSL, and robots.txt for SEO & GEO](https://vedasynk.com/blog/ai-crawl-governance-content-signals-rsl-robots-txt)
 - [AI MVP Pricing Architecture: Seat vs. Hybrid vs. Outcome-Based Models](https://vedasynk.com/blog/ai-mvp-pricing-hybrid-usage-models)

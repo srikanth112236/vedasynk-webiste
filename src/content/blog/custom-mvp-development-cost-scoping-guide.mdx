@@ -1,0 +1,120 @@
+---
+title: 'Custom MVP Software Development: Cost, Scope & Timeline Guide'
+description: >-
+  Realistic custom MVP software development guide for startups: indicative
+  India planning ranges, 8–16 week phase-one scope, cost drivers, and fixed vs
+  milestone pricing.
+date: '2027-01-02'
+category: Product
+slug: custom-mvp-development-cost-scoping-guide
+coverImage: /blog-templates/startup-mvp.svg
+coverAlt: Branded Vedasynk cover for custom MVP software development cost, scope, and timeline planning guide
+faqs:
+  - question: How much does custom MVP software development cost in India?
+    answer: >-
+      Based on Vedasynk's indicative India planning ranges, a custom web app or
+      portal typically starts around ₹4–8 lakh INR, while a multi-role SaaS or
+      enterprise-grade platform starts around ₹8 lakh+ INR. Final quotes depend
+      on platforms (web vs mobile), integrations, compliance, and AI usage.
+  - question: How long does it take to build a custom MVP?
+    answer: >-
+      Most scoped custom MVPs ship in 8 to 16 weeks once the core workflow, user
+      roles, and data model are locked. Smaller single-role web MVPs can launch
+      faster; regulated healthcare, fintech, or native mobile apps take longer.
+  - question: What drives MVP development cost up faster than anything else?
+    answer: >-
+      Multiple user roles with separate dashboards, native iOS and Android apps
+      built in parallel, custom payment/ERP integrations, strict compliance
+      audits, and changing scope mid-sprint after core screens are already built.
+  - question: Should founders choose fixed-price or milestone-based billing?
+    answer: >-
+      Fixed-price works only when requirements are completely locked and small.
+      For most startups learning from early users, milestone-based delivery
+      (scoped in 2-week demo increments with a written not-list) gives better
+      budget control and product quality.
+  - question: Who owns the source code and cloud accounts after an MVP ships?
+    answer: >-
+      You should. Before signing any agency contract, confirm full ownership of
+      the Git repository, Figma design files, cloud accounts, domain, and
+      production documentation upon delivery.
+---
+
+**Custom MVP software development** is about proving one revenue or workflow hypothesis in production—without burning six months of runway on features nobody asked for. Getting the **budget, scope, and timeline** right starts with separating must-have core plumbing from phase-two wishlists.
+
+For our broad agency pricing reference, see [what drives a website quote in India](/blog/website-cost-drivers-india) and our [pricing guide](/pricing.md). This guide breaks down **indicative custom MVP planning ranges, the 8–16 week build window, biggest cost multipliers, and contract checks** before you hire an engineering team.
+
+## Indicative planning ranges (India, 2026–2027)
+
+No honest studio can give a binding price without reviewing workflows, integrations, and security needs. Use these **indicative India planning ranges** to sanity-check proposals before discovery:
+
+| Build Tier | Typical Scope | Indicative Range (INR) | Typical Delivery Window |
+|---|---|---|---|
+| **Template Brochure Site** | 5–8 marketing pages, responsive UI, basic SEO, contact form | ₹75,000–₹1.5 lakh | 2–4 weeks |
+| **Designed Site + CMS** | 10–20 custom pages, design system, CMS, technical SEO, analytics | ₹2–4 lakh | 4–8 weeks |
+| **Custom Web App / Portal** | Auth, relational DB, 1–2 user roles, core CRUD + integrations | ₹4–8 lakh+ | 6–10 weeks |
+| **Multi-Role SaaS / MVP Platform** | Multi-tenant DB (RLS), billing hooks, admin console, CI/CD, observability | ₹8 lakh+ | 8–16 weeks |
+
+*Note: Indicative planning ranges only, not fixed quotes. Native mobile apps (iOS + Android), real-time voice/video, regulated compliance, and ongoing retainers are scoped separately after discovery.*
+
+If you are still debating whether to skip custom code entirely, compare trade-offs first in [custom software vs. no-code MVP](/blog/custom-software-vs-no-code-mvp).
+
+## What actually drives custom MVP cost (and how to trim it)
+
+Two founders ask for "an MVP booking app" and receive quotes that are 3× apart. Usually the gap comes from **six concrete scope levers**:
+
+1. **Number of user roles:** One role (customer) is lean. Three roles (customer + vendor + super-admin with approvals and payouts) triples auth rules, edge states, and QA.
+2. **Platforms built at launch:** Responsive web (`1` codebase) ships fastest. Adding separate native iOS and Android apps in phase one roughly doubles UI work and app-store review risk.
+3. **External integrations:** Standard payment gateways and email APIs are quick. Legacy ERPs, custom WhatsApp business flows, banking webhooks, and two-way calendar sync add error-handling and retry complexity.
+4. **AI & variable compute:** Adding LLM extraction, RAG, or real-time voice requires prompt evals, guardrails, and per-tenant metering—see [AI prototype to production MVP](/blog/ai-prototype-to-production-mvp) and [AI MVP pricing models](/blog/ai-mvp-pricing-hybrid-usage-models).
+5. **Security & tenant isolation:** B2B SaaS serving enterprise buyers needs server-side RBAC, audit logs, and database-level tenant isolation from day one (see [PostgreSQL multi-tenancy guide](/blog/multi-tenant-saas-postgresql)).
+6. **Unfrozen mid-sprint scope:** Changing the core data model in week 5 costs far more than cutting a secondary feature in week 1.
+
+## The 10-step MVP budget-trimming checklist
+
+Before sending an RFP to agencies, lock these decisions in a **one-page scope sheet** (grab our template in [How to Scope an MVP](/blog/how-to-scope-an-mvp)):
+
+- Write the **single primary outcome** in one sentence (who acts, what changes, by when).
+- Start **web-first** (responsive PWA) unless hardware sensors or offline mobile usage are mandatory.
+- Use a **modular monolith** + single PostgreSQL database (detailed in our [MVP system design blueprint](/blog/mvp-system-design-blueprint)).
+- Buy commodities: managed auth, Stripe/Razorpay checkout, transactional email, and cloud hosting.
+- Build a **thin internal admin view** first instead of a polished back-office suite.
+- Lock **written "Won't build in v1" items** so stakeholders see every trade-off up front.
+- Ship with a **20-component starter UI** rather than a massive bespoke library (see [design system for an MVP](/blog/design-system-for-mvp)).
+- Require **weekly or bi-weekly live staging demos**—not static slide decks.
+- Include **testing, backups, and error alerts** inside the base schedule (never "after launch").
+- Define your **30-day kill / continue metric** before writing line one of production code.
+
+## Realistic 8–12 week custom MVP schedule
+
+```text
+Week 1–2   Discovery, wireframes, data model, auth, CI/CD & staging env
+Week 3–4   Spine workflow end-to-end (real DB, real API, happy + error states)
+Week 5–6   Payments/webhooks, notifications, key external integrations
+Week 7–8   Admin view, role permissions, analytics events, security hardening
+Week 9–10  QA on mobile + desktop, performance checks, UAT with pilot users
+Week 11–12 Production launch, monitoring, documentation & backlog handoff
+```
+
+For simpler single-role web apps, Weeks 7–10 compress cleanly. For regulated domains (healthcare, fintech) or complex AI pipelines, budget closer to 12–16 weeks.
+
+## Fixed-price vs. milestone vs. retainer
+
+| Contract Model | Best For | Biggest Risk |
+|---|---|---|
+| **Fixed-price** | Tight, fully specified phase-one build with zero open unknowns | Vendor pads buffer heavily or charges steep fees for any tiny change |
+| **Milestone-based** | Most custom startup MVPs shipping over 8–16 weeks | Weak acceptance criteria let milestones drag if not tied to live demos |
+| **Monthly retainer** | Post-launch iteration, growth, bug fixes, and feature expansion | Unclear priorities burn hours without shipping measurable outcomes |
+
+## Non-negotiable ownership & handover checklist
+
+Before paying a deposit to any software studio, verify all five items appear in writing:
+
+1. **Git repository ownership:** Code lives in *your* GitHub/GitLab org from commit one.
+2. **Design file ownership:** Editable Figma source files, tokens, and exported assets transferred on completion.
+3. **Cloud & domain access:** Production hosting, database, DNS, and payment accounts registered under *your* company email.
+4. **No secret vendor lock-in:** Standard stack (TypeScript/React/Next.js, Node/Python, PostgreSQL) any senior engineer can maintain.
+5. **Runbook included:** README covering local setup, env vars, migrations, backups, and rollback steps.
+
+## Ready to scope a real phase-one build?
+
+At Vedasynk Technologies, one senior team handles product scoping, UI/UX design, engineering, and launch under clear milestones—with full code and design ownership on delivery. Explore our [MVP development services](/services/mvp-development), [MVP launch solutions](/solutions/mvp-development), and [SaaS development capabilities](/services/saas-development)—or [book a discovery call](/contact) for a written scope and estimate.

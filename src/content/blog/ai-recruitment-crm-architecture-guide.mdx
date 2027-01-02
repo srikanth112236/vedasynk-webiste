@@ -1,0 +1,199 @@
+---
+title: 'AI Recruitment CRM Architecture: Parsing, Scoring & Pipeline Design'
+description: >-
+  Technical blueprint for building an AI recruitment CRM: PostgreSQL schema,
+  structured resume parsing, explainable candidate scoring, client portals, and
+  placement fee tracking.
+date: '2027-01-02'
+category: AI
+slug: ai-recruitment-crm-architecture-guide
+coverImage: /blog-templates/ai-automation.svg
+coverAlt: Branded Vedasynk cover for AI recruitment CRM architecture guide covering parsing, scoring, and pipeline design
+faqs:
+  - question: What is the difference between a standard ATS and an AI recruitment CRM?
+    answer: >-
+      A standard ATS tracks applicants who apply to your own company job board.
+      An AI recruitment CRM manages both client accounts and candidate pipelines
+      for staffing agencies—adding structured resume parsing, semantic
+      candidate-to-role scoring, branded submission portals, and placement fee
+      tracking in one system.
+  - question: How should an AI recruitment CRM score candidates without black-box bias?
+    answer: >-
+      Separate extraction from scoring. Extract structured facts first—skills,
+      years of relevant experience, location, domain, and notice period—then
+      score against explicit weighted role criteria with a human-readable
+      breakdown and recruiter override controls.
+  - question: Why use PostgreSQL with pgvector instead of a separate vector database?
+    answer: >-
+      Storing candidate embeddings alongside relational tables (jobs, clients,
+      submissions, and interviews) lets you filter by mandatory constraints such
+      as location, notice period, and salary band inside one ACID transaction
+      with zero sync drift.
+  - question: What PII and compliance controls are required for candidate resumes?
+    answer: >-
+      Encrypt files at rest, restrict candidate contact details until a role is
+      approved for submission, enforce tenant-scoped row-level security for
+      multi-agency setups, log every export and view, and redact raw phone and
+      email fields from LLM scoring prompts.
+  - question: How long does a phase-one AI recruitment CRM take to build?
+    answer: >-
+      A focused phase-one build covering client intake, resume parsing, weighted
+      matching, shortlisting, and a basic client feedback portal typically takes
+      six to twelve weeks once workflow stages and fee rules are locked.
+---
+
+An **AI recruitment CRM** replaces the fragile mix of spreadsheets, email threads, and disconnected ATS logins that slows staffing agencies and high-volume hiring teams down. Its job is straightforward: turn unstructured resumes and client briefs into **ranked, explainable shortlists** while tracking every submission, interview, and placement fee in one database.
+
+If you are still deciding whether to buy SaaS or build your own platform, start with our [Custom ATS & AI Recruitment CRM build-vs-buy comparison](/blog/custom-ats-vs-off-the-shelf-crm). This guide covers the **exact data model, AI pipeline, scoring rubric, and security boundaries** required to ship a reliable production system.
+
+## Core architecture of an AI recruitment CRM
+
+An effective AI recruitment CRM splits into **four deterministic layers** so LLM latency or hallucinations never corrupt hiring records:
+
+1. **Ingestion & Parsing Worker:** Accepts PDF/DOCX resumes and client job briefs, extracts clean text, and produces schema-validated JSON (`skills`, `experience_years`, `domain_tags`, `notice_period_days`, `location`).
+2. **Relational + Vector Store (PostgreSQL + `pgvector`):** Stores clients, open roles, candidates, submissions, interviews, and embeddings in one ACID database so hard filters run before semantic ranking.
+3. **Explainable Scoring Engine:** Combines deterministic SQL filters (must-have location, budget, notice period) with weighted semantic similarity and skill overlap—storing the exact reason behind every score.
+4. **Role-Based Portals & Fee Ledger:** Exposes separate views for recruiters, hiring-manager clients (blinded or full submission packs), and finance (invoices tied directly to verified placements).
+
+| Layer | Naive "LLM Wrapper" Approach | Production AI Recruitment CRM |
+|---|---|---|
+| **Resume Matching** | Paste 20 resumes into one prompt and ask for "top 5" | Structured JSON extraction → SQL hard filters → weighted vector + skill scoring |
+| **Explainability** | Free-text summary with invented justifications | Stored score breakdown per criterion + source snippet + recruiter override |
+| **Data Consistency** | Separate vector DB drifting from CRM status | Single PostgreSQL database with `pgvector` and transaction-local tenant RLS |
+| **Client Submissions** | Manual PDF editing and emailed attachments | Branded submission portal with one-click feedback, approve, or reject |
+| **Placement Revenue** | Tracked in a separate spreadsheet after joining | Fee rules, guarantee windows, and invoice triggers tied to stage transitions |
+
+## PostgreSQL schema for roles, candidates, and submissions
+
+Keep core pipeline entities normalized and store semi-structured resume extractions in validated `JSONB` columns. Using `pgvector` in the same database avoids running a separate vector sync pipeline for phase one:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE job_roles (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  tenant_id UUID NOT NULL,
+  client_id UUID NOT NULL,
+  title TEXT NOT NULL,
+  location_city TEXT,
+  work_mode TEXT NOT NULL CHECK (work_mode IN ('onsite', 'hybrid', 'remote')),
+  must_have_skills TEXT[] NOT NULL DEFAULT '{}',
+  min_experience_years NUMERIC(4,1) NOT NULL DEFAULT 0,
+  max_notice_days INT,
+  budget_max_inr INT,
+  role_embedding vector(1536),
+  status TEXT NOT NULL DEFAULT 'open',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE candidates (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  tenant_id UUID NOT NULL,
+  full_name TEXT NOT NULL,
+  email_encrypted TEXT,
+  phone_encrypted TEXT,
+  location_city TEXT,
+  experience_years NUMERIC(4,1),
+  notice_days INT,
+  parsed_profile JSONB NOT NULL DEFAULT '{}'::jsonb,
+  resume_embedding vector(1536),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE submissions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  tenant_id UUID NOT NULL,
+  role_id UUID NOT NULL REFERENCES job_roles(id),
+  candidate_id UUID NOT NULL REFERENCES candidates(id),
+  stage TEXT NOT NULL CHECK (
+    stage IN (
+      'sourced', 'shortlisted', 'submitted', 'client_review',
+      'interview', 'offer', 'placed', 'rejected', 'withdrawn'
+    )
+  ),
+  match_score NUMERIC(5,2),
+  score_breakdown JSONB NOT NULL DEFAULT '{}'::jsonb,
+  recruiter_override_reason TEXT,
+  UNIQUE (role_id, candidate_id)
+);
+```
+
+Pair these tables with transaction-local row-level security (`set_config('app.tenant_id', ..., true)`) so multi-office or white-label staffing deployments never leak records across accounts—covered in detail in our [PostgreSQL multi-tenancy guide](/blog/multi-tenant-saas-postgresql).
+
+## Structured resume parsing contract (Zod)
+
+Never let an LLM write arbitrary keys into your database. Force extraction into a strict schema, run deterministic normalization (lowercase skill aliases like `reactjs` → `react`), and flag low-confidence parses for quick recruiter review:
+
+```ts
+import { z } from "zod";
+
+export const ParsedResumeSchema = z.object({
+  headline: z.string().min(2).max(160),
+  totalExperienceYears: z.number().min(0).max(50),
+  currentCity: z.string().nullable(),
+  noticePeriodDays: z.number().int().min(0).max(180).nullable(),
+  skills: z.array(z.string()).max(60),
+  domains: z.array(z.string()).max(15),
+  workHistory: z.array(
+    z.object({
+      company: z.string(),
+      role: z.string(),
+      startYear: z.number().int(),
+      endYear: z.number().int().nullable(),
+      highlights: z.array(z.string()).max(5),
+    })
+  ),
+  parseConfidence: z.number().min(0).max(1),
+});
+
+export type ParsedResume = z.infer<typeof ParsedResumeSchema>;
+```
+
+**Critical privacy rule:** Strip direct contact details (`email`, `phone`, government IDs) before sending resume text to any external LLM endpoint for scoring or summary generation. Re-attach encrypted contact fields inside your own database only when an authorized recruiter opens the profile.
+
+## Hybrid scoring formula that recruiters actually trust
+
+Pure cosine similarity misses mandatory constraints (for example, ranking a remote candidate with a 90-day notice period above a local candidate ready in 15 days). Use a **two-step hybrid score**:
+
+1. **Hard eligibility gate:** Filter by work mode, required certifications/licenses, and maximum notice period (with an explicit "include near-misses" toggle so recruiters stay in control).
+2. **Weighted composite score (0–100):**
+
+| Signal | Default Weight | Source |
+|---|---|---|
+| **Must-have skill coverage** | 35% | Normalized array intersection (`must_have_skills`) |
+| **Semantic role fit** | 30% | `1 - (resume_embedding <=> role_embedding)` |
+| **Relevant experience band** | 15% | Deterministic distance to `min_experience_years` |
+| **Domain / industry match** | 10% | Overlap across extracted `domains` |
+| **Availability & location fit** | 10% | Notice period + city/relocation flag |
+
+Store the exact breakdown object in `submissions.score_breakdown` so both recruiters and hiring managers see *why* a candidate ranked #2 instead of trusting an opaque percentage.
+
+## 10-stage production workflow (reference build)
+
+In our [Custom ATS & AI Recruitment CRM case study](/portfolio/custom-ats-ai-recruitment-crm), Vedasynk Technologies implemented a 10-stage workflow across 18 screens using React, TypeScript, Node.js, PostgreSQL, and AI matching:
+
+1. **Client intake & role briefing** with structured must-have vs. nice-to-have fields
+2. **AI-assisted JD drafting** tied directly to scoring criteria
+3. **Resume ingestion & structured extraction** (async worker with retries)
+4. **Hybrid candidate-to-role scoring** with stored breakdowns
+5. **Ranked shortlist curation** with recruiter override notes
+6. **Branded client submission portal** for fast approve / hold / reject feedback
+7. **Interview coordination** with calendar webhooks and feedback forms
+8. **Offer & placement verification** with joining-date tracking
+9. **Placement fee ledger** with guarantee-window reminders
+10. **Formatted candidate PDF exports** generated server-side
+
+For multi-step background flows (like resume parsing → embedding → recruiter alert → client follow-up reminders), use an outbox table or [durable execution architecture](/blog/durable-execution-saas-architecture) so partial failures never drop a candidate silently.
+
+## Common build mistakes to avoid
+
+- **Over-automating rejections:** Never auto-reject candidates solely on an LLM score. Keep humans responsible for every stage transition and preserve an audit log.
+- **Skipping duplicate detection:** Deduplicate incoming resumes using SHA-256 file hash plus normalized email/phone hash so agency recruiters do not double-submit the same candidate to a client.
+- **Ignoring recruiter speed:** If reviewing a parsed profile takes six clicks, recruiters revert to Excel within two weeks. Put the resume preview, parsed fields, and approve/reject actions on one keyboard-friendly screen.
+- **No unit-cost metering:** Track LLM tokens and parsing cost per role so high-volume intake bursts do not surprise your cloud bill.
+
+## Scoping a phase-one build
+
+A practical phase-one AI recruitment CRM ships in **6–12 weeks** around one core pipeline before adding split-fee payroll, automated outbound sequences, or third-party job-board syndication.
+
+Review our [Custom ATS & AI Recruitment CRM portfolio entry](/portfolio/custom-ats-ai-recruitment-crm), [AI solutions](/services/ai-solutions), and [enterprise software services](/services/enterprise-software)—or [book a discovery call](/contact) with Vedasynk Technologies to map your workflow, data model, and phase-one budget.
