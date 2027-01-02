@@ -66,6 +66,7 @@ Healthcare, Education, Real Estate, Finance, SaaS, Startups, Retail & Ecommerce,
 
 ## Technical Guides (https://vedasynk.com/blog)
 
+- [Accessible Design Systems: Engineering WCAG 2.2 and EAA Compliance](https://vedasynk.com/blog/wcag-2-2-eaa-accessible-design-systems)
 - [AI Crawl Governance: Content Signals, RSL, and robots.txt for SEO & GEO](https://vedasynk.com/blog/ai-crawl-governance-content-signals-rsl-robots-txt)
 - [AI MVP Pricing Architecture: Seat vs. Hybrid vs. Outcome-Based Models](https://vedasynk.com/blog/ai-mvp-pricing-hybrid-usage-models)
 - [Durable Execution in SaaS Architecture: Temporal vs Restate vs DBOS](https://vedasynk.com/blog/durable-execution-saas-architecture)
